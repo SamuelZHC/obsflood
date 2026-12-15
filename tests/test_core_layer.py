@@ -82,7 +82,8 @@ def test_the_package_imports_no_archived_module():
     # a checkout updated in place keeps the emptied folders (byte-code caches); only source files count
     assert not [d.name for d in (REPO / "obsflood").iterdir() if d.is_dir() and d.name in archived
                 and any(d.rglob("*.py"))]
-    assert (REPO / "legacy" / "round6_8" / "README.md").is_file()
+    # A clean public checkout has no local archive. Verify that it stays excluded.
+    assert "/legacy/" in (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
 
 
 def test_run_overlays_profile_synthetic_and_set(tmp_path):

@@ -40,7 +40,7 @@ Within an event, the original area totals count observation pixels by chip ident
 
 A subsequent metadata-only audit found partial, non-identical overlaps in 39/140 flood and 18/187 fire development events. In the most affected fire event, the partial-overlap geometric repeated area was 34.90% of summed chip footprint area. This calculation used same-CRS, axis-aligned 10 m UTM rectangles. It did not inspect valid or positive pixels and must not be described as a 34.90% bias in reference area or interval coverage. Cross-CRS geographic unions were not computed.
 
-The development support audit is restricted to comparable grids/dates and consistent overlap labels. It reports unsupported or conflicting events rather than choosing an undocumented merge rule. Its purpose is to examine how a defined unique support changes stored prediction/reference totals. It does not recompute the original confirmation checks, and a corrected-support interval study remains a separate analysis. Until that work is completed, interpret published totals as areas on the scored observation domain.
+The development support audit is restricted to comparable grids/dates and consistent overlap labels. It reports unsupported or conflicting events rather than choosing an undocumented merge rule. Its purpose is to examine how a defined unique support changes stored prediction/reference totals. The separate [Wilson comparison](SUPPORT_SENSITIVITY.md) uses these counts on the eligible development subset. The original confirmation estimates still refer to the scored observations.
 
 ## Required local assets
 

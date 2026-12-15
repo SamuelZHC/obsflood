@@ -20,7 +20,7 @@ Install `.[fetch]` additionally when building online inputs. `pyproject.toml` an
 
 [requirements-review.txt](../requirements-review.txt) records the direct dependency versions installed in the Python 3.12.16 review environment on 15 December 2026. It is not the original training environment or a lock of transitive packages. Its header identifies optional fetch packages absent from that environment. Successful lightweight review checks therefore do not establish that every online reader/downloader has been exercised. Use an independent environment when reproducing these pins rather than changing an active experiment's environment.
 
-Full reproduction needs raw dataset versions, the prepared corpus/chip sets, their frozen split and provenance records, and the required pretrained encoder. Existing-result analysis instead needs the corresponding saved results and, for some modes, cached development arrays. These assets are not included in a clean code export. Missing assets are not evidence that the published numerical checks have been reproduced. Dataset and trained-weight archives still require an explicit author availability statement; see [DATA.md](DATA.md).
+Full reproduction needs raw dataset versions, the prepared corpus/chip sets, their frozen split and provenance records, and the required pretrained encoder. Existing-result analysis instead needs the corresponding saved results and, for some modes, cached development arrays. These assets are not included in a clean code export. Missing assets are not evidence that the published numerical checks have been reproduced. The manuscript attachment contains anonymous aggregates and scripts. Model weights and original imagery are excluded. See [DATA.md](DATA.md).
 
 For machine-specific paths:
 
@@ -96,6 +96,8 @@ python -m obsflood paper audit --runs-root /path/to/recorded_runs --out /path/to
 It writes `development_unique_support.csv` and `metadata.json`, including original/unique `N`, `A`, `P`, hard-map counts and stratum counts. The union rule chooses the first valid observation in sorted chip-ID order only where its preconditions hold. Cross-CRS support, non-10-m or rotated grids, grid misalignment, missing/different overlap dates and conflicting overlap labels are refused and reported per event. Such events are not silently merged or imputed. This is an area/stratum audit; it does **not** recompute interval calibration or coverage on the revised support.
 
 `--hazards flood fire` selects the hazards. `--max-events N` limits the overlap/support modes to the first N events per hazard in deterministic order; it does not apply to the stored-result mode. A limited run is not a complete audit. `--run-name` selects a directory other than `r12_full` when needed. Missing files or invalid schemas are errors. `complete_with_refusals` means the audit completed but some unique-support events were not eligible, not that those events passed.
+
+The separate `tools/support_interval_sensitivity.py` consumes a completed support audit and compares the frozen Wilson interval on original and eligible unique support by enumerating the two-stratum hypergeometric sampling distribution. It reads only the saved support counts, reports refusals, and does not recalibrate C1, the difference interval or C3. The eligible comparison removed repeated valid observations from 12 floods and two fires. The original held-out results are unchanged. See [the fixed analysis choices and commands](SUPPORT_SENSITIVITY.md).
 
 ## Training and analysis execution
 
@@ -205,3 +207,16 @@ These commands create a local release candidate and do not add a remote or push.
 The test suite includes statistical formulae, sampler/guard behavior and synthetic integration fixtures. Run a deliberately scoped selection when checking an edit; the whole synthetic pipeline is not a lightweight test. Passing tests does not prove conformal exchangeability, precise data-version recovery, or real-data reproduction.
 
 The authors still need to provide immutable dataset manifests, weights availability, the exact original environment or a tested replacement, and public access to the curated numerical evidence. A successful stored audit or clean export must not be presented as completion of those outstanding items.
+
+## Manuscript attachment
+
+For the additional checks, set `EVIDENCE` to the directory that contains the manuscript attachment's `README.md`. Run from this repository with Python 3.11 or newer and Matplotlib. Use a new destination for the plot files.
+
+```bash
+EVIDENCE=/path/to/ObsFlood_reproducibility_r10
+python "$EVIDENCE/tools/verify_attachment.py"
+python "$EVIDENCE/development_followup/tools/tabulate.py"
+python tools/figure_confirmation.py --tables-root "$EVIDENCE" --out /path/to/new_figure8
+```
+
+The first command verifies the attachment. The second verifies Tables S18–S19 against the supplied records. The last one generates Figure 8 and Table S20 from saved summaries. The new analyses do not require access to the held-out label arrays. The public source baseline `8b9982a` predates the new plotting and support tools. The corresponding scripts are included with the attachment for use with that baseline.

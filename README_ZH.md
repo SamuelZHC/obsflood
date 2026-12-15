@@ -1,6 +1,8 @@
 # ObsFlood
 
-**Sentinel-1 洪水与过火制图的面积区间：跨事件实证评估。** [English](README.md)
+**Sentinel-1 洪水与火烧迹地图面积区间的覆盖率与精度** [English](README.md)
+
+相关论文作者依次为 Ningsheng Liao、Haocheng Zhao、Mi Zhu 和 Bo Peng。参见[论文结果说明](docs/PAPER_CHANGES.md)和[用随稿附件复算图 8、表 S18 至 S20](docs/REPRODUCIBILITY.md#manuscript-attachment)。
 
 源码及随附文档采用[MIT许可证](LICENSE)，软件引用信息见[CITATION.cff](CITATION.cff)。
 
@@ -12,11 +14,11 @@ ObsFlood 比较两类信息条件下的面积区间：新事件没有参考标�
 
 ## 主要结果及边界
 
-名义覆盖率为90%时，无参考点的主区间覆盖52/64场留出洪水和38/42场过火事件。**主检验C1在洪水上失败，原判定保留。** 使用50或100个点时，冻结的Wilson变体和校准差分区间的平均抽样覆盖约为91–94%。但100点Wilson只有24/64场洪水、25/42场过火事件的中位半宽不超过预测面积尺度的20%。平均覆盖较好，不等于精度足以支持面积报告。
+名义覆盖率为90%时，无参考点的主区间覆盖52/64场留出洪水和38/42场过火事件。**主检验C1在洪水上失败，原判定保留。** 使用50或100个点时，冻结的Wilson变体和校准差分区间的平均抽样覆盖约为91–94%。但100点Wilson只有24/64场洪水、25/42场过火事件的中位半宽不超过预测面积尺度的20%。若以参考面积为分母，达标数分别为 15/64 和 12/42。参考总量只能在事后用于这项比较。
 
-实际交叉拟合流程按经验结果评价，理想共形定理不会自动为它提供覆盖保证。Wilson使用冻结的**端点方差变体**，与标准Yan–Su形式不同。留出记录中的`design-based Normal`是**差分估计量的残差正态区间**，不是直接分层比例Wald。Wilson与差分法采用相同设计和预算，但使用独立的抽点随机流。详见[方法说明](docs/METHODS.md)与[投稿前修订清单](docs/PAPER_CHANGES.md)。
+实际交叉拟合流程按经验结果评价，理想共形定理不会自动为它提供覆盖保证。Wilson使用冻结的**端点方差变体**，与标准Yan–Su形式不同。留出记录中的`design-based Normal`是**差分估计量的残差正态区间**，不是直接分层比例Wald。Wilson与差分法采用相同设计和预算，但使用独立的抽点随机流。详见[方法说明](docs/METHODS.md)与[论文结果说明](docs/PAPER_CHANGES.md)。
 
-[CI](.github/workflows/tests.yml) 执行 Python 3.11/3.12 的轻量接口与审计测试，不代替真实数据实验；运行状态见[GitHub Actions](https://github.com/SamuelZHC/obsflood/actions/workflows/tests.yml)。
+[CI](.github/workflows/tests.yml) 使用 Python 3.11 和 3.12 执行接口与审计测试。Python 3.12 还使用 CPU 版 PyTorch 在小型模拟总体上检查 Wilson 空间去重分析。运行状态见[GitHub Actions](https://github.com/SamuelZHC/obsflood/actions/workflows/tests.yml)。
 
 ## 安装
 
@@ -73,7 +75,7 @@ python -m obsflood paper run --profile full --dry-run
 | [docs/METHODS.md](docs/METHODS.md) | 目标量、估计量、指标、实现限制与原始结果 |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | 安装、审计、运行、输出位置和证据核验 |
 | [docs/DATA.md](docs/DATA.md) | 标签含义、空间支持、重叠、必要资产和版本缺项 |
-| [docs/PAPER_CHANGES.md](docs/PAPER_CHANGES.md) | 已核实的修正与尚未完成的投稿工作 |
+| [docs/PAPER_CHANGES.md](docs/PAPER_CHANGES.md) | 预设检验和探索性分析的结果及适用范围 |
 | `docs/dev/*_SPEC.md` | 保留原路径的工作树历史协议；不能替代登记绑定的冻结快照 |
 
 ## 准备公开源码快照
@@ -85,4 +87,4 @@ python tools/export_public.py --out /path/to/ObsFlood-public
 
 不提供`--out`时默认只预览。导出排除`.git`、`legacy/`、本机配置、数据、权重、缓存及运行输出，并生成文件摘要清单。应从审阅过的导出目录初始化新Git仓库；`.gitignore`不能删除旧历史中的文件，不要把私有开发仓库原有历史直接推到新公开仓库。[发布流程](docs/REPRODUCIBILITY.md#clean-source-export-and-release)只准备本地快照与提交，不执行push。
 
-干净源码不代替论文数值证据包或原始冻结代码。数据及预训练资产仍遵循各自提供者的许可。本文档尚未填写论文DOI或权重下载URL；投稿可用性声明还需补上最终发布位置。
+干净源码不代替论文数值证据包或原始冻结代码。数据及预训练资产仍遵循各自提供者的许可。论文复现附件提供匿名结果、汇总计数和核验脚本。源码仓库不含模型权重或原始影像。

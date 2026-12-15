@@ -32,7 +32,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install only lightweight test dependencies
         run: |
-          python -m pip install numpy scipy PyYAML pytest
+          python -m pip install numpy scipy PyYAML tqdm pytest
           python -m pip install --no-deps -e .
       - name: Check public CLI and script help
         run: |
@@ -41,6 +41,8 @@ jobs:
           python -m obsflood --help
           python -m obsflood paper record --help
           python -m obsflood paper audit --help
+          python tools/figure_confirmation.py --help
+          python tools/support_interval_sensitivity.py --help
           python tools/export_public.py --help
           python tools/run_review_background.py --help
       - name: Test public interfaces and audits without models or datasets
@@ -50,3 +52,8 @@ jobs:
             tests/test_paper_record.py \
             tests/test_paper_audit.py \
             tests/test_public_export.py
+      - name: Check Wilson support sensitivity with the CPU backend
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.5.1'
+          python -m pytest -q tests/test_support_interval_sensitivity.py

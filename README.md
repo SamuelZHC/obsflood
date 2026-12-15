@@ -1,6 +1,8 @@
 # ObsFlood
 
-**Area intervals for Sentinel-1 flood and burned-area maps: an empirical evaluation across events.** [中文](README_ZH.md)
+**Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps** [中文](README_ZH.md)
+
+For the manuscript by Ningsheng Liao, Haocheng Zhao, Mi Zhu and Bo Peng, see [analysis notes](docs/PAPER_CHANGES.md). To reproduce Figure 8 and Tables S18–S20 from the accompanying archive, use the [attachment instructions](docs/REPRODUCIBILITY.md#manuscript-attachment).
 
 Source code and accompanying documentation are licensed under the [MIT License](LICENSE). Software citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -12,9 +14,9 @@ The target is a reference-product area on a limited observation domain. It is no
 
 ## Main results and their limits
 
-At nominal 90% coverage, the primary interval without points covered 52/64 held-out floods and 38/42 burned-area events. **The prespecified primary check C1 failed for floods.** With 50 or 100 points, the frozen Wilson-type and calibrated difference intervals reached approximately 91–94% mean draw coverage. At 100 points, however, only 24/64 flood and 25/42 burned-area events had a Wilson median half-width within 20% of the predicted-area scale. Good average coverage did not ensure useful precision.
+At nominal 90% coverage, the primary interval without points covered 52/64 held-out floods and 38/42 burned-area events. **The prespecified primary check C1 failed for floods.** With 50 or 100 points, the frozen Wilson-type and calibrated difference intervals reached approximately 91–94% mean draw coverage. At 100 points, however, only 24/64 flood and 25/42 burned-area events had a Wilson median half-width within 20% of the predicted-area scale. When the denominator was the reference total, the corresponding figures were 15/64 and 12/42. The observed reference total is available only retrospectively.
 
-The implemented cross-fitting is evaluated empirically; ideal conformal guarantees do not automatically apply. The Wilson implementation is the frozen **limit-variance variant**, not the standard Yan–Su formula. The held-out baseline called `design-based Normal` is a **difference-estimator residual interval**, not the direct stratified-proportion Wald interval. Wilson and difference methods use separate point-sampling streams. See [methods](docs/METHODS.md) for these distinctions and [paper corrections](docs/PAPER_CHANGES.md) for remaining submission work.
+The implemented cross-fitting is evaluated empirically; ideal conformal guarantees do not automatically apply. The Wilson implementation is the frozen **limit-variance variant**, not the standard Yan–Su formula. The held-out baseline called `design-based Normal` is a **difference-estimator residual interval**, not the direct stratified-proportion Wald interval. Wilson and difference methods use separate point-sampling streams. See [methods](docs/METHODS.md) for these distinctions and [paper results](docs/PAPER_CHANGES.md) for the model and sampling comparisons.
 
 ## Install
 
@@ -35,7 +37,7 @@ python -m pip install -e '.[fetch]'
 
 The dependency lower bounds describe supported packages. [requirements-review.txt](requirements-review.txt) records direct dependency versions observed during the December 2026 review; it is neither the original training lockfile nor a transitive lock. Raw data and trained checkpoints are not included in a clean source export. [Data](docs/DATA.md) and [reproducibility](docs/REPRODUCIBILITY.md) describe the required assets and current availability limits.
 
-[CI](.github/workflows/tests.yml) checks lightweight interfaces and audits on Python 3.11/3.12. It does not reproduce the real-data study; see [GitHub Actions](https://github.com/SamuelZHC/obsflood/actions/workflows/tests.yml) for run status.
+[CI](.github/workflows/tests.yml) checks interfaces and audits on Python 3.11 and 3.12. The Python 3.12 job also checks the Wilson support comparison on small synthetic populations using CPU PyTorch. See [GitHub Actions](https://github.com/SamuelZHC/obsflood/actions/workflows/tests.yml) for run status.
 
 ## Review existing results
 
@@ -73,7 +75,7 @@ Completed stages can be reused and reports regenerated. The original confirmatio
 | [docs/METHODS.md](docs/METHODS.md) | Target, estimators, metrics, implementation qualifications and recorded outcomes |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Installation, audit, execution, result layout and verification |
 | [docs/DATA.md](docs/DATA.md) | Data classes, domains, overlap, required assets and version limitations |
-| [docs/PAPER_CHANGES.md](docs/PAPER_CHANGES.md) | Verified corrections and work still required before submission |
+| [docs/PAPER_CHANGES.md](docs/PAPER_CHANGES.md) | Recorded outcomes and exploratory comparisons |
 | `docs/dev/*_SPEC.md` | Working-tree historical protocols at their original paths; these are not substitutes for registration-bound snapshots |
 
 ## Prepare a public source snapshot
@@ -85,4 +87,4 @@ python tools/export_public.py --out /path/to/ObsFlood-public
 
 The exporter defaults to preview without `--out`. It excludes `.git`, `legacy/`, local machine configuration, datasets, checkpoints, caches and run outputs, and writes a file-digest manifest. Build a new Git repository from the reviewed export rather than publishing the private repository's existing history: `.gitignore` does not remove historical files. The [release workflow](docs/REPRODUCIBILITY.md#clean-source-export-and-release) stops before any push.
 
-The clean source snapshot is separate from the paper's numerical evidence and original frozen code. Dataset and pretrained-asset terms remain those of their providers. No paper DOI or trained-weight URL has been assigned in this documentation; the manuscript availability statement still needs the final release locations.
+The clean source snapshot is separate from the paper's numerical evidence and original frozen code. Dataset and pretrained-asset terms remain those of their providers. The manuscript attachment supplies anonymous results and count-based checks. The software release contains no model weights or original imagery.

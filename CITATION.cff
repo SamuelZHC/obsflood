@@ -12,3 +12,15 @@ authors:
     given-names: Haocheng
 version: 0.1.0
 license: MIT
+references:
+  - type: unpublished
+    title: "Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps"
+    authors:
+      - family-names: Liao
+        given-names: Ningsheng
+      - family-names: Zhao
+        given-names: Haocheng
+      - family-names: Zhu
+        given-names: Mi
+      - family-names: Peng
+        given-names: Bo
