@@ -73,8 +73,8 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 9093,
-      "sha256": "a45826c53e6cfdb512907917b4b8be9b3a674087a0db3f9feb203e80577174c7"
+      "bytes": 9230,
+      "sha256": "8fedd27887ad02c9d084a35b1b438b477acaedb5925cf3bd1a05a142988837d7"
     },
     {
       "path": "docs/METHODS.md",
@@ -88,8 +88,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 17867,
-      "sha256": "145e47b1298be1c03d3add75c6b87095d9c8488ec580f17f08259aec13e1b44b"
+      "bytes": 18394,
+      "sha256": "76c993b65ef29a9c9d5605a6d53f9934f5ea0c846c837b10dedbaa6b6d1cc0f3"
     },
     {
       "path": "docs/SUPPORT_SENSITIVITY.md",
@@ -168,8 +168,8 @@
     },
     {
       "path": "obsflood/chips/fire.py",
-      "bytes": 19731,
-      "sha256": "cc7281469601a8803f96183977767b2514ae937a881ea1438c828b1bed76c351"
+      "bytes": 19661,
+      "sha256": "931b3837d6f930394b5dea62f841e0d6968dddd9df08110044fe5ad90fde2798"
     },
     {
       "path": "obsflood/chips/format.py",
@@ -1203,7 +1203,7 @@
     }
   ],
   "file_count": 240,
-  "total_bytes": 3946746,
+  "total_bytes": 3947340,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"

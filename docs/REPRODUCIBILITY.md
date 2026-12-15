@@ -219,4 +219,6 @@ python "$EVIDENCE/development_followup/tools/tabulate.py"
 python tools/figure_confirmation.py --tables-root "$EVIDENCE" --out /path/to/new_figure8
 ```
 
-The first command verifies the attachment. The second verifies Tables S18–S19 against the supplied records. The last one generates Figure 8 and Table S20 from saved summaries. The new analyses do not require access to the held-out label arrays. The public source baseline `8b9982a` predates the new plotting and support tools. The corresponding scripts are included with the attachment for use with that baseline.
+The first command checks the public attachment. The second verifies Tables S18–S19 against the supplied records. The last one generates Figure 8 and Table S20 from saved summaries. The new analyses do not require access to the held-out label arrays. The public source baseline `8b9982a` predates the new plotting and support tools. The corresponding scripts are included with the attachment for use with that baseline.
+
+The public registration extract omits the private repository's remote branch list. The original digest is preserved in the historical manifest and the start and completion records. The attachment verifier checks the extract and the retained files, and reports `original_registration_verified=false` by default. To check the original digest as well, supply the separately retained file with `--original-registration /path/to/registration.json`. The `paper record --verify` command above is for a complete original export.

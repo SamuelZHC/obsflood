@@ -14,9 +14,9 @@ look as documented stops the build with DataProblem; nothing is guessed.
 
 A chip holds
 
-    sar      post_vv, post_vh (time step `post_step`, default post_event: the first acquisition after the scar was
-             mapped; at the `event` step a fire may still be growing, so part of the mapped scar would not have
-             burned yet), pre_vv, pre_vh (pre_event), pre2_vv, pre2_vh (pre_month)
+    sar      post_vv, post_vh (dataset time step `post_step`, default post_event),
+             pre_vv, pre_vh (pre_event), pre2_vv, pre2_vh (pre_month).
+             These steps do not identify the completion time of the CEMS delineation.
     dprime   (pre - post) / change_scale_db for VV and VH, clipped to +-20: a two-date change with a fixed scale
              (1.5 dB, about the date-to-date deviation of unchanged land), not the archive statistic of the flood
              chips; a drop of backscatter is positive, as there

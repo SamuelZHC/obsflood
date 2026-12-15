@@ -20,7 +20,7 @@ The five flood development collections contribute 67 ImpactMesh-Flood, 26 GEOID-
 | Kuro Siwo | Flood and permanent water combined | Expert SAR labels associated with the collection imagery |
 | C2S-MS | Released water class | No separate permanent-water class in this binary reference |
 | Sen1Floods11 | Water in hand-labelled chips | Reference labels and source imagery follow the collection's protocol |
-| ImpactMesh-Fire | Released CEMS burn-scar mask | Acquisition after scar mapping and the last pre-fire acquisition are used |
+| [ImpactMesh-Fire](https://huggingface.co/datasets/ibm-esa-geospatial/ImpactMesh-Fire) | Released CEMS burn-scar mask | We used the dataset's `pre_event` and `post_event` acquisitions. The time labels alone do not establish when scar delineation was completed. |
 
 The processing acquisition lies 1–4 days after the recorded collection date for 19/26 Kuro Siwo development events and 1–9 days after it for 11/26 GEOID-Flood development events. Those are offsets from the dataset's recorded date, not a complete measurement of reference-to-overpass delay.
 
