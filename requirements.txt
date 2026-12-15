@@ -1,0 +1,19 @@
+# python -m pip install -r requirements.txt
+# Declared dependency lower bounds; requirements-review.txt records the review environment.
+torch>=2.5.1
+torchvision>=0.20.1
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+matplotlib>=3.9
+tqdm>=4.67.1
+PyYAML>=6.0.2
+Pillow>=10.4
+opencv-python-headless>=4.10
+rasterio>=1.4.3
+pyproj>=3.7
+timm>=1.0.20
+numcodecs>=0.13
+pytest>=8.3
+# Online inputs and CEMS vectors (building the corpus; not needed to run round 12 on built chip sets):
+#   python -m pip install -r requirements-fetch.txt

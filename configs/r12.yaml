@@ -1,0 +1,78 @@
+# Round 12: prediction intervals for the mapped hazard area of unseen events (the pilot of the main study).
+# Gates M1 to M6 (the interval family, its conditional coverage, its stability over seeds, the stress tests, the
+# error budget), with the measurements B0 to B5 and D1 kept from round 11 on the new folds.
+# The contract is docs/dev/R12_SPEC.md; nothing here is changed after a full-profile run.
+#   python -m obsflood r12 run --profile full
+base: core.yaml
+
+run:
+  name: r12
+
+learn:
+  recipe: {epochs: 20, batch_size: 16, optimizer: adamw, lr: 0.0005, weight_decay: 0.0001, schedule: cosine,
+           warmup_epochs: 1, crop: 256, grad_clip: 1.0, ema: 0.999, max_chips_per_epoch: 5000, num_workers: 4}
+
+r12:
+  profile: full
+  seed: 0
+  bootstrap: 2000                   # event-bootstrap resamples of every interval
+  min_events: 60                    # fewer events meeting a gate's inclusion rule: undetermined
+  pixel_m: 10.0                     # ground size of a pixel of every chip set of the round
+  folds: {k: 5, seed: 0, balance: events}   # whole linked groups per fold, balanced by events, then by chips
+  scoring: {max_chips_per_event: 64, nonflood_max_water: 0.001, min_valid: 0.5}
+  open:                             # protected data; every read is written to the ledger first
+    official_test: false            # official test parts of the benchmark chip sets (ImpactMesh-Fire test part)
+    sealed: false                   # the sealed corpus events: never set by the pilot (gate B5 only counts tiles)
+  # The confirmation read of round 14 (docs/dev/R14_SPEC.md section 5) is not opened here: the stage confirm runs
+  # only with a registration (python -m obsflood r12 register) and --set r12.confirm.read=true.
+
+  # The scopes besides the two primary ones (obsflood/r12/core.py: VARIANT_DEFAULTS)
+  variants:
+    seeds: 3                        # training seeds per hazard; the folds are the same for every seed
+    arch: vit                       # the second architecture (a Vision Transformer trained from scratch)
+    source: true                    # floods, one fold per label source
+    time: true                      # floods, folds that are consecutive blocks of time
+
+  base:
+    arch: unet_r50_imagenet         # falls back to unet_r50 (from scratch) with a warning when the weights are absent
+    inputs: change                  # post, pre and change (6 channels)
+    min_coverage: 0.5               # share of labelled chips that must carry the inputs
+    score_workers: 4
+    tta: true                       # flip histograms of the outer models (primary scopes)
+
+  # Settings shared by the interval stages (naive, conformal, mixed, tables, intervals, budget, labels)
+  units:
+    level: 0.90                     # nominal coverage of every interval
+    block_chips: 4                  # a sub-event unit is a group of this many neighbouring chips
+    min_unit_chips: 2
+
+  # Every stage takes its other settings from the DEFAULTS of its module under obsflood/r12 (the quick profile and
+  # synthetic runs lay the module's QUICK / SYNTHETIC over them). A key set here under r12.<stage>, or with
+  # --set r12.<stage>.<key>=value, replaces the module's value; an unknown key is an error.
+
+  profiles:
+    quick:
+      r12:
+        bootstrap: 500
+        folds: {k: 3, seed: 0, balance: events}
+        scoring: {max_chips_per_event: 32, nonflood_max_water: 0.001, min_valid: 0.5}
+        variants: {seeds: 2, arch: "", source: false, time: false}
+      learn:
+        recipe: {epochs: 4, max_chips_per_epoch: 2000}
+    full: {}
+
+  synthetic:
+    world: {size: 48, chips_per_event: 8, dev_events: 15, target_events: 2, ref_events: 4, bench_events: 3,
+            dry_share: 0.25}
+    config:
+      r12:
+        bootstrap: 200
+        min_events: 4
+        folds: {k: 3, seed: 0, balance: events}
+        scoring: {max_chips_per_event: 8, nonflood_max_water: 0.001, min_valid: 0.5}
+        base: {arch: unet_r18, score_workers: 0, tta: true}
+        variants: {seeds: 2, arch: local, source: true, time: true, source_max_folds: 3, source_min_events: 2,
+                   time_folds: 3, synthetic_tags: true}
+        units: {level: 0.8, block_chips: 2, min_unit_chips: 1}
+      learn:
+        recipe: {epochs: 2, batch_size: 8, crop: 32, warmup_epochs: 0, max_chips_per_epoch: 0, num_workers: 0}

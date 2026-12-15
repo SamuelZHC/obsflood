@@ -1,0 +1,30 @@
+# Copy to configs/local_paths.yaml (ignored by Git), then replace these examples.
+# Raw datasets and official weights are read in place; never commit them.
+paths:
+  raw_datasets:
+    c2sms_floods: /mnt/data/C2S-MS-Floods
+    sen1floods11: /mnt/data/Sen1Floods11/v1.1
+    gf_floodnet: /mnt/data/GF-FloodNet
+    kurosiwo: /mnt/data/KuroSiwo/geobench_kuro_siwo.tortilla
+    geoid_flood: /mnt/data/GEOID-Flood/data/geoid-flood-heldout
+    impactmesh_dev: /mnt/data/ImpactMesh-Flood/data
+    geoid_x: /mnt/data/GEOID-Flood/data/geoid-x/geoid-flood
+    floodplanet: /mnt/data/FloodPlanet
+    ufo: /mnt/data/UFO
+  official_assets:
+    resnet50_imagenet: /mnt/weights/resnet50-11ad3fa6.pth
+  obsflood:
+    corpus_root: /mnt/data/obsflood-corpus
+    runs_root: runs
+    cache_root: /mnt/data/obsflood-cache
+    impactmesh_fire: /mnt/data/ImpactMesh-Fire
+    # Optional overrides (otherwise derived from raw_datasets):
+    # chips_root: /mnt/data/obsflood-chips
+    # impactmesh_hf: /mnt/data/ImpactMesh-Flood/hf
+    # geoid_catalog: /mnt/data/GEOID-Flood/meta/geoid-flood/tile_catalog.parquet
+    # geoid_labels_root: /mnt/data/GEOID-Flood/data/geoid-x_labels
+    # sen1_metadata: /mnt/data/Sen1Floods11/v1.1/Sen1Floods11_Metadata.geojson
+    # gf_events: configs/datasets/gf_floodnet_events.csv
+# The existing frozen corpus determines the GEOID-X test split. For a new corpus,
+# follow docs/DATA.md and record the release/revision; do not substitute a current
+# upstream download for the data used by the frozen experiment.

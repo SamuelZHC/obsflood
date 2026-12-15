@@ -1,0 +1,1190 @@
+{
+  "schema": "obsflood.public_source_export.v1",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 155,
+      "sha256": "539c84a9f31eb60057a5ea830c999119c151da0b1a971e28458bdd70b584d843"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 1580,
+      "sha256": "861e044ded31f15976b1d4e586378f5275036c74caf91a4885d67139eb9e8293"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 887,
+      "sha256": "afd3f270a42aceb9c0dc9e49308c72d32f7b3f419d37b6267c25e1d6322183f8"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 468,
+      "sha256": "8202b3755035e0970719cb12af9e600a4ca5e21c2faff0e14847d1ea62740add"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "9575dd7d7226ee46a9132d6b13397121eefc54e42f7fdffe22ed382a2cbb9281"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6774,
+      "sha256": "b05db165dced70f0b7a078188268519568e4be9afb8ef394545102887cd4e455"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 5987,
+      "sha256": "396160f2b5fbc2e1869a552125b527ebb670e7d913ebb86e116c558490a96f4f"
+    },
+    {
+      "path": "configs/core.yaml",
+      "bytes": 4776,
+      "sha256": "efbec221b41791c315383b76976efa99149f71cff3c938687acbe8c93a1fc20e"
+    },
+    {
+      "path": "configs/data.yaml",
+      "bytes": 9195,
+      "sha256": "0ed64cc558db6d6875ff6b4119a35910dd49a2c0ca54810b1615a64872d70568"
+    },
+    {
+      "path": "configs/datasets/gf_floodnet_events.csv",
+      "bytes": 621,
+      "sha256": "3aa7111d9120ddb4a2c2c34b5363f7f9acce5d83cecd395d88a21e027b250438"
+    },
+    {
+      "path": "configs/exposure.yaml",
+      "bytes": 10864,
+      "sha256": "9520187bbb510d391461c38315e4499eb10f358aaffc4fa1066b418c61741391"
+    },
+    {
+      "path": "configs/local_paths.example.yaml",
+      "bytes": 1516,
+      "sha256": "030b291d64c533c7b03ec6367c26173f3b6bfad0f604f29e48a36616d86bae4c"
+    },
+    {
+      "path": "configs/r12.yaml",
+      "bytes": 4335,
+      "sha256": "7d71833d450d1694b65d2daf881cd4927b1663ca1ba683c0454d36ee26812a54"
+    },
+    {
+      "path": "configs/smoke.yaml",
+      "bytes": 1825,
+      "sha256": "34611f8b9cdd3a8166c4cff0802f87e40a68b29b10e6ccf9ed44182efad6e731"
+    },
+    {
+      "path": "docs/DATA.md",
+      "bytes": 9130,
+      "sha256": "00a53fef34956f8913476c3fb74753b2c2b4812b349d8c930c9f4497081ea5b3"
+    },
+    {
+      "path": "docs/METHODS.md",
+      "bytes": 13676,
+      "sha256": "d77af4c081f82cb0ab7709969ca1bc4d494f2aaf05a83bbe5970e1cfce86112d"
+    },
+    {
+      "path": "docs/PAPER_CHANGES.md",
+      "bytes": 7578,
+      "sha256": "71f9ddd11b6b3a45846110f5a0bb1c9822ea950923ecbcba7f47928d15b8c570"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 16360,
+      "sha256": "4cb80ba6b63b8648524e3dd5c773ee247b8cca9746f682a6d88512c5dc7975ea"
+    },
+    {
+      "path": "docs/dev/COVERAGE_NOTE.md",
+      "bytes": 6978,
+      "sha256": "89d22206969973370d4333c4894eeeca1b39eef540fd8b775811ddfbbc111050"
+    },
+    {
+      "path": "docs/dev/R12_SPEC.md",
+      "bytes": 12699,
+      "sha256": "cc9c296ddaf96adc2ab39328d0f75a206087ead6ff46224d46f0711ac630b009"
+    },
+    {
+      "path": "docs/dev/R13_SPEC.md",
+      "bytes": 12104,
+      "sha256": "29d3cce59fcea2b5ea4d878b7ec17dc6eaa8c6ebfed5047f51c042b1948361cc"
+    },
+    {
+      "path": "docs/dev/R14_SPEC.md",
+      "bytes": 15523,
+      "sha256": "0553fe2c1fee6f131c940d57ffb6a0f1b607dcef9b63794c49eb75538077cd05"
+    },
+    {
+      "path": "docs/dev/R15_SPEC.md",
+      "bytes": 6963,
+      "sha256": "e49fbfeb5be6db44dd406fa390e029e02b5719b6b3492e22aa500ee6727822ba"
+    },
+    {
+      "path": "environment.yml",
+      "bytes": 406,
+      "sha256": "36b081ea90492b2bdeb299ba8e20e11b62b0ea9c4f8ef71866be68ff9c33dbd6"
+    },
+    {
+      "path": "obsflood/__init__.py",
+      "bytes": 658,
+      "sha256": "f919ca3198d3ebe9f45ad1fab9e16ebd479bfd638f1851b395065434a679cfe8"
+    },
+    {
+      "path": "obsflood/__main__.py",
+      "bytes": 52,
+      "sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e"
+    },
+    {
+      "path": "obsflood/chips/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "obsflood/chips/bench.py",
+      "bytes": 10424,
+      "sha256": "4a420d91342bf378a9fb028a35f78b74121164dc7ac9ffeefaf6541cce365e40"
+    },
+    {
+      "path": "obsflood/chips/build.py",
+      "bytes": 6251,
+      "sha256": "55f9e1123eb79280e744d85d89b92b07bfd8bd1816df7021bf3c3b104be2753e"
+    },
+    {
+      "path": "obsflood/chips/cli.py",
+      "bytes": 8608,
+      "sha256": "1bb9cb071ed9021b2653c57e8397e9005a88df057666c87ad0359e633af2d277"
+    },
+    {
+      "path": "obsflood/chips/corpus.py",
+      "bytes": 13880,
+      "sha256": "9683d8306d127c764b0146bd67ef5d51cb35a233bd31874308b7d45573ea4fe9"
+    },
+    {
+      "path": "obsflood/chips/external.py",
+      "bytes": 23344,
+      "sha256": "63acf2f39a7fdaa4373493b9578cc7b958dd5af558d87c7e2d204722f3c80a0e"
+    },
+    {
+      "path": "obsflood/chips/fire.py",
+      "bytes": 19731,
+      "sha256": "cc7281469601a8803f96183977767b2514ae937a881ea1438c828b1bed76c351"
+    },
+    {
+      "path": "obsflood/chips/format.py",
+      "bytes": 18447,
+      "sha256": "9532281c75a493ce6a7724f03cc9466dfb181dc5bd1c5cf6d9d70bfd405bd339"
+    },
+    {
+      "path": "obsflood/chips/synthetic.py",
+      "bytes": 17252,
+      "sha256": "71b04c3928253be94921c5e4d34842f45c719f4f54ae4d429926700e1a28f34c"
+    },
+    {
+      "path": "obsflood/cli.py",
+      "bytes": 6706,
+      "sha256": "6b160f7aa0d5bc860988a6fb96b196acb9cfcd1c5d787278fcb8143690421e3f"
+    },
+    {
+      "path": "obsflood/config.py",
+      "bytes": 10272,
+      "sha256": "f2cf791e068142cbfee2e3f7a5cc1bcd2ee277cbd9ca1f8decb07a3f36e54a67"
+    },
+    {
+      "path": "obsflood/console.py",
+      "bytes": 14618,
+      "sha256": "4e3337f13923bb458ef2f09b26e6f422e64ce25c0ead9d874cedabee6a1e780d"
+    },
+    {
+      "path": "obsflood/core/__init__.py",
+      "bytes": 1119,
+      "sha256": "1eb8711483436b017effd4a25cfb85ebf21004064f36dab97b31767ba1bd1958"
+    },
+    {
+      "path": "obsflood/core/archs.py",
+      "bytes": 7107,
+      "sha256": "9fb435df5eee956d303f2ee57e5fc4c4c402779be4c2a1e19537dbb8b10359f7"
+    },
+    {
+      "path": "obsflood/core/audit.py",
+      "bytes": 10294,
+      "sha256": "269d8006c32f8f432eb1553a0d7a65ca6cc0b2429c086cfac861dd07f5baf4e5"
+    },
+    {
+      "path": "obsflood/core/design.py",
+      "bytes": 6136,
+      "sha256": "904274bfbf4a8fb14a19582e17c534370b1501f0b7dd9689742f82883490d47d"
+    },
+    {
+      "path": "obsflood/core/engine.py",
+      "bytes": 12558,
+      "sha256": "680915a02d8d7e39281568f66a36a604c64923d601817107047e7e1c46480948"
+    },
+    {
+      "path": "obsflood/core/folds.py",
+      "bytes": 3920,
+      "sha256": "0777ba32f1ec782797c333f99301038c0087a245fcea2f1540830920072da7bd"
+    },
+    {
+      "path": "obsflood/core/options.py",
+      "bytes": 772,
+      "sha256": "b8eb62e21c648164ab171d0d6527c28a6c3d34d024add639dd4d3ea327bd82b4"
+    },
+    {
+      "path": "obsflood/core/run.py",
+      "bytes": 9802,
+      "sha256": "3846a09b74843af9b43262938e45afd6c391c8524428b92385e60d70878b07d2"
+    },
+    {
+      "path": "obsflood/core/score.py",
+      "bytes": 6565,
+      "sha256": "694110cfbb27ebca08665fa6b0efc9a4b75e90d0e7c1fd850583fb42303590e1"
+    },
+    {
+      "path": "obsflood/corpus/__init__.py",
+      "bytes": 114,
+      "sha256": "ead422d54cb24e55897a3da85b2dcd2dbb383d50885f323a049bc69105cfef4a"
+    },
+    {
+      "path": "obsflood/corpus/build.py",
+      "bytes": 38922,
+      "sha256": "ec27667d91262ee0d9d78fe4a8c0cd7b4860e597d47083b83d7262453c01891d"
+    },
+    {
+      "path": "obsflood/corpus/cli.py",
+      "bytes": 10368,
+      "sha256": "f8fb0d08a1f7a1478663e5e9f72254d0f5297d15d370c1e768bd44dbd39a137a"
+    },
+    {
+      "path": "obsflood/corpus/clusters.py",
+      "bytes": 15486,
+      "sha256": "177109f4b1e38b8e22eb403a524f23e7b70c821a45982a26b8c4d8248a450289"
+    },
+    {
+      "path": "obsflood/corpus/exposure.py",
+      "bytes": 29231,
+      "sha256": "dfef9791e7054f5bdab856ac2059a7d5ab53c488aab328db5527e5dbab4aab92"
+    },
+    {
+      "path": "obsflood/corpus/geoid_fetch.py",
+      "bytes": 37933,
+      "sha256": "c21b0b0d32e4e5979881cc5d683e753f6db049f09afd3564f41da33dbe3aecc1"
+    },
+    {
+      "path": "obsflood/corpus/ingest.py",
+      "bytes": 18897,
+      "sha256": "063a5d5d81625c7b3f3f72870b9a6e7a189c1b5e84191ada4821266a1dfbf107"
+    },
+    {
+      "path": "obsflood/corpus/readers/__init__.py",
+      "bytes": 1369,
+      "sha256": "bc1c2332aaf6ceef1851fed9f06cac6f52b7e0d28578920bbbca32b5d4b05169"
+    },
+    {
+      "path": "obsflood/corpus/readers/base.py",
+      "bytes": 22993,
+      "sha256": "0b82313db792e3d3ff2cf82bfc67fae2c341bf6801d264ebfbc7235db5c57f8a"
+    },
+    {
+      "path": "obsflood/corpus/readers/c2sms.py",
+      "bytes": 10526,
+      "sha256": "f29b92dfc8ff53080c2f9e2a6e2f6085cda78b736e16979906048ccabf0417ad"
+    },
+    {
+      "path": "obsflood/corpus/readers/dates.py",
+      "bytes": 6746,
+      "sha256": "41b1247b257e776b2750d8be7e6ae1f749ab8d9ea385ccddd28b75737b5d5ca2"
+    },
+    {
+      "path": "obsflood/corpus/readers/geoid.py",
+      "bytes": 60912,
+      "sha256": "e5cac8147d204112c34300fcda800bdba2703f06471e0c3bf6ae795466c49b76"
+    },
+    {
+      "path": "obsflood/corpus/readers/gf_floodnet.py",
+      "bytes": 8431,
+      "sha256": "317358f6cac90069a449d984a10befa18a3326ef6acc4c88379080e1e579fbae"
+    },
+    {
+      "path": "obsflood/corpus/readers/impactmesh.py",
+      "bytes": 48660,
+      "sha256": "eb6d09bbd314e60aedfc9871e2e706de1d306433e55654c0c8c0554afb8f277d"
+    },
+    {
+      "path": "obsflood/corpus/readers/kurosiwo.py",
+      "bytes": 19884,
+      "sha256": "450d005bd4ecdcecde4d2de3dd425b7e0d0955e7e8d4fa1b18756c0b2ff6489f"
+    },
+    {
+      "path": "obsflood/corpus/readers/rasters.py",
+      "bytes": 16790,
+      "sha256": "0bb3b212e1027355a133548f46dbb9024e011dbc57bf76bbebd476d0fd7bb20b"
+    },
+    {
+      "path": "obsflood/corpus/readers/sen1floods11.py",
+      "bytes": 10292,
+      "sha256": "f21cc0493ac12b6f665391125de568844f360e1f5773799d5ad8df460fe4f059"
+    },
+    {
+      "path": "obsflood/corpus/split.py",
+      "bytes": 35057,
+      "sha256": "f54788a28b2681937bc695985de3e04cbab1c6b2c529c905721396cb7bd7a749"
+    },
+    {
+      "path": "obsflood/data/__init__.py",
+      "bytes": 2236,
+      "sha256": "db465281fb15d9921ed3cc7f7a7e0a13dd922f1b03e43ab116e8dcc153d59f0e"
+    },
+    {
+      "path": "obsflood/data/inputs.py",
+      "bytes": 43803,
+      "sha256": "34cc9560279da578f803123a7309b29ff16fbb6f43b098dee4df142661c4afc2"
+    },
+    {
+      "path": "obsflood/evaluate/__init__.py",
+      "bytes": 1431,
+      "sha256": "c8b68bab62e0764683ed53a6f934bb796d66f515c150a987ca34d25bcc127d99"
+    },
+    {
+      "path": "obsflood/evidence.py",
+      "bytes": 5579,
+      "sha256": "ffe76dec1d0756ac8cd1c8a6dddfbb8c38e63521682d64d6ebd257ad81dd08db"
+    },
+    {
+      "path": "obsflood/freeze.py",
+      "bytes": 10777,
+      "sha256": "01649df22d2b77c422e437a3d2202d1ae004ca00f610f3106dcb9a655e46e450"
+    },
+    {
+      "path": "obsflood/geo.py",
+      "bytes": 10042,
+      "sha256": "65887915499bc1bc059c45dc67e391410af2cb99ae67cbc0e1d94101624dd352"
+    },
+    {
+      "path": "obsflood/inputs/__init__.py",
+      "bytes": 2961,
+      "sha256": "138cb83815d2a94cc79aefe85dfb16c24ae99cfbfefde7bc77e859ae5a0e6a4e"
+    },
+    {
+      "path": "obsflood/inputs/background.py",
+      "bytes": 28326,
+      "sha256": "ad13951a68097bf5e99e4de40d6195751e5d37218a3f9d899f4e1f40b8d67987"
+    },
+    {
+      "path": "obsflood/inputs/batch.py",
+      "bytes": 24948,
+      "sha256": "326fb3da19d795153e6db6547c0873d0212fd3b0d2ddb85801c3c800a0167751"
+    },
+    {
+      "path": "obsflood/inputs/cli.py",
+      "bytes": 19792,
+      "sha256": "8855dca69bd83182743ff256742efbe009dc95ea09981e001e6a76ac05b36f10"
+    },
+    {
+      "path": "obsflood/inputs/evidence.py",
+      "bytes": 15220,
+      "sha256": "962e73963030554bc25ac6330cc1e9f67dae0f1e7a962350d2181ee1d808f831"
+    },
+    {
+      "path": "obsflood/inputs/gdal_env.py",
+      "bytes": 5395,
+      "sha256": "a1b430800e3b9ddd52fe8bef4dbc015f18b96102ef614e8a955251e563ff5eb5"
+    },
+    {
+      "path": "obsflood/inputs/geometry.py",
+      "bytes": 7739,
+      "sha256": "1c5c9592ee2bb181ba4666ecc9bc3eb5dcfbbbc678d82243b7b0e1707d18c40d"
+    },
+    {
+      "path": "obsflood/inputs/gfm.py",
+      "bytes": 25741,
+      "sha256": "ba36d68c4594cdae1ed40a2e03c62726dff9baea975be0dd739c2f5f2d2c1161"
+    },
+    {
+      "path": "obsflood/inputs/jrc.py",
+      "bytes": 38124,
+      "sha256": "0b418a97a9e460bd8d947a118835c4dfa536bfb4e1a61f5d8b184da3d6849f3b"
+    },
+    {
+      "path": "obsflood/inputs/optical_event.py",
+      "bytes": 23655,
+      "sha256": "2b9754e02b086f3fbb9827cdd5ce9a52ff41faebe3bd88c1f532c3df5a4a9ae0"
+    },
+    {
+      "path": "obsflood/inputs/read.py",
+      "bytes": 11939,
+      "sha256": "482e325e1e81dcbb216651edd5c1b7d193f3b657e09a716131645a901d66e5c6"
+    },
+    {
+      "path": "obsflood/inputs/register.py",
+      "bytes": 30915,
+      "sha256": "5b37e97dfafbe44dfdfb35f927c3d2d8b20fd8c230c6efd0d649bc937654ac8f"
+    },
+    {
+      "path": "obsflood/inputs/s1rtc.py",
+      "bytes": 61685,
+      "sha256": "6e7630f54b50dc56c33fd84381bb22b0b02530ddc7e479bc2f4a5cc1dae2e845"
+    },
+    {
+      "path": "obsflood/inputs/s2.py",
+      "bytes": 15301,
+      "sha256": "8d0544d66d677e629393a8f8ad4ebf0382c6c4e8ff3683bc0e6d2bff0bb30c44"
+    },
+    {
+      "path": "obsflood/inputs/s2im.py",
+      "bytes": 36906,
+      "sha256": "544f4e3678ecc65d31420b9bc65bf698265bafebab955978e7170f50e7c1704c"
+    },
+    {
+      "path": "obsflood/inputs/sign.py",
+      "bytes": 7142,
+      "sha256": "9dfefcdf6e90cfe155ecde2fa92a4e411a697ebd85a84cdc59e8445df6de7b15"
+    },
+    {
+      "path": "obsflood/inputs/stac.py",
+      "bytes": 8726,
+      "sha256": "9e99136732153fe2f4917664955b02f092bdbf52cded3cea67e239b7163ca7e9"
+    },
+    {
+      "path": "obsflood/inputs/terrain.py",
+      "bytes": 31297,
+      "sha256": "f323f163e5afa4eeabc91794b9e48aa54111c207f8a87111b2f91fe624a4c0e5"
+    },
+    {
+      "path": "obsflood/io.py",
+      "bytes": 9305,
+      "sha256": "2a396ca2995aafe4d643b4b1a1c32f28c539d32bf029e8eb39baa93352bd285c"
+    },
+    {
+      "path": "obsflood/labels/__init__.py",
+      "bytes": 772,
+      "sha256": "69a4476e76059848956526ca4ec4cf1e8d6e6701ff77f62bf3cc553ff52d8671"
+    },
+    {
+      "path": "obsflood/labels/cems.py",
+      "bytes": 191584,
+      "sha256": "56b38ab771719b106b71abcba2a6927b898b00351b6ace68a1002939da586c45"
+    },
+    {
+      "path": "obsflood/labels/evidence.py",
+      "bytes": 7963,
+      "sha256": "72e8a04e05705426f9616c30c7e7271e859c2a3b5ac8fcb85f5e97b252770179"
+    },
+    {
+      "path": "obsflood/labels/interface.py",
+      "bytes": 12542,
+      "sha256": "212d8f46d608631e0d576cd12e1ab8715c6ab10b34923a93c00baccedc12da97"
+    },
+    {
+      "path": "obsflood/labels/observability.py",
+      "bytes": 32209,
+      "sha256": "587ce52ee61d8008b61c2fd7696a5db527c3ca857bf7667a1fcd49db8a6de220"
+    },
+    {
+      "path": "obsflood/labels/twins.py",
+      "bytes": 14071,
+      "sha256": "80d4f769150129d63280e668f8d85fffab684be83da98a29ad84a062d8c3b065"
+    },
+    {
+      "path": "obsflood/labels/typed_reference.py",
+      "bytes": 7599,
+      "sha256": "45067cb21c799a64e5aed843b10cc36ed319a23ce9562c948657f958cf2a4d76"
+    },
+    {
+      "path": "obsflood/learn/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "obsflood/learn/channels.py",
+      "bytes": 6970,
+      "sha256": "c285a2a324b80de117b630bc92251e54e9a20107f4bf95e3539d53ebfe9ee6b2"
+    },
+    {
+      "path": "obsflood/learn/data.py",
+      "bytes": 5493,
+      "sha256": "b2aa49cf7951b3528977c74ea36656aeebf66ab44b48dc376e2c56b79016c718"
+    },
+    {
+      "path": "obsflood/learn/metrics.py",
+      "bytes": 5111,
+      "sha256": "030004db95c0f8c5f60f88854a4c7ec73ad06df0cecb0570df2bd46124e788fb"
+    },
+    {
+      "path": "obsflood/learn/nets.py",
+      "bytes": 13440,
+      "sha256": "f0329e6783a8b1c6bb3358c8b6a658ade0eb36dea7ed09492bd9ff4aac21f8d3"
+    },
+    {
+      "path": "obsflood/learn/train.py",
+      "bytes": 21579,
+      "sha256": "773a4f934632ca0a0200631ced362af70813357fa03ce010779a09ca405b3910"
+    },
+    {
+      "path": "obsflood/ledger.py",
+      "bytes": 4106,
+      "sha256": "0dec821c30dfbe13fa03cdf6ca39c7191a00a94f6ccd706cfdbf8ade77cf0858"
+    },
+    {
+      "path": "obsflood/measure/__init__.py",
+      "bytes": 330,
+      "sha256": "3c429267ff634a561f637378bab9a0defefcc991964319d6c2d07310796f94ab"
+    },
+    {
+      "path": "obsflood/measure/common.py",
+      "bytes": 20091,
+      "sha256": "a9df25424e390a91dfbff7909fc354d6cd8e3168e31f9ea10f2cd9240fd0bf68"
+    },
+    {
+      "path": "obsflood/measure/rawlabels.py",
+      "bytes": 11147,
+      "sha256": "2c2f6ad5cba54016a7f0014919fc6106cfe5d2b0c9c7ba86c1df35a88184a994"
+    },
+    {
+      "path": "obsflood/measure/scope.py",
+      "bytes": 19415,
+      "sha256": "c7495607c903f1ad0ae50dc2adcf307fbbaee44b9dfdac3818dce5fd0ee646a7"
+    },
+    {
+      "path": "obsflood/measure/seal.py",
+      "bytes": 46903,
+      "sha256": "e79fae8ea044b15732c20e18acade6e26a3e5b484a64811f574b9988772752b7"
+    },
+    {
+      "path": "obsflood/models/__init__.py",
+      "bytes": 133,
+      "sha256": "3703c37ab97346589009bd73f27cf033cf2c9856028cefe7e08f3878261c1030"
+    },
+    {
+      "path": "obsflood/models/common.py",
+      "bytes": 23086,
+      "sha256": "1eb9645dda062e918d25f96bf7d515f07db5d375a29edb3b52cd045162164bc9"
+    },
+    {
+      "path": "obsflood/models/spatial.py",
+      "bytes": 4880,
+      "sha256": "5d5598b323512c624e3c7a686aa2897f7386aa05825dbe3f68f57dc9d46bd0b8"
+    },
+    {
+      "path": "obsflood/models/unet.py",
+      "bytes": 8006,
+      "sha256": "1f6dbf2de6f58179f434b2f9b818c7714e3a42b640199e5648e2148a6d66b26d"
+    },
+    {
+      "path": "obsflood/models/uper.py",
+      "bytes": 5792,
+      "sha256": "ddb696deddf2fd7849291ec0e328485e7a3147a3cf3e2acc1ce822b61511ec86"
+    },
+    {
+      "path": "obsflood/native.py",
+      "bytes": 9744,
+      "sha256": "72fb7d97f4eb7b1c5d5231fbf53d9a2c23dfe700deeff672231bc091f1c99746"
+    },
+    {
+      "path": "obsflood/paper_audit.py",
+      "bytes": 29434,
+      "sha256": "8b4cc13ee7cfaba277cdf4983d461f20e6f9b39aec9eacbd71c9cfdab8f225f6"
+    },
+    {
+      "path": "obsflood/qa/__init__.py",
+      "bytes": 281,
+      "sha256": "964e1d7c487ebc06d5ad84c02f6b1dbac3fe706a56b307fa103e242068f1fb0e"
+    },
+    {
+      "path": "obsflood/qa/checks.py",
+      "bytes": 38436,
+      "sha256": "6d5154b1b46866a0ff8d9ded22f35e28eec5f19b079fa5392907c1007b0421fb"
+    },
+    {
+      "path": "obsflood/qa/cli.py",
+      "bytes": 3690,
+      "sha256": "456266acf951c0045024e852cf31a7f6245a9e6aa3e3f1c971a285c2c22fe242"
+    },
+    {
+      "path": "obsflood/qa/coreg.py",
+      "bytes": 14372,
+      "sha256": "a23ca055cf3a68719b9c62b55ff86225f71ad78ab2de9ae7d61e67310a918c3d"
+    },
+    {
+      "path": "obsflood/r12/__init__.py",
+      "bytes": 112,
+      "sha256": "c648d9b66b08ad7ab2a315f9f49782a2726c5dbe7af32571fbf916a6effe648e"
+    },
+    {
+      "path": "obsflood/r12/alloc.py",
+      "bytes": 19402,
+      "sha256": "049f5f2ef11d8bba3422814efb3898224a49a1bccbde8f77ddd00f9a6cb9390c"
+    },
+    {
+      "path": "obsflood/r12/assisted.py",
+      "bytes": 82162,
+      "sha256": "8570a66c5857a817fbe0dcddcf5836c01dab5636a96245c74cfba4f8996bd98b"
+    },
+    {
+      "path": "obsflood/r12/base.py",
+      "bytes": 20258,
+      "sha256": "987679bbf4188e0356e30f73c1f65ddc017422d6f5b908c7b39635f5357d1d8d"
+    },
+    {
+      "path": "obsflood/r12/budget.py",
+      "bytes": 39144,
+      "sha256": "bf9ff383985578bdf27c27e718fae292f96a957b576f494aeb3a85b3ef5c15b7"
+    },
+    {
+      "path": "obsflood/r12/calib.py",
+      "bytes": 16088,
+      "sha256": "588df149ce1e1fe28e2e51679b1dd112eb4aa8262d88ee18b0620b0f49bbe529"
+    },
+    {
+      "path": "obsflood/r12/cli.py",
+      "bytes": 6836,
+      "sha256": "c8569030b8e7af593481d284e92bd3552bac242882fee53c65ad9802784eae02"
+    },
+    {
+      "path": "obsflood/r12/confirm.py",
+      "bytes": 45812,
+      "sha256": "d00383664015225bb35a0914cb77bb794b052c8374e64090a9bf4406da4fe702"
+    },
+    {
+      "path": "obsflood/r12/conformal.py",
+      "bytes": 24010,
+      "sha256": "d7e7b5a4d1ac0dc1ac0e36340da732b7c38b3c60b219db066317e2700c5c8a7f"
+    },
+    {
+      "path": "obsflood/r12/contrast.py",
+      "bytes": 4675,
+      "sha256": "3478c66d53f9e77fe12859f58c9c8b9db06c41f863719fdaa1a3040378c4044d"
+    },
+    {
+      "path": "obsflood/r12/core.py",
+      "bytes": 12877,
+      "sha256": "41f6699be693c4f61603b1fdbd3f6a962de2b37d4bb756180ad89c35abb07110"
+    },
+    {
+      "path": "obsflood/r12/decide.py",
+      "bytes": 7394,
+      "sha256": "46bbaae4c051d27fc2c7640225997a43681e6993a6f48088fb599a26e666394b"
+    },
+    {
+      "path": "obsflood/r12/design.py",
+      "bytes": 19167,
+      "sha256": "7d38cf47dc568dd9fe731926453b311da14887631d0aece142e9a2e48b654a51"
+    },
+    {
+      "path": "obsflood/r12/dropout.py",
+      "bytes": 12178,
+      "sha256": "ea0f3dbb5e4c3a89525a885480383be7ddd4f9a5ae40f3abfd4db9c098140816"
+    },
+    {
+      "path": "obsflood/r12/events.py",
+      "bytes": 8412,
+      "sha256": "4fd410d9ad4a23f5b0e59e1a7ae26ef3afed2cb13e7e08ddaeac0c666c19d35e"
+    },
+    {
+      "path": "obsflood/r12/explain.py",
+      "bytes": 31078,
+      "sha256": "08fa29f74217053abc1cfd51efeaa54802578240b6f6e8edbf53fefc45256a71"
+    },
+    {
+      "path": "obsflood/r12/extent.py",
+      "bytes": 35748,
+      "sha256": "89e9b269a5be64c8658d9d68043946480a104d2df26fb9c32670cdce7e5eff11"
+    },
+    {
+      "path": "obsflood/r12/figures.py",
+      "bytes": 43390,
+      "sha256": "0c8a183aba568e44b652a7ee329edbda86cb395fa5af69e59eb222e052ae802c"
+    },
+    {
+      "path": "obsflood/r12/hazards.py",
+      "bytes": 6640,
+      "sha256": "59502868f0a0e604e8a2a130507d5dcd7705a5788c75424bf2b8480414770810"
+    },
+    {
+      "path": "obsflood/r12/headroom.py",
+      "bytes": 17156,
+      "sha256": "3a4601452c0beddbd587933f663faf66eec896dc7c1999c7fe3099ebc60ac1ad"
+    },
+    {
+      "path": "obsflood/r12/intervals.py",
+      "bytes": 35510,
+      "sha256": "0425c1ea0927d0b334badb2aeafd006d6da5bd8ed8b37d287954384a5095590b"
+    },
+    {
+      "path": "obsflood/r12/labels.py",
+      "bytes": 51596,
+      "sha256": "651077fe3b5c3e99b8d926353e7f731833e2b9229f66d6e64a256329880a0fc9"
+    },
+    {
+      "path": "obsflood/r12/levels.py",
+      "bytes": 16131,
+      "sha256": "2bed7cb857db64fca85e524d4327b66ac4173813e29f6fbfb102fb7a7b6ca8e8"
+    },
+    {
+      "path": "obsflood/r12/methods.py",
+      "bytes": 18977,
+      "sha256": "a36883d5b29e4e4c74ec3c33d89fa4a9d8232d362ee515ab4c2c3be1282db516"
+    },
+    {
+      "path": "obsflood/r12/mixed.py",
+      "bytes": 28562,
+      "sha256": "f8eb9fee8366bfca5004f9dd63b4f58c0438e571df8b0eadf75596c04ce48aea"
+    },
+    {
+      "path": "obsflood/r12/naive.py",
+      "bytes": 11524,
+      "sha256": "9cdc47deb80512960ca5223b22b203215ac9458146647dad0321d1765d390676"
+    },
+    {
+      "path": "obsflood/r12/noise.py",
+      "bytes": 11113,
+      "sha256": "4804c9711fc4fdc895c046b8d94b8383b238e8a9e20a38c180a145c38815b418"
+    },
+    {
+      "path": "obsflood/r12/physics.py",
+      "bytes": 46553,
+      "sha256": "57ca659f996ae8c039e5db6e3bd01bd0381659809818c4aeffab74182e40774b"
+    },
+    {
+      "path": "obsflood/r12/plots_area.py",
+      "bytes": 9463,
+      "sha256": "1fbe345dd9f8eac31ef8228c5b378d9b48d66ed61b85f8fd0e4410d26f4bef86"
+    },
+    {
+      "path": "obsflood/r12/posthoc.py",
+      "bytes": 10197,
+      "sha256": "aa48ad83278b51d38f823b0019b44bc339ae68d0caa6e4903faab5de32aadd81"
+    },
+    {
+      "path": "obsflood/r12/preflight.py",
+      "bytes": 48221,
+      "sha256": "9392492c47c29171a7bffc2d890f8f087f09c86b8355b8caad46480bb536ff7e"
+    },
+    {
+      "path": "obsflood/r12/protocols.py",
+      "bytes": 4717,
+      "sha256": "bc4589b07e2a282bf3a0d7ebf1aa08dd36defbf1cb56ae05ae6b3375cc59f750"
+    },
+    {
+      "path": "obsflood/r12/record.py",
+      "bytes": 15691,
+      "sha256": "fc142469938bb0192bad82354dfb018a4b7a9e08750586835217dab728b2f644"
+    },
+    {
+      "path": "obsflood/r12/report.py",
+      "bytes": 6926,
+      "sha256": "75ce319194301c5d77c4ea03731fa993523de95dd6b959e9ceecd54d591df167"
+    },
+    {
+      "path": "obsflood/r12/scale.py",
+      "bytes": 29376,
+      "sha256": "a5d569b5bf1a8fed9df822879bf3fce08f608e01122c39949c897aef0ee815ca"
+    },
+    {
+      "path": "obsflood/r12/sealed.py",
+      "bytes": 5537,
+      "sha256": "464e2ab67c0e065b05bd010146ffab0cdab4e95f8e0aab60a85cdbdf6a54cd9c"
+    },
+    {
+      "path": "obsflood/r12/sens.py",
+      "bytes": 23114,
+      "sha256": "3669c3242bc6e12cdae1fdb92302cd9c514448a320d6fd2a4702eb633c44c9e5"
+    },
+    {
+      "path": "obsflood/r12/stages.py",
+      "bytes": 12779,
+      "sha256": "cfe5863e0dd506507e91668d0d1ff962f15bd120ef2b8f249e2292761110dc4a"
+    },
+    {
+      "path": "obsflood/r12/tables.py",
+      "bytes": 12911,
+      "sha256": "cef7f79215e4b4b3fe4921402ac5a6b12b58257509bc429048680aba0c074761"
+    },
+    {
+      "path": "obsflood/r12/units.py",
+      "bytes": 35011,
+      "sha256": "56fca0d5fa618baac18b9c0f5b1d57033c6e6686de06a8325454f10bcb6f43b3"
+    },
+    {
+      "path": "obsflood/r12/viz.py",
+      "bytes": 14971,
+      "sha256": "26c7bfb31e3fb6868d32952e711390eeb96f38431d27f84c07e618e801816cd0"
+    },
+    {
+      "path": "obsflood/r12/wilson.py",
+      "bytes": 11198,
+      "sha256": "7da005b16fd3e7639d46a6c172dde6545b6c64ea2993df2e2c9326a569f30779"
+    },
+    {
+      "path": "obsflood/reserve.py",
+      "bytes": 7129,
+      "sha256": "2679652283d1f88f755b96154dccd62ff7da284cec09e2368a23487011e53a04"
+    },
+    {
+      "path": "obsflood/runtime.py",
+      "bytes": 7185,
+      "sha256": "a3eceb011267d0004ca90f2fb30616faf926b084f9003e75035d884a25d9baeb"
+    },
+    {
+      "path": "obsflood/schema.py",
+      "bytes": 6068,
+      "sha256": "90622535515d9ebea1e353b0dd20ec915f1cb9c1e094fb84a1fafd23ca2b82cb"
+    },
+    {
+      "path": "obsflood/store.py",
+      "bytes": 33909,
+      "sha256": "96f3515026c628519e833b19056b26a852b97bfdc45499055d86cc1c35935f98"
+    },
+    {
+      "path": "obsflood/synth.py",
+      "bytes": 78532,
+      "sha256": "a20c305eab12e29e164f2a319f302924c82d90a29a7b2d667f56107b69b8d53d"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1378,
+      "sha256": "b667cb7f94dcd1f07bd48c888331c15cca03a8540803f0301ac90781eae53275"
+    },
+    {
+      "path": "requirements-fetch.txt",
+      "bytes": 274,
+      "sha256": "2b762ddfd0fa1aa1d1768de1468813fda7e84704af3945f7232d5a5759e60bf4"
+    },
+    {
+      "path": "requirements-review.txt",
+      "bytes": 685,
+      "sha256": "236bfb4a3037665fe4c4e6a3e98ae4c2b19cb952585882eafba3398cd7378274"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 519,
+      "sha256": "d3598ec8f76e4ca8a3c71918e04420520814c3fe39e67410d6df5c46bd4c2be0"
+    },
+    {
+      "path": "tests/corpus_fakes.py",
+      "bytes": 14179,
+      "sha256": "b6d2cce66c67b8e6049da1af0b331deafe2b77f0f7ce42abd1083c0b44b68d73"
+    },
+    {
+      "path": "tests/data_fixtures.py",
+      "bytes": 11874,
+      "sha256": "69c6d01c658c2328b2c128b30b5010c67c6efecb1773534f7b41966db19cd5e3"
+    },
+    {
+      "path": "tests/helpers.py",
+      "bytes": 3163,
+      "sha256": "f14751d8504e2794a34b559c0c9f8b4f86e9cddc0e1297d120288699eaa0c2b7"
+    },
+    {
+      "path": "tests/inputs_fixtures.py",
+      "bytes": 7869,
+      "sha256": "83bc17d15974ebe18c73ce7ef69482522cad70463f9eb67fe874484c2b5590f3"
+    },
+    {
+      "path": "tests/labels_fixtures.py",
+      "bytes": 7973,
+      "sha256": "0b330ceb2248b1551e5c4f5f706fdf3bce481b453763cabb6d665e3ee9fea2a6"
+    },
+    {
+      "path": "tests/readers_fixtures.py",
+      "bytes": 25591,
+      "sha256": "f65ac89d4ef44f9941cb10881daf66873071a07a7933d81b93a876843e0763ab"
+    },
+    {
+      "path": "tests/references_fixtures.py",
+      "bytes": 8992,
+      "sha256": "762d8762cc812e8feee4e40cc36788c8c750eb8ff45193a87b9f52136abd59fc"
+    },
+    {
+      "path": "tests/scope_fixtures.py",
+      "bytes": 7102,
+      "sha256": "6c41801e7a3d49c3fc384dee771766da4bd56d9522ae21d58ef21648c474e879"
+    },
+    {
+      "path": "tests/test_chips_builders.py",
+      "bytes": 17192,
+      "sha256": "3311c388ab85f812452dbe7cba3db077a89b8c2192922aced4f69aa4d149f2cb"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 16568,
+      "sha256": "5bfed6c1ddeec901df137f3b5d6a198908c5fe3b5b46c36afacb8ba6c12abc6d"
+    },
+    {
+      "path": "tests/test_core_layer.py",
+      "bytes": 32852,
+      "sha256": "5ea4999d4c636577835f1ad82748f9fc0df4af715149c62161c64af17ab00532"
+    },
+    {
+      "path": "tests/test_corpus_build.py",
+      "bytes": 20359,
+      "sha256": "55aa4d1efe01bb536e81fe1dcd3cd2bada5471514cd0a365f257e3dd4aeb1729"
+    },
+    {
+      "path": "tests/test_corpus_clusters.py",
+      "bytes": 7472,
+      "sha256": "39c45d9fdaaa73140c82eee85d306743ef4aca5707491c7dcd473acd94a8d5ce"
+    },
+    {
+      "path": "tests/test_corpus_exposure.py",
+      "bytes": 9306,
+      "sha256": "8367066617c1bd74b2daf52e3a6a3eca2661b87159f5153370f8918f6131dd2d"
+    },
+    {
+      "path": "tests/test_corpus_geoid_fetch.py",
+      "bytes": 18457,
+      "sha256": "a025268dfd8e444a4201eec95fa6fb921a17fdb9f979d286751d1107ca277084"
+    },
+    {
+      "path": "tests/test_corpus_geoidx.py",
+      "bytes": 14101,
+      "sha256": "d16fd73985524e0f7e0beea1d93df03d4b90aaa1f23ec543b157547aee9942bf"
+    },
+    {
+      "path": "tests/test_corpus_guards.py",
+      "bytes": 14566,
+      "sha256": "88db5ac9821763b0091fc755015846d56fa21e1182ff590d201b174d491c9aa6"
+    },
+    {
+      "path": "tests/test_corpus_ingest.py",
+      "bytes": 6278,
+      "sha256": "80a1a077ac75c3614b46ad665d52fbbd2bd3ccd359c40f9675d50aea18253181"
+    },
+    {
+      "path": "tests/test_corpus_split.py",
+      "bytes": 10549,
+      "sha256": "1471f60e04b417d12797341dff75cd895bdab6c17f6c7b65c230daafc2a89c96"
+    },
+    {
+      "path": "tests/test_data_inputs.py",
+      "bytes": 15067,
+      "sha256": "44ff8e69b9ea5841bd474cb0ab96525c740c58a2f2283a4171f346943ae90a81"
+    },
+    {
+      "path": "tests/test_geoid_recovery_build.py",
+      "bytes": 8130,
+      "sha256": "7f9938cfeb75e73d2e9d26451d5aa1b00a89439d218d069c904818b3be8c458a"
+    },
+    {
+      "path": "tests/test_inputs_batch.py",
+      "bytes": 12121,
+      "sha256": "2a600af8fd57eefa688a3395813ab7a271d82def0c16c2a4ccd71f460c8c9ec3"
+    },
+    {
+      "path": "tests/test_inputs_cli.py",
+      "bytes": 3937,
+      "sha256": "490a89696f8c7de2e62f206dc5acea2a338d44db5011d86dca52ade68a40b8e7"
+    },
+    {
+      "path": "tests/test_inputs_geometry.py",
+      "bytes": 4778,
+      "sha256": "625e352c02f9d4f0855d62fcd0cb580218bad538d23a24b782a763779cbc185a"
+    },
+    {
+      "path": "tests/test_inputs_read.py",
+      "bytes": 13549,
+      "sha256": "7c46b693305160e3022af45a4f24a0193b9f2aee7274fbe6d60f584d1dcc1a1a"
+    },
+    {
+      "path": "tests/test_inputs_register.py",
+      "bytes": 11990,
+      "sha256": "fed064ca7c99e9842a831da4174beb1f5c4c1769a8c6f138a23d7aa933802960"
+    },
+    {
+      "path": "tests/test_inputs_s1rtc.py",
+      "bytes": 40075,
+      "sha256": "5c263be8ca187dfcb85b78fcacd31a48e566af204cd37548247396fabedc8556"
+    },
+    {
+      "path": "tests/test_inputs_s2.py",
+      "bytes": 4741,
+      "sha256": "fee1959e4ac3dc96e6fc62305a11502c4ee7819f3af9dbbbb108d15cff237a33"
+    },
+    {
+      "path": "tests/test_inputs_stac.py",
+      "bytes": 8810,
+      "sha256": "2fc061191bef46ade3db388cfc01ecea8b1f570cac4cfbfa6abd04741976f6f1"
+    },
+    {
+      "path": "tests/test_inputs_terrain.py",
+      "bytes": 16154,
+      "sha256": "40b667e3615ac28f55a098f2d13f9e1bf6df35f14eb45c72569e28a189c3f2a6"
+    },
+    {
+      "path": "tests/test_labels_cems.py",
+      "bytes": 49487,
+      "sha256": "91268d428faa22510b49dafdea887e8a364b47807f98f395ea98349e3115698f"
+    },
+    {
+      "path": "tests/test_labels_cems_all.py",
+      "bytes": 17774,
+      "sha256": "e847004d2e4bc9f951e830d535983b157d5f5df91b950c8fa018844d7194834b"
+    },
+    {
+      "path": "tests/test_labels_interface.py",
+      "bytes": 5854,
+      "sha256": "38d27edbe0004ec3594ed8a7ff13690c48deec5660981a66d7d5fff7f30160c0"
+    },
+    {
+      "path": "tests/test_labels_observability.py",
+      "bytes": 19704,
+      "sha256": "49c8473aecd265cdca30f7bf41d2841b875bfa43c45f4874553b02fb7e4ad382"
+    },
+    {
+      "path": "tests/test_labels_twins.py",
+      "bytes": 5528,
+      "sha256": "72e16897014356d63171f4e532b0d3beb33ba63b4127079ca886a0f24449b533"
+    },
+    {
+      "path": "tests/test_learn_core.py",
+      "bytes": 5550,
+      "sha256": "fafe0507f1974c6085c4ea3c5cb2097eb79d22f3baea2932340777b8b209b05a"
+    },
+    {
+      "path": "tests/test_measure_rawlabels.py",
+      "bytes": 7169,
+      "sha256": "ebc32ff78423c31e291608b94f1ebd891e66ae026e2c91c6c0d114ae0013a12c"
+    },
+    {
+      "path": "tests/test_native.py",
+      "bytes": 11037,
+      "sha256": "c085b2203c417f767f54871d9ea401a12be49b23722622ac48c7ac3fd8d23976"
+    },
+    {
+      "path": "tests/test_paper_audit.py",
+      "bytes": 9171,
+      "sha256": "bfe7bf1b05e15816658b8cf881263d04acf2827897ad88e2fee8a1afe044920d"
+    },
+    {
+      "path": "tests/test_paper_record.py",
+      "bytes": 7437,
+      "sha256": "6078b2c50d0fbbfb1d03d8dda0f05331af696415368051ffa08d0113c48df371"
+    },
+    {
+      "path": "tests/test_public_cli.py",
+      "bytes": 2464,
+      "sha256": "250bb61fb1191377f837a0c44d7a125bbd722e7e42d492c2b5e370fed0234f1c"
+    },
+    {
+      "path": "tests/test_public_export.py",
+      "bytes": 7462,
+      "sha256": "9d25c5e49369d17c3b3ab3533d7cb9755c2750fb0389263f14049345d4360c24"
+    },
+    {
+      "path": "tests/test_qa_checks.py",
+      "bytes": 16511,
+      "sha256": "906b3e13b2bcc0b0307597cef9ea3d5678df9e2656a73eea9ea1a780d7e352de"
+    },
+    {
+      "path": "tests/test_r12_area.py",
+      "bytes": 46214,
+      "sha256": "d3eaae2a0cc9123adb1826442ecc5960cd2fb57377eed2ea392a5c993865bec0"
+    },
+    {
+      "path": "tests/test_r12_budget.py",
+      "bytes": 6667,
+      "sha256": "ab364a445a52bad07e1e1f811cbdabc1dddc3bcecdca04908b87451004540d7a"
+    },
+    {
+      "path": "tests/test_r12_core.py",
+      "bytes": 5761,
+      "sha256": "51b5582efe4be6bf005241a7b24103d2dd8f73b43fe0adff1e54b7ca74d910c2"
+    },
+    {
+      "path": "tests/test_r12_intervals.py",
+      "bytes": 78397,
+      "sha256": "4dfeb6a83a15c10f59bcc665557d9f30e424120196b63100a6a58646f1a92a55"
+    },
+    {
+      "path": "tests/test_r12_scopes.py",
+      "bytes": 33545,
+      "sha256": "d841b8cf13dbc19a68a062258f730d4629cd45bbb0e9eca352cf4bc176921c58"
+    },
+    {
+      "path": "tests/test_r13_assisted.py",
+      "bytes": 50269,
+      "sha256": "14aaf180d7b658fce77aa3acafc671cfa0663d01752b1da94963eadfe3db3bcb"
+    },
+    {
+      "path": "tests/test_r13_review.py",
+      "bytes": 27951,
+      "sha256": "45c20eb6a7fe758adbd8a8d814e3fddca72d1944547d016f60433e286095908a"
+    },
+    {
+      "path": "tests/test_r13_stages.py",
+      "bytes": 35594,
+      "sha256": "0d4e8357c467cc4fc0007d2a41f7aa548aee09c033373c887d704d25b4b6faf9"
+    },
+    {
+      "path": "tests/test_r14_confirm.py",
+      "bytes": 11593,
+      "sha256": "7248299de50be9420c2a338f133eaa2d190fab04e9ff875b1ccf2cb12449b9cc"
+    },
+    {
+      "path": "tests/test_r14_design.py",
+      "bytes": 14093,
+      "sha256": "4bfdae77f980a90f33ed9ce4067876399c0cbce78978dcd582ac2a162c763776"
+    },
+    {
+      "path": "tests/test_r14_physics.py",
+      "bytes": 31740,
+      "sha256": "5c229ab0cb272df7656d7728677e4873b3ab29e4efc40b400ef9ea0f574ef144"
+    },
+    {
+      "path": "tests/test_r14_preflight.py",
+      "bytes": 20832,
+      "sha256": "af4ad615a2ea2f7396aa5b26e89c9371e4f68f7525317dba2818e0b51c2023b5"
+    },
+    {
+      "path": "tests/test_r15_stages.py",
+      "bytes": 11804,
+      "sha256": "f8f76cb70baa5a2575936dde3190b43d2fba90db35a684e2564bf66cc0a312d4"
+    },
+    {
+      "path": "tests/test_r16_sens.py",
+      "bytes": 9160,
+      "sha256": "860c301549804feef20ea1a2c45aa5c5afc6d3c6034dfe6d8005805234ba080d"
+    },
+    {
+      "path": "tests/test_r17_alloc.py",
+      "bytes": 5490,
+      "sha256": "292bc61fcd8dc9086684fa7da3980254c39a2ec84d48f4a93905f9ba381ebbab"
+    },
+    {
+      "path": "tests/test_readers_aux.py",
+      "bytes": 11448,
+      "sha256": "9f1e0895535ccd740dd49e3b7f593adaa133099e9a390aa64e957e6f09dbf8f2"
+    },
+    {
+      "path": "tests/test_readers_base.py",
+      "bytes": 11034,
+      "sha256": "5e1d34734704249a4652960dd3ce9efe74e0832bc3b6a565e097a3795146ff9e"
+    },
+    {
+      "path": "tests/test_readers_geoid.py",
+      "bytes": 29653,
+      "sha256": "522ed3be40dc17c116790a1543846f1b9b07ef2fa3407a14174855523ecc41cf"
+    },
+    {
+      "path": "tests/test_readers_impactmesh.py",
+      "bytes": 18667,
+      "sha256": "9d6c5df92088611c2f1d07d05349e26dfd19f024fd0025a95d372a1f9c2d58cf"
+    },
+    {
+      "path": "tests/test_readers_kurosiwo.py",
+      "bytes": 8630,
+      "sha256": "bf42dc24d136a962e7aeebc44caf99fa7607fc14b1850fd0e5e784072a7a4184"
+    },
+    {
+      "path": "tools/export_public.py",
+      "bytes": 11871,
+      "sha256": "b0145327616b53e26038ab568cff06bf3757b71c6dbad6c21732830367ef15f3"
+    },
+    {
+      "path": "tools/run_review_background.py",
+      "bytes": 8815,
+      "sha256": "6dd7bdb6d878abac5700003336eedea2e6f75c8d4330e9ce31205296699586e0"
+    }
+  ],
+  "file_count": 236,
+  "total_bytes": 3887236,
+  "scan_findings": [],
+  "git_history_included": false,
+  "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"
+}

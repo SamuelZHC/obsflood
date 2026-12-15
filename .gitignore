@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+# Historical code and audit work are local only. Never force-add this directory.
+/legacy/
+/exports/
+/review_outputs/
+.env
+.env.*
+!.env.example
+# machine paths (copy configs/local_paths.example.yaml)
+configs/local_paths.yaml
+configs/local_paths.yaml.*
+# local logs and machine-path backups stay outside tracked source
+*.log
+# run outputs and data never enter the repository
+runs/
+# Local exploration products
+explore/
+/corpus/
+results/
+# Reviewed result documents are portable evidence; raw runs remain ignored.
+!docs/results/
+!docs/results/**/
+!docs/results/**/*.md
+!docs/results/**/*.txt
+!docs/results/**/*.json
+!docs/results/**/*.csv
+!docs/results/**/*.html
+!docs/results/**/*.png
+!docs/results/**/*.jpg
+!docs/results/**/*.jpeg
+!docs/results/**/*.svg
+!docs/results/**/*.pdf
+*.pt
+*.pth
+*.npz
+*.npy
+*.tif
+*.zip

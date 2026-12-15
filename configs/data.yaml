@@ -1,0 +1,179 @@
+# ObsFlood round 6: the data-base settings (corpus, Sentinel-1 RTC chain, terrain, labels, label guard).
+#
+# Copied verbatim from the round-5 configs/mainline.yaml (legacy/round5/configs/mainline.yaml) so that every
+# built corpus layer keeps its settings digest (S1 unified 388653b1ea8e2508, 'labels derive' 316ce73a809ed2cd):
+# do not edit the corpus / inputs / labels blocks without accepting a rebuild. The study configs of round 6
+# (legacy/round6_8/configs/pilot.yaml and its variants) take this file as their base.
+run:
+  name: r6
+
+runtime: {device: auto, workers: 8}
+
+corpus:
+  datasets: [kurosiwo, impactmesh, geoid, c2sms, sen1floods11]
+  exposure: configs/exposure.yaml
+  freeze_id: null                 # null: frozen/CURRENT
+  geoid_main: true
+  clusters: {link_same_emsr: true, link_same_event: true, link_same_product: true, link_native_cluster: true,
+             native_cluster_max_events: 10, distance_km: 10.0, days: 30}
+  folds: {k: 5, salt: obsflood-folds-2026-10-27, cal_fraction: 0.15, strata: [composition, continent, size]}
+  lodo: [kurosiwo, impactmesh, geoid]
+  loro: true
+  loro_min_clusters: 5
+  pilot:
+    salt: obsflood-pilot-2026-10-27
+    max_tiles_per_event: 24
+    max_tiles: {kurosiwo: 1200, impactmesh: 1200, geoid: 900, c2sms: 400, sen1floods11: 300}
+    require_local_labels: true
+    compare_datasets: [sen1floods11]
+    folds: [0, 1]
+  build: {workers: 8}
+
+inputs:
+  stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  s1:
+    collection: sentinel-1-rtc
+    post_window_days: [-1, 1]
+    approx_post_days: [-1, 12]
+    min_coverage: 0.5
+    post_candidates: 3
+    pass_gap_minutes: 10
+    archive_months: 24
+    archive_gap_days: 30
+    archive_frames: 12
+    stats_frames: 12
+    archive_resolution_m: 20
+    archive_use_overview: true
+    archive_smooth_px: 3
+    same_orbit: true
+    min_archive_frames: 9
+    placebo_orbit_tiles: 300
+    group_block_km: 50
+  geometry: {incidence_deg: 39.0}
+  terrain: {source_dirs: {}}
+  s2: {enabled: false, collection: sentinel-2-l2a, days_before: 60, max_cloud: 60, max_items: 12}
+  fetch: {workers: 8, retries: 5, timeout_s: 120, gdal_cache_mb: 512, gdal_block_cache_mb: null}
+  register: {max_disagreement_px: 0.5, max_shift_px: 16.0, min_shift_px: 0.1, scene_min_tiles: 3,
+             scene_max_spread_px: 0.5}
+  evidence: {lfdr_table: null}    # optional; the mainline does not use the lfdr weights
+  jrc: {source: pc, kinds: [occurrence]}                    # JRC Global Surface Water (inputs/jrc.py)
+  gfm: {stac_url: 'https://stac.eodc.eu/api/v1', collection: GFM, days: 1, same_pass_minutes: 30}
+  optical_event: {collection: sentinel-2-l2a, days: 10, max_cloud: 80, max_candidates: 6}   # figure example tiles
+
+labels:
+  dprime: {polarisation: VV, smooth_px: 5, visible: 2.0, hidden: 1.0, std_floor: 0.5}
+  reference_water: {vv_db: -16.0, vh_db: -23.0, min_frames: 6, fraction: 0.5, smooth_px: 3}
+  derive: {require_terrain: true}
+  cems:
+    api: https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/
+    max_delta_days: 1
+    near_days: 3
+    max_package_mb: 300
+    retries: 4
+    timeout_s: 60
+    workers: 4
+    stall_s: 120
+    stall_kb: 256
+    refuse_foreign: false
+
+qa:
+  coregistration_max_px: 1.0
+  min_valid_fraction: 0.5
+  reader_check_tiles: 30
+  reader_check_max_db: 0.1
+  g0: {min_coverage: 0.9, max_coregistration_flagged: 0.05, archive_frames: 12, min_archive_share: 0.8}
+
+protocol:                         # read by the data base (evaluation strata, twins); not a study section
+  min_twin_pixels: 2000
+
+evaluate:                         # reading and scoring saved predictions (keeps the stored histogram identities)
+  bootstrap: 2000
+  workers: null
+  inference: {mode: slide, overlap: 0.5, kinds: [terramind]}
+  strata: {change: [1.0, 2.0]}
+
+data:
+  crop: 256
+  chain: unified
+  augment: {flip: true, rot90: true, speckle_looks: 4.4, speckle_p: 0.5, gain_db: 1.0}
+  normalize: {max_tiles: 400, pixels_per_tile: 4096}
+  input_sets:                     # the sets of the saved cells the mainline reads, and of the G diagnostic
+    PPA: [post, pre, archive]
+    PPAT: [post, pre, archive, terrain]
+    PPATJ: [post, pre, archive, terrain, prior]
+    PPATJE: [post, pre, archive, terrain, prior, sarev]
+    PPATJEO: [post, pre, archive, terrain, prior, sarev, s2event]
+
+models:                           # registry names of the saved cells and of the G diagnostic
+  mit_b1: {encoder: mit_b1, decoder: upernet, pretrained: true}
+  unet_r50: {encoder: resnet50, pretrained: true}
+  terramind_l: {encoder: terramind_v1_large, modalities: [s1rtc, dem], fusion: concat_diff, side: true,
+                freeze: false, backbone_lr_mult: 0.1}
+  zrule: {}
+  mit_b1_scene: {kind: scene_film, encoder: mit_b1, decoder: upernet, pretrained: true, hidden: 64}   # G 'global'
+
+study:                            # read by the data base (training partitions); the mainline reads measure.*
+  scope: pilot
+  folds: [2, 3, 4]
+  seeds: [0]
+
+measure:                          # read by kept library modules only (label guard and seal, GHSL paths, the
+                                  # evidence ladder, reference tables); the round-6 study reads none of it
+  scope: pilot                    # labels and CEMS references: pilot DEV tiles only
+  datasets: [kurosiwo, impactmesh, geoid]
+  preflight:
+    expected: {}                  # overrides of the expected digests (s1_unified, s1_placebo, derive, strata)
+  ladder: sym                     # frozen evidence statistic: d' against every usable archive frame but the latest
+  evidence: {visible: 2.0, weak: 1.0, bright_weak: -1.0, bright_strong: -2.0}
+  bins: {stab_db: [1.0, 2.0], contrast: [1.0, 2.0]}
+  min_px: 50                      # cluster-weighted gradients: denominator pixels needed in each tier
+  min_clusters: 10                # fewer clusters: reported, not judged
+  min_group_clusters: 5           # two-group / land-cover items (K3, S1, S3, HD*): fewer informative clusters in
+                                  # either group: reported, not judged (the one-sided bootstrap is far too liberal);
+                                  # informative: >= min_px px in every denominator the statistic reads
+  pi_std: 0.3
+  pi_fixed: [0.1, 0.3]
+  bootstrap: {repeats: 2000, seed: 20261104, level: 0.95}
+  references:
+    primary: asbuilt_trace        # the registered main reference (CEMS as fetched, flood traces masked)
+    candidates: [asbuilt, asbuilt_trace, delin_first_trace, grading_first_trace, latest_trace, geoid_public_trace]
+    trace_classes: [trace]        # CEMS observed-event classes masked out of the reference (class text match)
+    pairs:                        # nested / product-selection count tables (reference A x reference B)
+      - [asbuilt, asbuilt_trace]
+      - [asbuilt_trace, geoid_public_trace]
+      - [delin_first_trace, grading_first_trace]
+      - [delin_first_trace, latest_trace]
+  models:                         # saved prediction families read by the support and reference-switch stages
+    - {name: mit_b1_PPAT, run: stage1, family: mit_b1__PPAT}
+    - {name: mit_b1_PPATJ, run: stage1, family: mit_b1__PPATJ}
+    - {name: mit_b1_PPATJEO, run: stage1, family: mit_b1-mm__PPATJEO}
+    - {name: terramind_l_PPAT, run: pilot2, family: terramind_l__PPAT}
+    - {name: mit_b1_PPAT_r2, run: pilot2, family: mit_b1__PPAT}
+    - {name: unet_r50_PPAT, run: pilot2, family: unet_r50__PPAT}
+    - {name: zrule_PPA, run: r4ai, family: zrule__PPA, seeds: [0]}
+  folds: [2, 3, 4]
+  seeds: [0, 1, 2]
+  switch:                         # the fixed-support reference switch (P4, P0a, P6, P7)
+    min_px: 1000                  # positives / negatives a (pair, dataset, tier) cell needs to be reported
+    optical: true                 # ImpactMesh clear-sky S2 as an extra (non-independent) reference
+  registration:
+    families:
+      primary: {alpha: 0.025, items: [K1, K2, K3]}
+      secondary: {alpha: 0.025, items: [S1, S2, S3]}
+    rule: direction               # direction: one-sided delta > 0 with Holm per family; rule_A (sensitivity) also
+                                  # requires every point estimate >= the interpretation line
+  plasmode:                       # P0d joint plasmode with the registered estimators
+    repeats: 2000
+    seed: 20261105
+    pooled: true                  # also simulate the pooled-estimator sensitivity
+  ghsl:                           # GHSL 2020, Mollweide 100 m (equal area); root null: <cache_root>/ghsl
+    root: null                    # the GeoTIFF whose name starts with each prefix is read (release suffix free)
+    pop: GHS_POP_E2020_GLOBE_R2023A_54009_100
+    built: GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100
+  seal:                           # the measurement seal of the new events (confirmation set)
+    unit: cluster                 # cluster: DEV test clusters of `folds` holding no pilot tile | event
+    folds: [2, 3, 4]
+    datasets: [geoid, impactmesh]
+    min_coverage: 1.0             # the confirmation read refuses to start below this ready share per dataset
+    rehearsal_tiles: 240          # pilot tiles (whole clusters) treated as sealed in the pilot rehearsal
+    rehearsal_salt: obsflood-seal-rehearsal

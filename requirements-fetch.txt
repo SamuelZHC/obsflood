@@ -1,0 +1,10 @@
+# Online inputs (Sentinel-1 RTC archive, GLO-30, WorldCover, Sentinel-2) and CEMS vectors: building the corpus.
+-r requirements.txt
+pystac-client>=0.8.5
+planetary-computer>=1.0.0
+requests>=2.32.3
+pyshp>=2.3.1
+shapely>=2.0.6
+pyarrow>=17.0.0
+tacoreader==0.5.6
+huggingface-hub

@@ -1,0 +1,104 @@
+# The shared study settings: what the chip builders (obsflood/chips) and the shared layer (obsflood/core) read.
+# data.yaml carries the data settings unchanged (corpus, inputs, labels, measure). A pilot round keeps its own file
+# with `base: core.yaml`, its run.name and one section of its own (profile, profiles.<profile>, synthetic.config and
+# its checks); a key set in that section replaces the shared one of the same name below (core.run.Run.setting).
+base: data.yaml
+
+# Sentinel-1 evidence tiers (obsflood/evidence.py)
+evidence:
+  visible: 2.0            # d'VV >= 2: visible
+  weak: 1.0               # d'VH >= 2 or max d' in [1, 2): weak
+  bright: -2.0            # min d' <= -2: bright response (reported inside the tiers)
+  min_archive_frames: 9   # d' itself follows labels.dprime of data.yaml (std floor 0.5, post smoothing 5 px)
+
+# physical anchors of a chip (obsflood/core/anchors.py); no label is read
+anchors:
+  pos_dprime: 2.0
+  pos_dprime_vh: 1.0
+  pos_hand_m: 10.0
+  pos_jrc: 75
+  pos_mndwi: 0.3
+  neg_hand_m: 20.0
+  neg_slope_deg: 10.0
+  neg_jrc_max: 5
+  neg_bright_db: -13.0
+  neg_stable: 1.0
+  neg_arch_db: -15.0
+  neg_mndwi: -0.2
+  use_optical: true
+  max_optical_lag_hours: 24.0
+  erode_px: 1
+  max_per_side: 20000
+  holdout: 0.25
+  block: 16
+  seed: 0
+
+# chip sets (python -m obsflood chips ...; obsflood/chips)
+chips:
+  root: ""                # default <runs_root>/chips; point it at a large disk (corpus_dev alone can take tens of GB)
+  compress: true          # zlib-compressed chip files
+  min_free_gb: 10         # a build stops (and later resumes) before the disk holds less than this
+  corpus:
+    roles: [DEV]
+    datasets: []          # [] = every dataset of the corpus
+    size: 256
+    min_valid: 0.2
+    max_tiles: 0          # 0 = every tile
+    splits: {train: 0.7, val: 0.1, target: 0.2}
+    seed: 0
+  bench:
+    kurosiwo:
+      caps: {train: 0, validation: 0, test: 0}       # 0 = every chip of the split
+    sen1floods11:
+      caps: {train: 0, valid: 0, test: 0, bolivia: 0}
+    c2sms:                                           # paired S1 / S2 chips with two labels
+      caps: {train: 0, valid: 0, test: 0}
+  external:
+    codes:                            # label codes of the 3 m references (everything else: unknown)
+      floodplanet: {water: [2, 3], dry: [1]}
+      ufo: {water: [1], dry: [0]}
+    min_cover: 0.9
+    post_window_days: [-3, 3]
+    max_chips: 0
+    workers: 4
+    seed: 0
+    distance_km: 50.0
+    days: 30
+    res_m: 10.0
+    require_corpus: true              # the independence rule needs the frozen corpus
+
+learn:
+  device: auto
+  arch: {encoder: resnet50, pretrained: auto, freeze_bn: false}   # auto: ImageNet weights when configured; batch-norm
+                                                                    # statistics train (standard fine-tuning)
+  # the default training recipe (core.run.Run.recipe lays a round's changes over it): the exponential moving
+  # average of the weights after the last epoch is kept, 100,000 training chips per model
+  recipe: {epochs: 20, batch_size: 16, optimizer: adamw, lr: 0.0005, weight_decay: 0.0001, schedule: cosine,
+           warmup_epochs: 1, crop: 256, grad_clip: 1.0, ema: 0.999, max_chips_per_epoch: 5000, num_workers: 4}
+
+# the chip sets a round reads
+sets:
+  corpus: corpus_dev                          # event-grouped folds over its labelled events
+  references: [ref_floodplanet, ref_ufo]      # independent 3 m labels
+  audit_extra: [bench_c2sms, bench_sen1floods11, bench_kurosiwo]   # the audit only (overlaps are counted)
+references_independent_only: true             # reference chips flagged independent of the corpus events only
+folds: {k: 5, seed: 0}                        # whole linked groups (core.audit) per fold, balanced by chips
+scoring:
+  max_chips_per_event: 64                     # chips scored per held-out event (a seeded hash picks them)
+  nonflood_max_water: 0.001                   # a non-flood chip: at most 0.1 % labelled water ...
+  min_valid: 0.5                              # ... with at least half of the chip labelled
+audit:                                        # linked groups (obsflood/core/audit.py)
+  link_days: 30
+  min_overlap: 0.1
+  cell_deg: 0.05
+
+synthetic:                                    # --synthetic: offline machinery check on the synthetic world
+  world: {size: 48, chips_per_event: 4, dev_events: 9, target_events: 3, ref_events: 10, bench_events: 3,
+          dry_share: 0.25}
+  config:
+    learn:
+      arch: {encoder: resnet18, pretrained: false}
+      recipe: {epochs: 1, batch_size: 4, crop: 32, warmup_epochs: 0, max_chips_per_epoch: 0, num_workers: 0}
+    sets: {corpus: syn_dev, references: [syn_ref], audit_extra: [syn_target]}
+    folds: {k: 3}
+    scoring: {max_chips_per_event: 4}

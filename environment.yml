@@ -1,0 +1,13 @@
+# Convenience environment template (Linux); not a lockfile of the original training environment.
+#   conda env create -f environment.yml
+#   conda activate obsflood
+# PyTorch comes from PyPI: its Linux wheels carry the CUDA runtime, so no separate CUDA toolkit is installed.
+name: obsflood
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

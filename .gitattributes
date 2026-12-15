@@ -1,0 +1,6 @@
+# Generated evidence is kept byte-for-byte for its recorded hashes.
+docs/results/** -text -whitespace
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

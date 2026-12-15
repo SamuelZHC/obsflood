@@ -1,0 +1,51 @@
+# Smoke runs on the synthetic corpus ('python -m obsflood synth --out DIR', obsflood/synth.py): the data base on the
+# CPU with tiny models in minutes. It inherits configs/data.yaml (same corpus, inputs, labels settings, so the
+# synthetic S1 layers carry the real fingerprints) and shrinks the work; numbers it produces test the machinery,
+# never the science. Use it with the machine paths the synth command writes:
+#   python -m obsflood --local-paths DIR/local_paths.yaml --config configs/smoke.yaml <command> ...
+base: data.yaml
+
+run:
+  name: smoke
+
+runtime:
+  device: cpu
+  workers: 0
+  amp: false
+  deterministic: false
+
+corpus:
+  folds:
+    k: 3                          # a synthetic world holds about ten development clusters
+  loro_min_clusters: 2
+  build:
+    workers: 1
+
+labels:
+  derive:
+    workers: 1
+
+data:
+  crop: 64
+  normalize:
+    max_tiles: 50
+    pixels_per_tile: 512
+
+models:                           # tiny widths of every registry name of configs/data.yaml; no weight file is read
+  mit_b1: {encoder: mit_tiny, decoder: upernet, decoder_channels: 16, pretrained: false}
+  unet_r50: {encoder: resnet18, decoder_channels: 4, pretrained: false}
+  terramind_l: {encoder: terramind_test, modalities: [s1rtc, dem], fusion: concat_diff, side: true, side_width: 8,
+                freeze: false, decoder_channels: 16, pretrained: false}
+  zrule: {}
+  mit_b1_scene: {kind: scene_film, encoder: mit_tiny, decoder: upernet, decoder_channels: 16, pretrained: false,
+                 hidden: 16}
+
+protocol:
+  min_twin_pixels: 400            # synthetic tiles are 64 px; twins overlap by about 2,700 px
+
+study:                            # the folds of the 3-fold synthetic split (synth picks the fold salt that serves them)
+  folds: [0, 1]
+  seeds: [0]
+
+measure:
+  seal: {folds: [0, 1, 2], rehearsal_tiles: 12}

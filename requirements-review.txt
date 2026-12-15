@@ -1,0 +1,23 @@
+# Direct dependency versions observed during repository review on 2026-12-15.
+# Python 3.12.16; Linux x86_64.
+# This is NOT the original training lockfile and does not pin transitive dependencies.
+# Reuse only in a separate environment; do not modify an active experiment environment.
+# Optional packages absent here: planetary-computer, pyarrow, pyshp, pystac-client, tacoreader
+huggingface-hub==2.4.0
+matplotlib==3.11.2
+numcodecs==0.17.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0
+pyproj==3.8.0
+pytest==9.2.0
+PyYAML==6.0.3
+rasterio==1.5.2
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
+timm==1.0.31
+torch==2.15.0
+torchvision==0.29.2
+tqdm==4.70.1
