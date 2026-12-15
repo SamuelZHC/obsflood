@@ -2,7 +2,7 @@
 
 **Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps** [中文](README_ZH.md)
 
-For the manuscript by Ningsheng Liao, Haocheng Zhao, Mi Zhu and Bo Peng, see [analysis notes](docs/PAPER_CHANGES.md). To reproduce Figure 8 and Tables S18–S20 from the accompanying archive, use the [attachment instructions](docs/REPRODUCIBILITY.md#manuscript-attachment).
+For the manuscript by Ningsheng Liao, Haocheng Zhao, Bo Peng and Mi Zhu, see [analysis notes](docs/PAPER_CHANGES.md). To reproduce Figure 8 and Tables S18–S20 from the accompanying archive, use the [attachment instructions](docs/REPRODUCIBILITY.md#manuscript-attachment).
 
 Source code and accompanying documentation are licensed under the [MIT License](LICENSE). Software citation metadata is in [CITATION.cff](CITATION.cff).
 

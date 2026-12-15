@@ -19,7 +19,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 827,
-      "sha256": "77edec87380e601263c2e116d725a445a4373d477d26441158a237943406a8f3"
+      "sha256": "7a898fc9bcd27dbf374973fc92ddf9e12dcd87b071575503349ced9014bad19a"
     },
     {
       "path": "LICENSE",
@@ -29,12 +29,12 @@
     {
       "path": "README.md",
       "bytes": 7177,
-      "sha256": "63ff6d4fa1e04adfbcf0853be306d727151a5b0ce499022f1207aab38f1b4e99"
+      "sha256": "22cdda690759c52840574937e282d57d1d775ca00e0ca494aa689ae74f2c3584"
     },
     {
       "path": "README_ZH.md",
       "bytes": 6348,
-      "sha256": "73ca54d12fcd0a3620909f3da9e94e4d76e3dacfabc6532625af3743c531b1d7"
+      "sha256": "8bb9b2a85da071415e4038c7154ea5dc98adfefb25a979cabbf49b99cd2904d5"
     },
     {
       "path": "configs/core.yaml",
@@ -84,7 +84,7 @@
     {
       "path": "docs/PAPER_CHANGES.md",
       "bytes": 3222,
-      "sha256": "e186279b41c369387c60fff933b536f3d29c5d4575df9d036f4180fcfdb0edd4"
+      "sha256": "c32de2d10730f79320a0119bde9359cfdf77a3b951966bce2a4caaa040dc9d11"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",

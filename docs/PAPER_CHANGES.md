@@ -1,6 +1,6 @@
 # Interpreting the ObsFlood paper results
 
-The manuscript *Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps* is by Ningsheng Liao, Haocheng Zhao, Mi Zhu and Bo Peng. The software citation and manuscript authorship are recorded separately in [CITATION.cff](../CITATION.cff).
+The manuscript *Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps* is by Ningsheng Liao, Haocheng Zhao, Bo Peng and Mi Zhu. The software citation and manuscript authorship are recorded separately in [CITATION.cff](../CITATION.cff).
 
 ## Which results were prespecified?
 

@@ -2,7 +2,7 @@
 
 **Sentinel-1 洪水与火烧迹地图面积区间的覆盖率与精度** [English](README.md)
 
-相关论文作者依次为 Ningsheng Liao、Haocheng Zhao、Mi Zhu 和 Bo Peng。参见[论文结果说明](docs/PAPER_CHANGES.md)和[用随稿附件复算图 8、表 S18 至 S20](docs/REPRODUCIBILITY.md#manuscript-attachment)。
+相关论文作者依次为 Ningsheng Liao、Haocheng Zhao、Bo Peng 和 Mi Zhu。参见[论文结果说明](docs/PAPER_CHANGES.md)和[用随稿附件复算图 8、表 S18 至 S20](docs/REPRODUCIBILITY.md#manuscript-attachment)。
 
 源码及随附文档采用[MIT许可证](LICENSE)，软件引用信息见[CITATION.cff](CITATION.cff)。
 
