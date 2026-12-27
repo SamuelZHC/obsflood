@@ -25,7 +25,7 @@ python -B tools/planning/diagnostics.py --archive "$EVIDENCE" --out "$OUT/diagno
 printf 'Results: %s\n' "$OUT/diagnostics"
 ```
 
-The verifier checks the archive and regenerates selected tables. The diagnostics command uses the archived planning results by default. To recalculate the budgets first, redraw **Figures 3–5** and reproduce **Table 2 and Tables S18–S29**, follow the [reproduction guide](docs/REPRODUCIBILITY.md#manuscript-attachment). Keep all new outputs outside the attachment.
+The verifier checks the archive and regenerates selected tables. The diagnostics command uses the archived planning results by default. To recalculate the budgets first, redraw **Figures 3–5** and reproduce **Tables 2–3 and S18–S29**, follow the [reproduction guide](docs/REPRODUCIBILITY.md#manuscript-attachment). Keep all new outputs outside the attachment.
 
 ## What the study found
 

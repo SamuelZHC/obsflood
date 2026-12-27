@@ -28,13 +28,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 6668,
-      "sha256": "134bf9791bbdb0b4481eece4692af2cbc2d10eb83ee8c012fc45a04dfa7ac70e"
+      "bytes": 6666,
+      "sha256": "39eebf17fe3ba65be5a3df03b57899d45c888ce94fe7cfd470ed6f4eb644bafb"
     },
     {
       "path": "README_ZH.md",
-      "bytes": 6053,
-      "sha256": "2e54cb5c3f16ff46bc27a4b546bfd2956dc6415d5df1f3f9196843f3855d8750"
+      "bytes": 6057,
+      "sha256": "f27f8b02c75ddb257bf0e8fbada8c4fe093703f9a0c0dc1bc1e8b090a45d0992"
     },
     {
       "path": "configs/core.yaml",
@@ -83,13 +83,13 @@
     },
     {
       "path": "docs/PAPER_CHANGES.md",
-      "bytes": 5808,
-      "sha256": "674a3f0f04721b43d74defa7c0a87a78d009b633a2221fd89610de9e0c066a75"
+      "bytes": 5815,
+      "sha256": "c6d68aac58dd0965db8f84eb081c59b1d3b4e73b7f749871334253c35b13a5a8"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 23698,
-      "sha256": "53b8d69117427bfd34a1fce897f7de7bf53dd3c4d6924b689ae64a269ce26694"
+      "bytes": 23729,
+      "sha256": "da8d3775f739ca125b4a3e89f676452a69f05d02fe84d12dd5dba2070989675c"
     },
     {
       "path": "docs/SUPPORT_SENSITIVITY.md",
@@ -1063,8 +1063,8 @@
     },
     {
       "path": "tests/test_planning.py",
-      "bytes": 5328,
-      "sha256": "9b567db9d7ea2c0ed12d466280698227757a03f0d056ffd3980fe26565a8cd14"
+      "bytes": 6218,
+      "sha256": "9ddac7ae03d0f84c4848bb3343ff5fc51bc20b1ca45b8283b4723b801aa4daf1"
     },
     {
       "path": "tests/test_public_cli.py",
@@ -1198,8 +1198,8 @@
     },
     {
       "path": "tools/planning/README.md",
-      "bytes": 5352,
-      "sha256": "411d778ca5a777f906242993b4511d1f9b25ebb3ff2f64fda280100f1deadc25"
+      "bytes": 5399,
+      "sha256": "70f850ee44efadc47d62a792e163cd4e99c729246782fd345fceef28cffe1ff0"
     },
     {
       "path": "tools/planning/diagnostics.py",
@@ -1218,8 +1218,8 @@
     },
     {
       "path": "tools/planning/tables.py",
-      "bytes": 18070,
-      "sha256": "31a2bbc1066fac100187829b65cc3ff32770d0acaa324898924072bcb4ed080c"
+      "bytes": 20066,
+      "sha256": "bb84ba6b3fc4eb157400c713361d04e28dce005d4a6d9d70d1629e14a8ec2c83"
     },
     {
       "path": "tools/run_review_background.py",
@@ -1233,7 +1233,7 @@
     }
   ],
   "file_count": 246,
-  "total_bytes": 4050347,
+  "total_bytes": 4053320,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"

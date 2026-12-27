@@ -131,3 +131,21 @@ def test_diagnostic_cli_reads_data_only(tmp_path):
     assert not out.exists()
     clash = subprocess.run([*cmd, str(archive)], text=True, capture_output=True)
     assert clash.returncode == 2 and "new directory" in clash.stderr
+
+
+def test_matched_table_uses_unrounded_contrasts_and_equal_totals():
+    from tools.planning import tables
+
+    rows, effects = [], []
+    for hazard, _ in tables.HAZARDS:
+        for group, _ in tables.GROUPS:
+            keys = dict(hazard=hazard, P_share_group=group, events="10")
+            effects.append(dict(keys, curve_minus_matched_pp="24.4357", ci_low_pp="14.57", ci_high_pp="34.85"))
+            for method, pct in (("matched", "21.787"), ("P/N", "46.223")):
+                rows.append(dict(keys, subset="positive", predictor=method, total_budget="1000",
+                                 mean_budget="100", mean_met_reference_pct=pct))
+    output = tables.matched_rows(rows, effects)
+    assert "21.8 & 46.2 & $24.4" in output[1]
+    rows[-1]["total_budget"] = "999"
+    with pytest.raises(ValueError, match="Unequal point totals"):
+        tables.matched_rows(rows, effects)

@@ -1,8 +1,8 @@
-"""LaTeX tables of the planning analysis, written from the CSV files of planning.py.
+"""LaTeX tables of the planning analysis, written from the CSV files of planning.py and diagnostics.py.
 
-    python tables.py --results RESULTS --heldout HELDOUT_PRECISION_CSV --out NEW_OR_EXISTING_DIRECTORY
+    python tables.py --results RESULTS [--diagnostics DIAGNOSTICS] --heldout HELDOUT_PRECISION_CSV --out NEW_OR_EXISTING_DIRECTORY
 
-Writes table2.tex (main text), s21.tex to s25.tex and examples.tex (supplement). HELDOUT_PRECISION_CSV is
+Writes table2.tex and, with --diagnostics, table3.tex (main text), s21.tex to s25.tex and examples.tex (supplement). HELDOUT_PRECISION_CSV is
 development_followup/tables/heldout_precision.csv of this archive. Standard library only.
 """
 import argparse
@@ -42,13 +42,45 @@ def table(path, caption, label, columns, body, size="footnotesize", gap="3.4pt",
     path.write_text("\n".join(text), encoding="utf-8")
 
 
+def matched_rows(budget, effects):
+    """Table 3. Compare the same event set, with matched totals within hazards."""
+    lines = []
+    for hazard, name in HAZARDS:
+        if lines:
+            lines.append(r"\midrule")
+        lines.append(r"\multicolumn{7}{@{}l}{\emph{" + name + r"}} \\")
+        for group, label in GROUPS:
+            keys = dict(hazard=hazard, P_share_group=group)
+            pair = [pick(budget, subset="positive", predictor=design, **keys)
+                    for design in ("matched", "P/N")]
+            effect = pick(effects, **keys)
+            if any(row["events"] != effect["events"] for row in pair):
+                raise ValueError("Unmatched event counts in the budget comparison")
+            if group == "all" and pair[0]["total_budget"] != pair[1]["total_budget"]:
+                raise ValueError("Unequal point totals in the matched comparison")
+            delta, lo, hi = (float(effect[k]) for k in ("curve_minus_matched_pp", "ci_low_pp", "ci_high_pp"))
+            first, second = (float(row["mean_met_reference_pct"]) for row in pair)
+            if not math.isclose(second - first, delta, abs_tol=0.002):
+                raise ValueError("Budget contrast differs from the reported probabilities")
+            cells = [label, effect["events"]]
+            cells.extend(f"{float(row[k]):.1f}" for k in ("mean_budget", "mean_met_reference_pct") for row in pair)
+            cells.append(rf"${delta:.1f}\,[{lo:.1f}, {hi:.1f}]$")
+            lines.append(" & ".join(cells) + r" \\")
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--heldout", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--diagnostics", type=Path, help="Directory of diagnostic CSVs for Table 3")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.diagnostics:
+        lines = matched_rows(rows(args.diagnostics / "budget_check.csv"),
+                             rows(args.diagnostics / "matched_difference.csv"))
+        (args.out / "table3.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     budget, need, ratio, stop, curve, bias = (rows(args.results / f"{n}.csv") for n in ("summary_by_budget", "points_needed", "points_ratio", "doubling_summary", "planning_curve", "label_error_bias"))
     held, single = rows(args.heldout), [r for r in rows(args.results / "curves.csv") if r["halfwidth_A"]]          # events with A > 0
 

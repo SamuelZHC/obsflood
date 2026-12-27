@@ -25,7 +25,7 @@ python -B tools/planning/diagnostics.py --archive "$EVIDENCE" --out "$OUT/diagno
 printf 'Results: %s\n' "$OUT/diagnostics"
 ```
 
-第一项检查附件完整性并重算部分表格。第二项默认读取已保存的规划结果，进行补充验证。若要从分层计数重新计算样本量、重绘**图 3–5**、复算**表 2 和表 S18–S29**，请按[复现指南](docs/REPRODUCIBILITY.md#manuscript-attachment)操作。新结果应放在附件目录之外。
+第一项检查附件完整性并重算部分表格。第二项默认读取已保存的规划结果，进行补充验证。若要从分层计数重新计算样本量、重绘**图 3–5**、复算**表 2–3 和表 S18–S29**，请按[复现指南](docs/REPRODUCIBILITY.md#manuscript-attachment)操作。新结果应放在附件目录之外。
 
 ## 主要发现
 

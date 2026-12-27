@@ -268,12 +268,12 @@ Run the following in the same shell. To use the supplied planning results instea
 ```bash
 RESULTS="$OUT/results"
 python -B tools/planning/planning.py --archive "$EVIDENCE" --out "$RESULTS" --jobs 4
-python -B tools/planning/tables.py --results "$RESULTS" \
+python -B tools/planning/diagnostics.py --archive "$EVIDENCE" \
+    --results "$RESULTS" --out "$OUT/diagnostics"
+python -B tools/planning/tables.py --diagnostics "$OUT/diagnostics" --results "$RESULTS" \
     --heldout "$EVIDENCE/development_followup/tables/heldout_precision.csv" --out "$OUT/tables"
 python -B tools/planning/figures.py --results "$RESULTS" \
     --heldout "$OUT/heldout" --out "$OUT/figures"
-python -B tools/planning/diagnostics.py --archive "$EVIDENCE" \
-    --results "$RESULTS" --out "$OUT/diagnostics"
 ```
 
 To use only the attachment, follow its README and use its `planning_20261227/` scripts. To redraw the manuscript figures directly from archived summaries, pass `--heldout "$EVIDENCE/reviewer_outputs/figure8_s20"` to `figures.py`. The `tables.py` command instead reads a single CSV file.
@@ -283,7 +283,7 @@ To use only the attachment, follow its README and use its `planning_20261227/` s
 | `results/record.json` | Event counts, numerical agreement with 544 stored design calculations at 50 and 100 points and an interpolation check |
 | `figures/fig_heldout.pdf` | Figure 3, held-out coverage and grouped widths |
 | `figures/fig_needed.pdf`, `figures/fig_examples.pdf` | Figures 4–5, sample budgets and worked surveys |
-| `tables/` | Table 2 and Tables S21–S25, including multipart tables, and the worked examples in Section S5 |
+| `tables/` | Tables 2–3 and S21–S25, including multipart tables, and the worked examples in Section S5 |
 | `diagnostics/` | Additional checks for Section S5 and Tables S26–S29, covering fixed budgets, stopping, label errors and the retrospective equal-allocation comparison |
 
 Compare the outputs with the supplied `planning_20261227/results/`, `latex/`, `figures/` and `diagnostics/` files. Check numerical differences before rounding. Software versions and plot metadata can affect file digests. The original planning computation used Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1. The later review used Python 3.12.16 with the same NumPy and SciPy versions. See [methods](METHODS.md#sample-planning) for the design and [results](PAPER_CHANGES.md) for interpretation.

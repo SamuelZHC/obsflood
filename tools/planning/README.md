@@ -21,15 +21,15 @@ OUT=/path/to/new_output
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
 python -B planning.py --archive "$ARCHIVE" --out "$OUT/results" --jobs 4
-python -B tables.py --results "$OUT/results" --out "$OUT/latex" \
+python -B diagnostics.py --archive "$ARCHIVE" --out "$OUT/diagnostics" \
+    --results "$OUT/results"
+python -B tables.py --diagnostics "$OUT/diagnostics" --results "$OUT/results" --out "$OUT/latex" \
     --heldout "$ARCHIVE/development_followup/tables/heldout_precision.csv"
 python -B figures.py --results "$OUT/results" --out "$OUT/figures" \
     --heldout "$ARCHIVE/reviewer_outputs/figure8_s20"
-python -B diagnostics.py --archive "$ARCHIVE" --out "$OUT/diagnostics" \
-    --results "$OUT/results"
 ```
 
-To recompute only the diagnostics, omit `--results` in the last command. The
+To recompute only the diagnostics, omit `--results` from the diagnostics command. The
 default is `$ARCHIVE/planning_20261227/results`. Results and diagnostics require
 new output directories. Keep all outputs outside the input archive. For tables
 and figures use fresh directories to avoid replacing existing files.
@@ -39,7 +39,7 @@ and figures use fresh directories to avoid replacing existing files.
 `planning.py` uses only development counts and cutpoints. It checks its
 enumeration against 544 stored results for equal allocation, then writes event
 and summary CSVs and an environment record. `tables.py` produces the LaTeX
-bodies for Table 2, Tables S21–S25 and the worked examples. `figures.py` draws
+bodies for Tables 2–3, Tables S21–S25 and the worked examples. `figures.py` draws
 Figures 3–5. Figure 3 uses stored summaries and a historical input folder name.
 Figure 5c pools surveys from 41 development floods to distinguish coverage
 among all surveys from coverage among those meeting the stopping criterion.
