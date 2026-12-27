@@ -8,9 +8,13 @@ How many points should an analyst check before reporting water or burned area? O
 
 The measured area is the sum of reference-labelled pixels on at most 64 scored image chips per event. Some flood datasets include permanent water. Overlapping chips can count a location more than once. We draw labels from existing masks. This design measures sampling uncertainty on those observations and leaves the cost and reliability of independent human interpretation open.
 
+We completed the [held-out evaluation](docs/METHODS.md#frozen-confirmation-and-subsequent-analyses) on 19 November 2026 (Supplement S2). The [first public code snapshot](https://github.com/SamuelZHC/obsflood/tree/8b9982aba19dee47958d161f585999f587a952a8) is dated 15 December. Later that month we used archived counts and summaries to explore sample sizes and allocation rules (Supplement S5).
+
 For the planning analyses alone, download **ObsFlood_Sampling_Data.zip** from the [sampling data release](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27). Unzip it and use the [five standalone commands](tools/planning/README.md) with the extracted data directory. The full attachment below also includes the historical record and its verifier.
 
 ## Reproduce the sample planning results
+
+The current scripts recognise both [attachment layouts](docs/REPRODUCIBILITY.md#manuscript-attachment). Extract each archive separately and keep its directory names intact.
 
 Use a checkout of this [source repository](https://github.com/SamuelZHC/obsflood) and the extracted manuscript attachment `ObsFlood_Reproducibility_Materials.zip`. The CPU workflow uses the supplied counts and event summaries. It requires neither training nor imagery. Run the following from the repository root with Python 3.11 or newer. Replace the example path with the directory containing the attachment's `MANIFEST.json`.
 

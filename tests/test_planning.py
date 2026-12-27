@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tools import figure_confirmation
+from tools.planning import archive_paths
 from tools.planning import diagnostics as d
 from tools.planning import planning as p
 
@@ -109,9 +111,10 @@ def test_stopping_criterion_and_reference_relative_target_can_differ(monkeypatch
     assert arr[:, 3].tolist() == [0, 1, 1]
 
 
-@pytest.mark.parametrize("script", ["planning.py", "diagnostics.py", "tables.py"])
+@pytest.mark.parametrize("script", ["planning.py", "diagnostics.py", "budget_grid.py", "tables.py",
+                                    "../figure_confirmation.py"])
 def test_standalone_help_from_another_directory(tmp_path, script):
-    path = Path(p.__file__).with_name(script)
+    path = (Path(p.__file__).parent / script).resolve()
     run = subprocess.run(
         [sys.executable, "-B", str(path), "--help"], cwd=tmp_path, text=True, capture_output=True
     )
@@ -119,9 +122,42 @@ def test_standalone_help_from_another_directory(tmp_path, script):
     assert "--out" in run.stdout
 
 
-def test_diagnostic_cli_reads_data_only(tmp_path):
+@pytest.mark.parametrize(("evidence", "analysis"), [
+    ("submission_evidence", "planning"),
+    ("submission_evidence_20261215", "planning_20261227"),
+])
+def test_archive_inputs(tmp_path, evidence, analysis):
+    audit = tmp_path / evidence / "stored_audit"
+    audit.mkdir(parents=True)
+    (audit / "fixed_development_cuts.csv").write_text(
+        "hazard,development_cut_low,development_cut_high\nflood,0.05,0.2\n"
+    )
+    results = tmp_path / analysis / "results"
+    results.mkdir(parents=True)
+    assert archive_paths.archived_results(tmp_path) == results
+    assert p.cutpoints(tmp_path, "flood") == (0.05, 0.2)
+    # Without the full attachment the next missing input is the confirmation summary.
+    with pytest.raises(ValueError, match=r"Missing summary input: .*summary\.csv"):
+        figure_confirmation.collect(tmp_path)
+
+
+@pytest.mark.parametrize(("resolver", "name", "dated"), [
+    (archive_paths.archived_results, "planning", "planning_20261227"),
+    (archive_paths.stored_audit, "submission_evidence", "submission_evidence_20261215"),
+])
+def test_missing_and_duplicate_archive_directories(tmp_path, resolver, name, dated):
+    with pytest.raises(FileNotFoundError, match=f"{name} or {dated}"):
+        resolver(tmp_path)
+    (tmp_path / name).mkdir()
+    (tmp_path / dated).mkdir()
+    with pytest.raises(ValueError, match="Extract each archive separately"):
+        resolver(tmp_path)
+
+
+@pytest.mark.parametrize("directory", ["planning", "planning_20261227"])
+def test_diagnostic_cli_reads_data_only(tmp_path, directory):
     archive = tmp_path / "archive"
-    files = archive / "planning_20261227"
+    files = archive / directory
     files.mkdir(parents=True)
     (files / "planning.py").write_text("raise RuntimeError('archive code executed')")
     cmd = [sys.executable, "-B", d.__file__, "--archive", str(archive), "--out"]

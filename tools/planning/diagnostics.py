@@ -11,9 +11,10 @@ import numpy as np
 from scipy.stats import spearmanr
 
 if __package__:
-    from . import allocation, planning as p
+    from . import allocation, archive_paths, planning as p
 else:
     import allocation
+    import archive_paths
     import planning as p
 
 LOW, HIGH = np.log([p.BUDGETS[0], p.BUDGETS[-1]])
@@ -316,7 +317,7 @@ def equal_budget(hz, archive, train, out):
     a, b = p.fit_line(x, y, LOW, HIGH)
     stored = {
         int(r["n"]): r
-        for r in p.rows(archive / "submission_evidence_20261215/stored_audit/heldout_width_scales.csv")
+        for r in p.rows(archive_paths.stored_audit(archive) / "heldout_width_scales.csv")
         if r["method"] == "stratified Wilson" and r["hazard"] == hz
     }
     data = json.loads((archive / f"development_followup/record/registration/rows_{hz}.json").read_text())[
@@ -429,7 +430,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True, help="extracted reproducibility archive")
     parser.add_argument(
-        "--results", type=Path, help="planning.py outputs (default: archived planning_20261227/results)"
+        "--results", type=Path, help="planning.py outputs (default: planning results in the archive)"
     )
     parser.add_argument("--out", type=Path, required=True, help="new directory for the summary CSVs")
     args = parser.parse_args()
@@ -437,8 +438,8 @@ def main():
         parser.error("--out must be a new directory")
     if not args.archive.is_dir():
         parser.error("--archive must be an extracted archive directory")
-    results = args.results or args.archive / "planning_20261227/results"
     try:
+        results = args.results or archive_paths.archived_results(args.archive)
         tables = analyse(args.archive, results)
     except (FileNotFoundError, ValueError, KeyError) as exc:
         parser.error(f"check input files: {exc}")

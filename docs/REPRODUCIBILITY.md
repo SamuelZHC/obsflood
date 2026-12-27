@@ -220,6 +220,15 @@ The attachment supports recalculation from the supplied summaries and counts. Mo
 
 Extract `ObsFlood_Reproducibility_Materials.zip` from the paper's supplementary files. Set `EVIDENCE` below to the directory containing `MANIFEST.json`. Use a fresh output directory outside the extracted archive. The verifier checks for missing, modified and extra files, so keep outputs and Python caches separate.
 
+The current repository reads both layouts automatically. Extract each archive into its own directory. Renaming folders invalidates the attachment manifest.
+
+| Input | Attachment with short names | Earlier attachment and public data release |
+|---|---|---|
+| Planning results | `planning/results/` | `planning_20261227/results/` |
+| Development cutpoints and held-out summaries | `submission_evidence/stored_audit/` | `submission_evidence_20261215/stored_audit/` |
+
+For the [source snapshot cited in the paper](https://github.com/SamuelZHC/obsflood/tree/f95dd4e200d9a8e8f742f8e74f5ef5139e5d147d), use the public data release or the earlier attachment. The attachment with short names includes scripts adapted to those paths. The verifier and `figure_confirmation.py` require a full attachment. With the smaller data release, use the [planning commands](../tools/planning/README.md) to redraw Figures 3–5 from archived summaries.
+
 ### Verify and redraw the saved results
 
 Run from the public source checkout. The planning workflow uses Python 3.11 or newer with NumPy, SciPy and Matplotlib. Install Liberation Sans for consistent figure typography.
@@ -263,7 +272,7 @@ Figure 1 needs the original image chips and predictions. The attachment supplies
 
 ### Recompute the planning analysis
 
-Run the following in the same shell. To use the supplied planning results instead, skip the first two lines and set `RESULTS="$EVIDENCE/planning_20261227/results"`. Adjust `--jobs` to the available CPU cores.
+Run the following in the same shell. Adjust `--jobs` to the available CPU cores. To use the supplied results, skip the first two lines and set `RESULTS="$EVIDENCE/planning/results"` or `RESULTS="$EVIDENCE/planning_20261227/results"` according to the table above.
 
 ```bash
 RESULTS="$OUT/results"
@@ -277,7 +286,7 @@ python -B tools/planning/figures.py --results "$RESULTS" \
     --heldout "$OUT/heldout" --out "$OUT/figures"
 ```
 
-To use only the attachment, follow its README and use its `planning_20261227/` scripts. To redraw the manuscript figures directly from archived summaries, pass `--heldout "$EVIDENCE/reviewer_outputs/figure8_s20"` to `figures.py`. The `tables.py` command instead reads a single CSV file.
+To use only the attachment, follow its README and run its own scripts. To redraw the manuscript figures directly from archived summaries, pass `--heldout "$EVIDENCE/reviewer_outputs/figure8_s20"` to `figures.py`. The `tables.py` command reads a single held-out CSV file.
 
 | Output | What to check |
 |---|---|
@@ -288,7 +297,7 @@ To use only the attachment, follow its README and use its `planning_20261227/` s
 | `grid/` | Even and square-root allocations at 30 budget levels per hazard and the 51-level flood check (Tables S31–S32) |
 | `diagnostics/` | Additional checks for Section S5 and Tables S26–S31, covering fixed budgets, stopping, label errors and the retrospective equal-allocation comparison |
 
-Compare the outputs with the supplied `planning_20261227/results/`, `latex/`, `figures/`, `grid/` and `diagnostics/` files. Check numerical differences before rounding. Software versions and plot metadata can affect file digests. The original planning computation used Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1. The later review used Python 3.12.16 with the same NumPy and SciPy versions. See [methods](METHODS.md#sample-planning) for the design and [results](PAPER_CHANGES.md) for interpretation.
+Compare outputs with `results/`, `latex/`, `figures/`, `grid/` and `diagnostics/` under the attachment's planning directory. Check numerical differences before rounding. Software versions and plot metadata can affect file digests. The original planning computation used Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1. The later review used Python 3.12.16 with the same NumPy and SciPy versions. See [methods](METHODS.md#sample-planning) for the design and [results](PAPER_CHANGES.md) for interpretation.
 
 ### Distinguish the recorded versions
 

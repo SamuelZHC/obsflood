@@ -16,6 +16,11 @@ import numpy as np
 import scipy
 from scipy import stats
 
+if __package__:
+    from . import archive_paths
+else:
+    import archive_paths
+
 Z = stats.norm.ppf(0.95)
 BUDGETS = (25, 50, 100, 200, 400, 800, 1600, 3200, 6400)
 SHARES = (0.50, 0.30, 0.15)                    # share of the points placed in the mapped hazard
@@ -41,7 +46,7 @@ def write(path, table):
 
 def cutpoints(archive, hazard):
     """Terciles of P/N over all development events, as stored for the earlier analyses."""
-    stored = rows(Path(archive) / "submission_evidence_20261215/stored_audit/fixed_development_cuts.csv")
+    stored = rows(archive_paths.stored_audit(archive) / "fixed_development_cuts.csv")
     cuts = {(float(r["development_cut_low"]), float(r["development_cut_high"])) for r in stored if r["hazard"] == hazard}
     assert len(cuts) == 1
     return cuts.pop()
@@ -291,8 +296,11 @@ def main():
         parser.error("--jobs must be a positive integer")
     if args.out.exists():
         parser.error("--out must point to a new directory")
+    try:
+        events = {hz: load(args.archive, hz) for hz in ("flood", "fire")}
+    except (FileNotFoundError, ValueError, KeyError) as exc:
+        parser.error(f"check input files: {exc}")
     args.out.mkdir(parents=True)
-    events = {hz: load(args.archive, hz) for hz in ("flood", "fire")}
     everything = events["flood"] + events["fire"]
 
     # 0. The function reproduces the stored design results of the archive at 50 and 100 points, equal allocation.

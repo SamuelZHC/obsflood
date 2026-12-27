@@ -19,6 +19,11 @@ from pathlib import Path
 import platform
 import statistics
 
+if __package__:
+    from .planning.archive_paths import stored_audit
+else:
+    from planning.archive_paths import stored_audit
+
 
 HAZARDS = ("flood", "fire")
 GROUPS = ("low", "mid", "high")
@@ -68,7 +73,7 @@ def write_csv(path, rows):
 def collect(root, review_csv=None):
     follow = root / "development_followup"
     files = {
-        "cuts": root / "submission_evidence_20261215/stored_audit/fixed_development_cuts.csv",
+        "cuts": stored_audit(root) / "fixed_development_cuts.csv",
         "coverage": follow / "record/confirmation/summary.csv",
         "s18": follow / "tables/heldout_precision.csv",
         **{h: follow / f"record/registration/rows_{h}.json" for h in HAZARDS},
@@ -265,7 +270,10 @@ def main():
     parser.add_argument("--review-csv", type=Path, help="optional independently generated review_precision.csv comparison")
     args = parser.parse_args()
     root, out = args.tables_root.resolve(), args.out.resolve()
-    coverage, precision, tolerance, provenance = collect(root, args.review_csv)
+    try:
+        coverage, precision, tolerance, provenance = collect(root, args.review_csv)
+    except (FileNotFoundError, ValueError) as exc:
+        parser.error(f"check input files: {exc}")
     out.mkdir(parents=True, exist_ok=False)
     provenance.update(plot(coverage, precision, out))
     write_csv(out / "figure8_coverage.csv", coverage)

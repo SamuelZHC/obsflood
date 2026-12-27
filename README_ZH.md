@@ -8,9 +8,13 @@ Ningsheng Liao、Haocheng Zhao、Bo Peng、Mi Zhu · [English](README.md)
 
 每场事件最多选取 64 个图块，统计参考产品标为水体或过火区域的有效像素。部分洪水产品包含永久水体，重叠图块可能重复计入同一位置，结果仅描述这些图块上的观测面积。参考点标签来自已有掩膜，实验没有测量真实人工判读的耗时或可靠性。
 
+我们于 2026 年 11 月 19 日完成[留出集评估](docs/METHODS.md#frozen-confirmation-and-subsequent-analyses)（补充材料 S2）。[首个公开代码快照](https://github.com/SamuelZHC/obsflood/tree/8b9982aba19dee47958d161f585999f587a952a8)的日期为 12 月 15 日。12 月下旬，我们利用已保存的分层计数和事件汇总，进一步分析了样本量和分配规则（补充材料 S5）。
+
 如只复算抽样规划，可从[匿名数据发布页](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27)下载 **ObsFlood_Sampling_Data.zip**，解压后按[五条独立命令](tools/planning/README.md)操作。下面的完整随稿附件另含历史记录和核验程序。
 
 ## 复算抽样规划结果
+
+当前脚本会自动识别[两种附件目录结构](docs/REPRODUCIBILITY.md#manuscript-attachment)。请分别解压各压缩包，保留包内原有目录名。
 
 使用[源码仓库](https://github.com/SamuelZHC/obsflood)和随稿附件 `ObsFlood_Reproducibility_Materials.zip`。先解压附件，把下方 `EVIDENCE` 改为包含 `MANIFEST.json` 的目录。用 Python 3.11 或更高版本在仓库根目录执行。此流程只需 CPU 和已提供的计数及事件汇总，无须原始影像或训练模型。
 

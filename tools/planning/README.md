@@ -11,9 +11,11 @@ analyses into prespecified tests.
 
 Use Python 3.11 or newer with NumPy and SciPy. Drawing figures also requires
 Matplotlib and the Liberation Sans font. One tested environment used Python
-3.12.16, NumPy 2.5.5, SciPy 1.18.1 and Matplotlib 3.11.2. Run from this script
-directory (either `tools/planning/` or `planning_20261227/` in the attachment).
-The archive path must contain `development_followup/`. Set the two paths first.
+3.12.16, NumPy 2.5.5, SciPy 1.18.1 and Matplotlib 3.11.2. Run from this
+repository's `tools/planning/` directory with the scripts kept together.
+Set `ARCHIVE` to the extracted directory containing `development_followup/`.
+The scripts recognise both [directory layouts](../../docs/REPRODUCIBILITY.md#manuscript-attachment).
+Use a separate extraction for each archive.
 
 ```bash
 ARCHIVE=/path/to/ObsFlood_Sampling_Data
@@ -30,8 +32,11 @@ python -B figures.py --results "$OUT/results" --out "$OUT/figures" \
     --heldout "$ARCHIVE/reviewer_outputs/figure8_s20"
 ```
 
-The original public data release contains the inputs and seven earlier diagnostic files. Generate the updated diagnostics before building Table 3. To recompute only the diagnostics, omit `--results` from the diagnostics command. The
-default is `$ARCHIVE/planning_20261227/results`. Results and diagnostics require
+The original release describes four commands and contains seven diagnostic files.
+The workflow above generates nine diagnostics, including the two allocation files
+for Table 3, and adds `budget_grid.py` for Table S32. To use stored results, omit
+`--results` from `diagnostics.py` or `budget_grid.py`. They read `planning/results/`
+or `planning_20261227/results/` under `ARCHIVE`. Results and diagnostics require
 new output directories. Keep all outputs outside the input archive. For tables
 and figures use fresh directories to avoid replacing existing files.
 

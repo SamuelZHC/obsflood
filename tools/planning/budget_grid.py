@@ -12,9 +12,10 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from . import allocation, diagnostics, planning
+    from . import allocation, archive_paths, diagnostics, planning
 else:
     import allocation
+    import archive_paths
     import diagnostics
     import planning
 
@@ -111,8 +112,8 @@ def main():
         parser.error("--jobs must be a positive integer")
     if args.out.exists():
         parser.error("--out must be a new directory")
-    results = args.results or args.archive / "planning_20261227/results"
     try:
+        results = args.results or archive_paths.archived_results(args.archive)
         needs = {(r["hazard"], r["event_key"]): float(r["mapped30_tolerance_20"])
                  for r in planning.rows(results / "points_needed_events.csv")}
         with ProcessPoolExecutor(args.jobs) as pool:
