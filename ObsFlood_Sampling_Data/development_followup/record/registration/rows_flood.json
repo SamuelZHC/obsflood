@@ -1,0 +1,1924 @@
+{
+  "rows": [
+    {
+      "event": "e017",
+      "unit": "u032",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 308886.7892568753,
+      "true": 336633.0,
+      "pixels": 4026478.0,
+      "width": 1.3352358728138813,
+      "value": 1.0
+    },
+    {
+      "event": "e008",
+      "unit": "u002",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 389432.8630120337,
+      "true": 575626.0,
+      "pixels": 983040.0,
+      "width": 1.3352358728138811,
+      "value": 0.0
+    },
+    {
+      "event": "e010",
+      "unit": "u014",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 335046.172744448,
+      "true": 233302.0,
+      "pixels": 2555904.0,
+      "width": 1.3352358728138811,
+      "value": 1.0
+    },
+    {
+      "event": "e030",
+      "unit": "u032",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1290369.244951677,
+      "true": 1248902.0,
+      "pixels": 4194304.0,
+      "width": 1.3352358728138811,
+      "value": 1.0
+    },
+    {
+      "event": "e017",
+      "unit": "u032",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.6364765899328606,
+      "value": 0.955
+    },
+    {
+      "event": "e017",
+      "unit": "u032",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.49679016059989334,
+      "value": 0.96
+    },
+    {
+      "event": "e008",
+      "unit": "u002",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.24550658236414855,
+      "value": 0.9
+    },
+    {
+      "event": "e008",
+      "unit": "u002",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1752297139324405,
+      "value": 0.865
+    },
+    {
+      "event": "e010",
+      "unit": "u014",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.3684206288294183,
+      "value": 0.945
+    },
+    {
+      "event": "e010",
+      "unit": "u014",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.19719383571771124,
+      "value": 0.96
+    },
+    {
+      "event": "e030",
+      "unit": "u032",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.24006963350029642,
+      "value": 0.895
+    },
+    {
+      "event": "e030",
+      "unit": "u032",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1696053223593778,
+      "value": 0.88
+    },
+    {
+      "event": "e042",
+      "unit": "u007",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 210869.1345187456,
+      "true": 219406.0,
+      "pixels": 1396580.0,
+      "width": 1.4633521073260622,
+      "value": 1.0
+    },
+    {
+      "event": "e058",
+      "unit": "u001",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 297506.60768958053,
+      "true": 210394.0,
+      "pixels": 1446293.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e060",
+      "unit": "u018",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 644642.7495608707,
+      "true": 776856.0,
+      "pixels": 2722048.0,
+      "width": 1.463352107326062,
+      "value": 1.0
+    },
+    {
+      "event": "e056",
+      "unit": "u019",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 28224.91971606654,
+      "true": 22175.0,
+      "pixels": 1641669.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e059",
+      "unit": "u005",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 76947.00466805289,
+      "true": 1380.0,
+      "pixels": 670920.0,
+      "width": 1.4633521073260625,
+      "value": 0.0
+    },
+    {
+      "event": "e026",
+      "unit": "u011",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 19603.117100188916,
+      "true": 1468.0,
+      "pixels": 2030866.0,
+      "width": 1.4633521073260622,
+      "value": 0.0
+    },
+    {
+      "event": "e037",
+      "unit": "u018",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 628341.5197016423,
+      "true": 542852.0,
+      "pixels": 3496395.0,
+      "width": 1.4633521073260622,
+      "value": 1.0
+    },
+    {
+      "event": "e053",
+      "unit": "u007",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 159775.23526876955,
+      "true": 165162.0,
+      "pixels": 1090340.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e063",
+      "unit": "u001",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 328192.0464504512,
+      "true": 70237.0,
+      "pixels": 877382.0,
+      "width": 1.4633521073260622,
+      "value": 1.0
+    },
+    {
+      "event": "e004",
+      "unit": "u018",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 830003.1838707884,
+      "true": 623627.0,
+      "pixels": 4156343.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e052",
+      "unit": "u036",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 112782.01803274131,
+      "true": 76607.0,
+      "pixels": 993850.0,
+      "width": 1.4633521073260622,
+      "value": 1.0
+    },
+    {
+      "event": "e016",
+      "unit": "u027",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 406056.6321645264,
+      "true": 461952.0,
+      "pixels": 1099517.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e036",
+      "unit": "u028",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1095827.2526807496,
+      "true": 874698.0,
+      "pixels": 4164406.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e027",
+      "unit": "u019",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 85335.99102991715,
+      "true": 53831.0,
+      "pixels": 4052099.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e044",
+      "unit": "u005",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1457.665923302522,
+      "true": 1523.0,
+      "pixels": 35993.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e051",
+      "unit": "u011",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 15483.824158382635,
+      "true": 1673.0,
+      "pixels": 851968.0,
+      "width": 1.4633521073260625,
+      "value": 0.0
+    },
+    {
+      "event": "e032",
+      "unit": "u018",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1685672.8829468507,
+      "true": 1412695.0,
+      "pixels": 4194304.0,
+      "width": 1.4633521073260625,
+      "value": 1.0
+    },
+    {
+      "event": "e047",
+      "unit": "u033",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 66732.3653655299,
+      "true": 40396.0,
+      "pixels": 355020.0,
+      "width": 1.4633521073260622,
+      "value": 1.0
+    },
+    {
+      "event": "e015",
+      "unit": "u012",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 28973.401855561737,
+      "true": 67382.0,
+      "pixels": 421465.0,
+      "width": 1.4633521073260625,
+      "value": 0.0
+    },
+    {
+      "event": "e042",
+      "unit": "u007",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.45516996145239114,
+      "value": 0.96
+    },
+    {
+      "event": "e042",
+      "unit": "u007",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.24272054616121175,
+      "value": 0.955
+    },
+    {
+      "event": "e058",
+      "unit": "u001",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.23699407544203235,
+      "value": 0.945
+    },
+    {
+      "event": "e058",
+      "unit": "u001",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.17981954010669607,
+      "value": 0.89
+    },
+    {
+      "event": "e060",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.3813338823870015,
+      "value": 0.945
+    },
+    {
+      "event": "e060",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.2654473632048289,
+      "value": 0.925
+    },
+    {
+      "event": "e056",
+      "unit": "u019",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 2.839423024579125,
+      "value": 0.905
+    },
+    {
+      "event": "e056",
+      "unit": "u019",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.4924897077118164,
+      "value": 0.98
+    },
+    {
+      "event": "e059",
+      "unit": "u005",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.39602015257991285,
+      "value": 0.945
+    },
+    {
+      "event": "e059",
+      "unit": "u005",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.2074315473429506,
+      "value": 0.87
+    },
+    {
+      "event": "e026",
+      "unit": "u011",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 5.0563460750066085,
+      "value": 0.985
+    },
+    {
+      "event": "e026",
+      "unit": "u011",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 2.65792981577702,
+      "value": 0.99
+    },
+    {
+      "event": "e037",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.2712929247186206,
+      "value": 0.96
+    },
+    {
+      "event": "e037",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.14660501223361308,
+      "value": 0.98
+    },
+    {
+      "event": "e053",
+      "unit": "u007",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.47600559541588683,
+      "value": 0.94
+    },
+    {
+      "event": "e053",
+      "unit": "u007",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.35913401063881567,
+      "value": 0.905
+    },
+    {
+      "event": "e063",
+      "unit": "u001",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.12854997472200158,
+      "value": 0.945
+    },
+    {
+      "event": "e063",
+      "unit": "u001",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.07756902784954975,
+      "value": 0.93
+    },
+    {
+      "event": "e004",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.24507050158635701,
+      "value": 0.95
+    },
+    {
+      "event": "e004",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.18556005626347455,
+      "value": 0.92
+    },
+    {
+      "event": "e052",
+      "unit": "u036",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.42934568682969276,
+      "value": 0.95
+    },
+    {
+      "event": "e052",
+      "unit": "u036",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.2259270182154558,
+      "value": 0.95
+    },
+    {
+      "event": "e016",
+      "unit": "u027",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.24115318372289501,
+      "value": 0.855
+    },
+    {
+      "event": "e016",
+      "unit": "u027",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1672490378938191,
+      "value": 0.85
+    },
+    {
+      "event": "e036",
+      "unit": "u028",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.1973537937665564,
+      "value": 0.975
+    },
+    {
+      "event": "e036",
+      "unit": "u028",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.14085533260299882,
+      "value": 0.915
+    },
+    {
+      "event": "e027",
+      "unit": "u019",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 2.3164633831558175,
+      "value": 0.925
+    },
+    {
+      "event": "e027",
+      "unit": "u019",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.2174509910033908,
+      "value": 0.9
+    },
+    {
+      "event": "e044",
+      "unit": "u005",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.8667941172170963,
+      "value": 0.925
+    },
+    {
+      "event": "e044",
+      "unit": "u005",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.2363784699787854,
+      "value": 0.925
+    },
+    {
+      "event": "e051",
+      "unit": "u011",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 2.6847208734211083,
+      "value": 0.965
+    },
+    {
+      "event": "e051",
+      "unit": "u011",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.4111734473024806,
+      "value": 0.92
+    },
+    {
+      "event": "e032",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.1370004472682172,
+      "value": 0.93
+    },
+    {
+      "event": "e032",
+      "unit": "u018",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.09312829428109816,
+      "value": 0.93
+    },
+    {
+      "event": "e047",
+      "unit": "u033",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.2579863740721411,
+      "value": 0.975
+    },
+    {
+      "event": "e047",
+      "unit": "u033",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1384748194417079,
+      "value": 0.935
+    },
+    {
+      "event": "e015",
+      "unit": "u012",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.5210241730944216,
+      "value": 0.88
+    },
+    {
+      "event": "e015",
+      "unit": "u012",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.0680841381011628,
+      "value": 0.92
+    },
+    {
+      "event": "e031",
+      "unit": "u008",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 386119.5567935881,
+      "true": 142309.0,
+      "pixels": 1886527.0,
+      "width": 1.6148770080523627,
+      "value": 1.0
+    },
+    {
+      "event": "e000",
+      "unit": "u006",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 65315.42587207584,
+      "true": 89981.0,
+      "pixels": 1282544.0,
+      "width": 1.6148770080523627,
+      "value": 1.0
+    },
+    {
+      "event": "e049",
+      "unit": "u017",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 84677.15576578466,
+      "true": 73547.0,
+      "pixels": 314534.0,
+      "width": 1.614877008052363,
+      "value": 1.0
+    },
+    {
+      "event": "e005",
+      "unit": "u008",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1763806.2558311578,
+      "true": 1838554.0,
+      "pixels": 4062910.0,
+      "width": 1.614877008052363,
+      "value": 1.0
+    },
+    {
+      "event": "e023",
+      "unit": "u006",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 76889.37957671688,
+      "true": 216196.0,
+      "pixels": 1816129.0,
+      "width": 1.6148770080523625,
+      "value": 0.0
+    },
+    {
+      "event": "e041",
+      "unit": "u029",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 207100.80570616247,
+      "true": 662603.0,
+      "pixels": 662603.0,
+      "width": 1.6148770080523625,
+      "value": 0.0
+    },
+    {
+      "event": "e007",
+      "unit": "u017",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 10033.758132823523,
+      "true": 6481.0,
+      "pixels": 51455.0,
+      "width": 1.614877008052363,
+      "value": 1.0
+    },
+    {
+      "event": "e031",
+      "unit": "u008",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.3314465290514176,
+      "value": 0.96
+    },
+    {
+      "event": "e031",
+      "unit": "u008",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.22322774383569158,
+      "value": 0.865
+    },
+    {
+      "event": "e000",
+      "unit": "u006",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.460750571353379,
+      "value": 0.915
+    },
+    {
+      "event": "e000",
+      "unit": "u006",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.9638251970896368,
+      "value": 0.935
+    },
+    {
+      "event": "e049",
+      "unit": "u017",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.23410889465165696,
+      "value": 0.96
+    },
+    {
+      "event": "e049",
+      "unit": "u017",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.13186518046377319,
+      "value": 0.915
+    },
+    {
+      "event": "e005",
+      "unit": "u008",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.1364130301985591,
+      "value": 0.935
+    },
+    {
+      "event": "e005",
+      "unit": "u008",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.09070307542824156,
+      "value": 0.885
+    },
+    {
+      "event": "e023",
+      "unit": "u006",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 2.194611849124749,
+      "value": 0.9
+    },
+    {
+      "event": "e023",
+      "unit": "u006",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.6506578606865916,
+      "value": 0.93
+    },
+    {
+      "event": "e041",
+      "unit": "u029",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.09558833766220284,
+      "value": 1.0
+    },
+    {
+      "event": "e041",
+      "unit": "u029",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.049266086301222985,
+      "value": 1.0
+    },
+    {
+      "event": "e007",
+      "unit": "u017",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.3562590028370481,
+      "value": 0.895
+    },
+    {
+      "event": "e007",
+      "unit": "u017",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.19133943245075416,
+      "value": 0.95
+    },
+    {
+      "event": "e045",
+      "unit": "u025",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 93882.00081005142,
+      "true": 38471.0,
+      "pixels": 2834336.0,
+      "width": 1.1895193937438975,
+      "value": 1.0
+    },
+    {
+      "event": "e012",
+      "unit": "u024",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 256606.79174358447,
+      "true": 349911.0,
+      "pixels": 3025694.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e061",
+      "unit": "u026",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 183995.84995202936,
+      "true": 57830.0,
+      "pixels": 1972046.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e057",
+      "unit": "u024",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 487246.32611302164,
+      "true": 466001.0,
+      "pixels": 1283571.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e050",
+      "unit": "u010",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 346049.00635610387,
+      "true": 66127.0,
+      "pixels": 2772862.0,
+      "width": 1.1895193937438973,
+      "value": 0.0
+    },
+    {
+      "event": "e003",
+      "unit": "u003",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 725044.296704806,
+      "true": 682271.0,
+      "pixels": 3114477.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e025",
+      "unit": "u013",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 54432.1632140946,
+      "true": 11077.0,
+      "pixels": 988190.0,
+      "width": 1.1895193937438973,
+      "value": 0.0
+    },
+    {
+      "event": "e006",
+      "unit": "u025",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 194688.4382357849,
+      "true": 136073.0,
+      "pixels": 1638400.0,
+      "width": 1.1895193937438975,
+      "value": 1.0
+    },
+    {
+      "event": "e020",
+      "unit": "u024",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 435142.7821690098,
+      "true": 475081.0,
+      "pixels": 4192260.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e021",
+      "unit": "u000",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1037183.972116184,
+      "true": 1056008.0,
+      "pixels": 4194304.0,
+      "width": 1.189519393743897,
+      "value": 1.0
+    },
+    {
+      "event": "e062",
+      "unit": "u026",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 273704.077951802,
+      "true": 219525.0,
+      "pixels": 2078690.0,
+      "width": 1.1895193937438975,
+      "value": 1.0
+    },
+    {
+      "event": "e019",
+      "unit": "u009",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 396544.62950079725,
+      "true": 487742.0,
+      "pixels": 4155811.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e024",
+      "unit": "u024",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 34447.97796211827,
+      "true": 29649.0,
+      "pixels": 171280.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e034",
+      "unit": "u031",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 724768.6025424241,
+      "true": 412816.0,
+      "pixels": 4108139.0,
+      "width": 1.1895193937438975,
+      "value": 1.0
+    },
+    {
+      "event": "e033",
+      "unit": "u010",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1745922.0939141912,
+      "true": 24745.0,
+      "pixels": 4160483.0,
+      "width": 1.1895193937438973,
+      "value": 0.0
+    },
+    {
+      "event": "e009",
+      "unit": "u003",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 1188467.6335117903,
+      "true": 1083243.0,
+      "pixels": 4185444.0,
+      "width": 1.1895193937438973,
+      "value": 1.0
+    },
+    {
+      "event": "e048",
+      "unit": "u013",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 50908.727675199734,
+      "true": 30891.0,
+      "pixels": 742407.0,
+      "width": 1.1895193937438975,
+      "value": 1.0
+    },
+    {
+      "event": "e045",
+      "unit": "u025",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.473108867034165,
+      "value": 0.95
+    },
+    {
+      "event": "e045",
+      "unit": "u025",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.7742134875993497,
+      "value": 0.89
+    },
+    {
+      "event": "e012",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.0594979184926157,
+      "value": 0.935
+    },
+    {
+      "event": "e012",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.6549708471042538,
+      "value": 0.895
+    },
+    {
+      "event": "e061",
+      "unit": "u026",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.48816732985981404,
+      "value": 0.945
+    },
+    {
+      "event": "e061",
+      "unit": "u026",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.26164179297428475,
+      "value": 0.925
+    },
+    {
+      "event": "e057",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.1301052865965818,
+      "value": 0.995
+    },
+    {
+      "event": "e057",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.0721335916891102,
+      "value": 0.895
+    },
+    {
+      "event": "e050",
+      "unit": "u010",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.35083787046646975,
+      "value": 0.935
+    },
+    {
+      "event": "e050",
+      "unit": "u010",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1883633023870324,
+      "value": 0.945
+    },
+    {
+      "event": "e003",
+      "unit": "u003",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.2150791417917398,
+      "value": 0.905
+    },
+    {
+      "event": "e003",
+      "unit": "u003",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.15073889717753616,
+      "value": 0.94
+    },
+    {
+      "event": "e025",
+      "unit": "u013",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.8592613769682376,
+      "value": 0.925
+    },
+    {
+      "event": "e025",
+      "unit": "u013",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.45238523294787963,
+      "value": 0.935
+    },
+    {
+      "event": "e006",
+      "unit": "u025",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.4085130475925844,
+      "value": 0.96
+    },
+    {
+      "event": "e006",
+      "unit": "u025",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.21554409318781567,
+      "value": 0.945
+    },
+    {
+      "event": "e020",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.691303101317957,
+      "value": 0.925
+    },
+    {
+      "event": "e020",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.4543529484471003,
+      "value": 0.925
+    },
+    {
+      "event": "e021",
+      "unit": "u000",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.27045982553063624,
+      "value": 0.915
+    },
+    {
+      "event": "e021",
+      "unit": "u000",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1985885781879796,
+      "value": 0.905
+    },
+    {
+      "event": "e062",
+      "unit": "u026",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.5425575598885455,
+      "value": 0.925
+    },
+    {
+      "event": "e062",
+      "unit": "u026",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.3578731690214058,
+      "value": 0.905
+    },
+    {
+      "event": "e019",
+      "unit": "u009",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.9361107367059254,
+      "value": 0.95
+    },
+    {
+      "event": "e019",
+      "unit": "u009",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.578920558015633,
+      "value": 0.905
+    },
+    {
+      "event": "e024",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.2425835745689331,
+      "value": 0.91
+    },
+    {
+      "event": "e024",
+      "unit": "u024",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.12946630865874983,
+      "value": 0.935
+    },
+    {
+      "event": "e034",
+      "unit": "u031",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.27316074631032805,
+      "value": 0.935
+    },
+    {
+      "event": "e034",
+      "unit": "u031",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.1549368589935958,
+      "value": 0.95
+    },
+    {
+      "event": "e033",
+      "unit": "u010",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.06328218824730923,
+      "value": 0.98
+    },
+    {
+      "event": "e033",
+      "unit": "u010",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.04479543497807757,
+      "value": 0.885
+    },
+    {
+      "event": "e009",
+      "unit": "u003",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.2380635712148842,
+      "value": 0.93
+    },
+    {
+      "event": "e009",
+      "unit": "u003",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.16983990270759497,
+      "value": 0.895
+    },
+    {
+      "event": "e048",
+      "unit": "u013",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.7081571380793602,
+      "value": 0.93
+    },
+    {
+      "event": "e048",
+      "unit": "u013",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.572533505354796,
+      "value": 0.925
+    },
+    {
+      "event": "e054",
+      "unit": "u030",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 113480.14215317665,
+      "true": 54456.0,
+      "pixels": 1704366.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e029",
+      "unit": "u022",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 60791.50553768239,
+      "true": 26914.0,
+      "pixels": 1177239.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e011",
+      "unit": "u020",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 214583.9598605088,
+      "true": 103857.0,
+      "pixels": 1963894.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e039",
+      "unit": "u035",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 113643.14885699467,
+      "true": 100384.0,
+      "pixels": 1462555.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e002",
+      "unit": "u016",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 14099.062395580384,
+      "true": 11545.0,
+      "pixels": 480635.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e013",
+      "unit": "u015",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 150640.40508161025,
+      "true": 107665.0,
+      "pixels": 1348993.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e038",
+      "unit": "u023",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 92598.33713752383,
+      "true": 41045.0,
+      "pixels": 2903440.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e028",
+      "unit": "u021",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 388636.50638237497,
+      "true": 258059.0,
+      "pixels": 4184742.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e022",
+      "unit": "u030",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 54120.221668171886,
+      "true": 25265.0,
+      "pixels": 1048576.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e040",
+      "unit": "u022",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 56740.712147396625,
+      "true": 39590.0,
+      "pixels": 473116.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e014",
+      "unit": "u034",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 47520.501054462075,
+      "true": 3937.0,
+      "pixels": 1048576.0,
+      "width": 1.3200737216456846,
+      "value": 0.0
+    },
+    {
+      "event": "e046",
+      "unit": "u020",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 360244.5037158786,
+      "true": 266378.0,
+      "pixels": 3752767.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e018",
+      "unit": "u035",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 520821.45512334607,
+      "true": 360697.0,
+      "pixels": 4092691.0,
+      "width": 1.3200737216456846,
+      "value": 1.0
+    },
+    {
+      "event": "e043",
+      "unit": "u016",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 935.5390372280754,
+      "true": 105.0,
+      "pixels": 65536.0,
+      "width": 1.3200737216456846,
+      "value": 0.0
+    },
+    {
+      "event": "e001",
+      "unit": "u015",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 574145.4165385698,
+      "true": 563371.0,
+      "pixels": 1993177.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e055",
+      "unit": "u004",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 252466.98291500658,
+      "true": 268560.0,
+      "pixels": 4092281.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e035",
+      "unit": "u023",
+      "check": "C1",
+      "method": "event, two-sided",
+      "n": 0,
+      "pred": 188775.2704490838,
+      "true": 73369.0,
+      "pixels": 3955420.0,
+      "width": 1.3200737216456844,
+      "value": 1.0
+    },
+    {
+      "event": "e054",
+      "unit": "u030",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.7269179344639063,
+      "value": 0.965
+    },
+    {
+      "event": "e054",
+      "unit": "u030",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.38255781521201676,
+      "value": 0.96
+    },
+    {
+      "event": "e029",
+      "unit": "u022",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.9392486263898152,
+      "value": 0.93
+    },
+    {
+      "event": "e029",
+      "unit": "u022",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.4938020424407506,
+      "value": 0.935
+    },
+    {
+      "event": "e011",
+      "unit": "u020",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.4363544182157213,
+      "value": 0.915
+    },
+    {
+      "event": "e011",
+      "unit": "u020",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.232048286634075,
+      "value": 0.935
+    },
+    {
+      "event": "e039",
+      "unit": "u035",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.6238910878676338,
+      "value": 0.93
+    },
+    {
+      "event": "e039",
+      "unit": "u035",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.49338214813725145,
+      "value": 0.93
+    },
+    {
+      "event": "e002",
+      "unit": "u016",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.659493922293437,
+      "value": 0.96
+    },
+    {
+      "event": "e002",
+      "unit": "u016",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.8730448066345801,
+      "value": 0.9
+    },
+    {
+      "event": "e013",
+      "unit": "u015",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.43355477126723985,
+      "value": 0.95
+    },
+    {
+      "event": "e013",
+      "unit": "u015",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.22933472227738524,
+      "value": 0.94
+    },
+    {
+      "event": "e038",
+      "unit": "u023",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.5275220033835963,
+      "value": 0.96
+    },
+    {
+      "event": "e038",
+      "unit": "u023",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.2546573483357952,
+      "value": 0.81
+    },
+    {
+      "event": "e028",
+      "unit": "u021",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.5232590579119102,
+      "value": 0.945
+    },
+    {
+      "event": "e028",
+      "unit": "u021",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.2754841323392637,
+      "value": 0.95
+    },
+    {
+      "event": "e022",
+      "unit": "u030",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.9399547166028043,
+      "value": 0.93
+    },
+    {
+      "event": "e022",
+      "unit": "u030",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.49426711071505647,
+      "value": 0.935
+    },
+    {
+      "event": "e040",
+      "unit": "u022",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.40483425659475447,
+      "value": 0.95
+    },
+    {
+      "event": "e040",
+      "unit": "u022",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.31596074320781375,
+      "value": 0.96
+    },
+    {
+      "event": "e014",
+      "unit": "u034",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.0773423505076904,
+      "value": 0.935
+    },
+    {
+      "event": "e014",
+      "unit": "u034",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.5663246682625096,
+      "value": 0.86
+    },
+    {
+      "event": "e046",
+      "unit": "u020",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.5059613498057755,
+      "value": 0.945
+    },
+    {
+      "event": "e046",
+      "unit": "u020",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.39716081362422584,
+      "value": 0.96
+    },
+    {
+      "event": "e018",
+      "unit": "u035",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.5489860229581214,
+      "value": 0.96
+    },
+    {
+      "event": "e018",
+      "unit": "u035",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.29502445634220725,
+      "value": 0.94
+    },
+    {
+      "event": "e043",
+      "unit": "u016",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 3.3988950665808297,
+      "value": 0.955
+    },
+    {
+      "event": "e043",
+      "unit": "u016",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 1.7858132200374863,
+      "value": 0.935
+    },
+    {
+      "event": "e001",
+      "unit": "u015",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 0.22514818864364422,
+      "value": 0.925
+    },
+    {
+      "event": "e001",
+      "unit": "u015",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.16056779707143173,
+      "value": 0.89
+    },
+    {
+      "event": "e055",
+      "unit": "u004",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.2029755224754777,
+      "value": 0.925
+    },
+    {
+      "event": "e055",
+      "unit": "u004",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.7940158774416544,
+      "value": 0.96
+    },
+    {
+      "event": "e035",
+      "unit": "u023",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 50,
+      "width": 1.0136581821208064,
+      "value": 0.91
+    },
+    {
+      "event": "e035",
+      "unit": "u023",
+      "check": "C2",
+      "method": "stratified Wilson",
+      "n": 100,
+      "width": 0.5325062508644705,
+      "value": 0.95
+    }
+  ]
+}

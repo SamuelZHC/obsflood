@@ -1,0 +1,11 @@
+panel,hazard,check,method,budget,row,events,linked_groups,coverage,lower_95,upper_95,label
+a,flood,C1,"event, two-sided",0,0,64,37,0.8125,0.6935173697270473,0.9142857142857143,"C1  Event interval, no points"
+a,flood,C2,stratified Wilson,50,1,64,37,0.9384375,0.9319526839717742,0.944692537313433,"C2  Wilson-type, 50 points"
+a,flood,C2,stratified Wilson,100,2,64,37,0.923203125,0.9153363678495762,0.9307983603537213,"Wilson-type, 100 points"
+a,flood,C2,difference,50,3,64,37,0.919375,0.8965217293906812,0.9403472363083163,"Calibrated difference, 50 points"
+a,flood,C2,difference,100,4,64,37,0.919296875,0.9004902491874323,0.9382501893939393,"Calibrated difference, 100 points"
+a,fire,C1,"event, two-sided",0,0,42,39,0.9047619047619048,0.8095238095238095,0.9767441860465116,"C1  Event interval, no points"
+a,fire,C2,stratified Wilson,50,1,42,39,0.9269047619047619,0.9168271412365285,0.935815826873385,"C2  Wilson-type, 50 points"
+a,fire,C2,stratified Wilson,100,2,42,39,0.9113095238095238,0.9014973837209305,0.9208540562036056,"Wilson-type, 100 points"
+a,fire,C2,difference,50,3,42,39,0.9196428571428571,0.899427730044346,0.9391468495934963,"Calibrated difference, 50 points"
+a,fire,C2,difference,100,4,42,39,0.9152380952380952,0.8992474085365855,0.9318485054347824,"Calibrated difference, 100 points"

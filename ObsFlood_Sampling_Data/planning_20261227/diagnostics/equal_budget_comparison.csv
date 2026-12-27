@@ -1,0 +1,5 @@
+hazard,allocation,a,b,budget,minimum_P_share_for_predicted_success,events,groups,meets_observed,meets_predicted,TP,FP,FN,TN,PPV_pct,sensitivity_pct,specificity_pct,rank_corr_P_share_and_relative_width,PPV_95_low,PPV_95_high,sensitivity_95_low,sensitivity_95_high,rank_corr_95_low,rank_corr_95_high,resamples_without_predicted_success,resamples_without_observed_success
+flood,0.5,8.7294271,-1.6997821,50,0.3581539,64,37,5,7,4,3,1,56,57.143,80.0,94.915,-0.82889,16.67,100.0,33.33,100.0,-0.95,-0.63,0,11
+flood,0.5,8.7294271,-1.6997821,100,0.2382158,64,37,15,14,12,2,3,47,85.714,80.0,95.918,-0.8331,64.29,100.0,66.67,100.0,-0.95,-0.64,0,0
+fire,0.5,18.3892979,-1.6133231,50,0.5379465,42,39,4,4,0,4,4,34,0.0,0.0,89.474,-0.75107,,,,,-0.9,-0.5,34,40
+fire,0.5,18.3892979,-1.6133231,100,0.3500653,42,39,12,14,9,5,3,25,64.286,75.0,83.333,-0.70716,38.46,88.89,50.0,100.0,-0.88,-0.44,0,0

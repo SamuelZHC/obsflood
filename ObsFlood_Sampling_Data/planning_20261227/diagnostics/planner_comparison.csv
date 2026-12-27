@@ -1,0 +1,15 @@
+hazard,subset,n,events_H0,predictor,within_factor_2,within_factor_2_pct,under_by_more_than_factor_2,over_by_more_than_factor_2,median_error_factor,censored_needs,uncensored_n,within_factor_2_uncensored,prediction_at_least_need
+flood,positive,107,4,one number,23,21.4953,45,39,3.6038,7,100,23,54
+flood,positive,107,4,P/N,81,75.7009,15,11,1.4508,7,100,79,54
+flood,positive_and_mapped,103,0,one number,25,24.2718,41,37,3.6536,4,99,25,54
+flood,positive_and_mapped,103,0,P/N,80,77.6699,13,10,1.4449,4,99,79,53
+flood,positive_and_mapped,103,0,H/N,89,86.4078,8,6,1.2721,4,99,87,51
+flood,positive_and_mapped,103,0,"formula, typical accuracies",86,83.4951,10,7,1.3122,4,99,84,47
+flood,positive_and_mapped,103,0,"formula, own accuracies",99,96.1165,4,0,1.0635,4,99,95,11
+fire,positive,163,12,one number,60,36.8098,56,47,2.531,12,151,60,81
+fire,positive,163,12,P/N,96,58.8957,49,18,1.7045,12,151,94,82
+fire,positive_and_mapped,151,0,one number,63,41.7219,47,41,2.346,10,141,63,73
+fire,positive_and_mapped,151,0,P/N,92,60.9272,46,13,1.7572,10,141,90,76
+fire,positive_and_mapped,151,0,H/N,98,64.9007,42,11,1.6267,10,141,97,74
+fire,positive_and_mapped,151,0,"formula, typical accuracies",90,59.6026,38,23,1.6432,10,141,90,79
+fire,positive_and_mapped,151,0,"formula, own accuracies",150,99.3377,0,1,1.0212,10,141,140,59

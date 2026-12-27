@@ -1,0 +1,5 @@
+group,events,simulations_per_event,false_positive_pct,met_estimate_pct,coverage_pct,coverage_given_met_pct
+flood_low,41,2000,0,42.8012,90.9732,89.1757
+flood_low,41,2000,0.5,43.3073,44.6305,55.6488
+flood_low,41,2000,1.0,45.8951,16.5878,26.0536
+flood_low,41,2000,2.0,52.8341,2.5549,4.6372

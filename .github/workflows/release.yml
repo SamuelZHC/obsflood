@@ -1,0 +1,26 @@
+name: Publish the verified sampling data
+on:
+  push:
+    tags:
+      - 'sampling-data-2026-12-27'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and package the anonymous tables
+        run: |
+          (cd ObsFlood_Sampling_Data && sha256sum --check SHA256SUMS)
+          python .github/archive.py
+      - name: Attach the verified archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ObsFlood_Sampling_Data.zip \
+            --verify-tag --title "ObsFlood sampling data (27 December 2026)" \
+            --notes "Anonymous counts and event summaries for Planning reference samples for area estimates from Sentinel-1 flood and burned-area maps. Download ObsFlood_Sampling_Data.zip and follow the instructions in its README. Analysis programs are in [tools/planning](https://github.com/SamuelZHC/obsflood/tree/main/tools/planning)."
