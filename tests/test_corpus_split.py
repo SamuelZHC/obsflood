@@ -182,17 +182,17 @@ def test_command_line(tmp_path, monkeypatch):
     common = ["--local-paths", str(tmp_path / "local_paths.yaml")]
     for item in fakes.OVERRIDES:
         common += ["--set", item]
-    assert main(["corpus", "status", *common]) == 0
-    assert main(["corpus", "ingest", *common]) == 0
-    assert main(["corpus", "ingest", "--datasets", "nowhere", *common]) == 2       # ConfigError -> exit 2
-    assert main(["corpus", "split", *common]) == 0
-    assert main(["corpus", "freeze", *common]) == 0
-    assert main(["corpus", "verify", *common]) == 0
-    assert main(["corpus", "build", "--scope", "pilot", "--workers", "0", *common]) == 0
-    assert main(["corpus", "status", *common]) == 0
-    assert main(["corpus", "fetch-geoid", "--scope", "pilot", "--list", "--shard-dir", str(tmp_path / "none"),
+    assert main(["prepare", "corpus", "status", *common]) == 0
+    assert main(["prepare", "corpus", "ingest", *common]) == 0
+    assert main(["prepare", "corpus", "ingest", "--datasets", "nowhere", *common]) == 2       # ConfigError -> exit 2
+    assert main(["prepare", "corpus", "split", *common]) == 0
+    assert main(["prepare", "corpus", "freeze", *common]) == 0
+    assert main(["prepare", "corpus", "verify", *common]) == 0
+    assert main(["prepare", "corpus", "build", "--scope", "pilot", "--workers", "0", *common]) == 0
+    assert main(["prepare", "corpus", "status", *common]) == 0
+    assert main(["prepare", "corpus", "fetch-geoid", "--scope", "pilot", "--list", "--shard-dir", str(tmp_path / "none"),
                  *common]) == 3                                                    # no offline shard index
-    main(["corpus", "split", *common, "--set", "corpus.folds.salt=other"])
-    assert main(["corpus", "freeze", *common]) == 2                                # needs --supersede
-    assert main(["corpus", "freeze", "--supersede", "test", *common]) == 0
-    assert main(["corpus", *common]) == 2                                          # no action: help
+    main(["prepare", "corpus", "split", *common, "--set", "corpus.folds.salt=other"])
+    assert main(["prepare", "corpus", "freeze", *common]) == 2                                # needs --supersede
+    assert main(["prepare", "corpus", "freeze", "--supersede", "test", *common]) == 0
+    assert main(["prepare", "corpus", *common]) == 2                                          # no action: help

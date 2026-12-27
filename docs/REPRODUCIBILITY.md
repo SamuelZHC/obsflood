@@ -1,8 +1,16 @@
 # Reproduction and verification
 
-Run commands from the repository root. The public entry point is `python -m obsflood paper`; `r12` remains a compatibility alias. Configuration keys, stage names and historical result directories retain `r12` to preserve their connection to the recorded experiment.
+Run commands from the repository root. For the study *Planning reference samples for area estimates from Sentinel-1 flood and burned-area maps*, start with the [manuscript attachment](#manuscript-attachment). The scripts under [tools/planning/](../tools/planning/) use the supplied counts and anonymous summaries. For model training and the original evaluation workflow use `python -m obsflood paper`. Historical command aliases, configuration keys and run names are preserved for compatibility with the original experiment.
 
-There are three different tasks: checking stored records, recomputing analyses from available development artifacts, and reproducing model training/data preparation. Completing the first does not imply completing the other two.
+The [public sampling data](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27) support all four [standalone planning commands](../tools/planning/README.md). Use the full manuscript attachment for historical records and the integrity verifier.
+
+The evidence needed depends on the task.
+
+| Task | Inputs |
+|---|---|
+| Verify supplied records and recompute planning results | Extracted manuscript attachment |
+| Audit training outputs or reconstruct native-grid counts | Original run tree, prepared chips and saved development predictions as described below |
+| Retrain the models | Dataset snapshots, preparation settings, encoder and compatible software environment |
 
 ## Environment and assets
 
@@ -206,19 +214,82 @@ These commands create a local release candidate and do not add a remote or push.
 
 The test suite includes statistical formulae, sampler/guard behavior and synthetic integration fixtures. Run a deliberately scoped selection when checking an edit; the whole synthetic pipeline is not a lightweight test. Passing tests does not prove conformal exchangeability, precise data-version recovery, or real-data reproduction.
 
-The authors still need to provide immutable dataset manifests, weights availability, the exact original environment or a tested replacement, and public access to the curated numerical evidence. A successful stored audit or clean export must not be presented as completion of those outstanding items.
+The attachment supports recalculation from the supplied summaries and counts. Model weights and imagery are excluded. The historical GEOID-Flood version and full training environment remain unresolved. Regenerating all counts from the original imagery would require the original source manifest and training artifacts.
 
 ## Manuscript attachment
 
-For the additional checks, set `EVIDENCE` to the directory that contains the manuscript attachment's `README.md`. Run from this repository with Python 3.11 or newer and Matplotlib. Use a new destination for the plot files.
+Extract `ObsFlood_Reproducibility_Materials.zip` from the paper's supplementary files. Set `EVIDENCE` below to the directory containing `MANIFEST.json`. Use a fresh output directory outside the extracted archive. The verifier checks for missing, modified and extra files, so keep outputs and Python caches separate.
+
+### Verify and redraw the saved results
+
+Run from the public source checkout. The planning workflow uses Python 3.11 or newer with NumPy, SciPy and Matplotlib. Install Liberation Sans for consistent figure typography.
 
 ```bash
-EVIDENCE=/path/to/ObsFlood_reproducibility_r10
-python "$EVIDENCE/tools/verify_attachment.py"
-python "$EVIDENCE/development_followup/tools/tabulate.py"
-python tools/figure_confirmation.py --tables-root "$EVIDENCE" --out /path/to/new_figure8
+python -m pip install numpy scipy matplotlib
+EVIDENCE=/path/to/ObsFlood_Reproducibility_Materials
+OUT=$(mktemp -d)
+printf 'Results: %s\n' "$OUT"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -B "$EVIDENCE/tools/verify_attachment.py"
+python -B "$EVIDENCE/development_followup/tools/tabulate.py"
+python -B tools/figure_confirmation.py --tables-root "$EVIDENCE" --out "$OUT/heldout"
 ```
 
-The first command checks the public attachment. The second verifies Tables S18–S19 against the supplied records. The last one generates Figure 8 and Table S20 from saved summaries. The new analyses do not require access to the held-out label arrays. The public source baseline `8b9982a` predates the new plotting and support tools. The corresponding scripts are included with the attachment for use with that baseline.
+The verifier checks the supplied files and recomputes selected tables. The second command checks Tables S18–S19. The last command regenerates the held-out summaries, an earlier plot and Table S20. Its historical `figure8` filenames refer to the data behind **Figure 3** of the current paper. The current drawing comes from `figures.py`.
 
-The public registration extract omits the private repository's remote branch list. The original digest is preserved in the historical manifest and the start and completion records. The attachment verifier checks the extract and the retained files, and reports `original_registration_verified=false` by default. To check the original digest as well, supply the separately retained file with `--original-registration /path/to/registration.json`. The `paper record --verify` command above is for a complete original export.
+The attachment also supports `python -B "$EVIDENCE/tools/verify_attachment.py" --diagnostics` with NumPy and SciPy. This checks the seven additional diagnostic CSVs using the archived planning outputs. Reproducing their exact bytes may require the recorded package versions.
+
+**Figure 2.** The map uses the 433 archived event centres rounded to 0.1 degree. With the research package installed, supply the Natural Earth 1:110 million land polygons in GeoJSON format and run the following from the same directory.
+
+```bash
+export EVIDENCE OUT
+export LAND=/path/to/ne_110m_land.geojson
+python -B - <<'PYTHON'
+import csv
+import os
+from pathlib import Path
+
+from obsflood.r12 import figures
+
+with (Path(os.environ["EVIDENCE"]) / "figure_tables/fig_map.csv").open() as f:
+    centres = [dict(row, lon=float(row["lon"]), lat=float(row["lat"])) for row in csv.DictReader(f)]
+plt, _ = figures.setup(600)
+figures.fig_map(None, plt, Path(os.environ["OUT"]) / "map",
+                {"land": os.environ["LAND"], "tiff": False}, 0.9, centres=centres)
+PYTHON
+```
+
+Figure 1 needs the original image chips and predictions. The attachment supplies its interval values, not image arrays. Point locations in the published illustration match the chip, reference label and score bin saved for each sampled point.
+
+### Recompute the planning analysis
+
+Run the following in the same shell. To use the supplied planning results instead, skip the first two lines and set `RESULTS="$EVIDENCE/planning_20261227/results"`. Adjust `--jobs` to the available CPU cores.
+
+```bash
+RESULTS="$OUT/results"
+python -B tools/planning/planning.py --archive "$EVIDENCE" --out "$RESULTS" --jobs 4
+python -B tools/planning/tables.py --results "$RESULTS" \
+    --heldout "$EVIDENCE/development_followup/tables/heldout_precision.csv" --out "$OUT/tables"
+python -B tools/planning/figures.py --results "$RESULTS" \
+    --heldout "$OUT/heldout" --out "$OUT/figures"
+python -B tools/planning/diagnostics.py --archive "$EVIDENCE" \
+    --results "$RESULTS" --out "$OUT/diagnostics"
+```
+
+To use only the attachment, follow its README and use its `planning_20261227/` scripts. To redraw the manuscript figures directly from archived summaries, pass `--heldout "$EVIDENCE/reviewer_outputs/figure8_s20"` to `figures.py`. The `tables.py` command instead reads a single CSV file.
+
+| Output | What to check |
+|---|---|
+| `results/record.json` | Event counts, numerical agreement with 544 stored design calculations at 50 and 100 points and an interpolation check |
+| `figures/fig_heldout.pdf` | Figure 3, held-out coverage and grouped widths |
+| `figures/fig_needed.pdf`, `figures/fig_examples.pdf` | Figures 4–5, sample budgets and worked surveys |
+| `tables/` | Table 2 and Tables S21–S25, including multipart tables, and the worked examples in Section S5 |
+| `diagnostics/` | Additional checks for Section S5 and Tables S26–S29, covering fixed budgets, stopping, label errors and the retrospective equal-allocation comparison |
+
+Compare the outputs with the supplied `planning_20261227/results/`, `latex/`, `figures/` and `diagnostics/` files. Check numerical differences before rounding. Software versions and plot metadata can affect file digests. The original planning computation used Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1. The later review used Python 3.12.16 with the same NumPy and SciPy versions. See [methods](METHODS.md#sample-planning) for the design and [results](PAPER_CHANGES.md) for interpretation.
+
+### Distinguish the recorded versions
+
+- The private evaluation commit `6521440` records the prespecified checks. The public registration extract omits the private repository's remote branch list. The original digest remains in the historical manifest and start and completion records. The verifier reports `original_registration_verified=false` by default. To verify the original digest, supply the separately retained file with `--original-registration /path/to/registration.json`. Use `paper record --verify` for a complete original export.
+- Public baseline [8b9982a](https://github.com/SamuelZHC/obsflood/tree/8b9982aba19dee47958d161f585999f587a952a8) plus the separately supplied support script produced the spatial comparison. For the historical rerun from saved counts, see the attachment's Wilson support instructions. For a new audit on local development arrays, see [support sensitivity](SUPPORT_SENSITIVITY.md).
+- Public version [1bc437d](https://github.com/SamuelZHC/obsflood/tree/1bc437de245cb749c0e228c2ef622fe187114aa1) contains the earlier plotting and support utilities. Use the current release or the accompanying scripts for sample planning. All later analyses leave the original C1–C3 decisions unchanged.

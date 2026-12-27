@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   Please cite this software when using ObsFlood. The associated manuscript is
-  under preparation; publication identifiers will be added after release.
+  listed under references.
 type: software
 repository-code: "https://github.com/SamuelZHC/obsflood"
 title: "ObsFlood: area uncertainty of Sentinel-1 flood and burned-area maps"
@@ -14,7 +14,7 @@ version: 0.1.0
 license: MIT
 references:
   - type: unpublished
-    title: "Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps"
+    title: "Planning reference samples for area estimates from Sentinel-1 flood and burned-area maps"
     authors:
       - family-names: Liao
         given-names: Ningsheng

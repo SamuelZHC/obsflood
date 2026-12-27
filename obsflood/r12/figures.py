@@ -191,8 +191,14 @@ def fig_ladder(r: R12, plt, out: Path, s: Mapping, level: float) -> list:
                 continue
             label, colour, marker, _ = style(m, j)
             half = num(x, "mean median width") / 2.0            # the article reports (upper - lower) / (2 (P + 1))
-            hd = ax.scatter(num(x, "mean coverage"), half, s=26, color=colour, marker=marker,
-                            linewidths=0.9, zorder=3, facecolors=colour if marker not in "x+1" else None)
+            # Open markers keep nearly coincident burned-area estimates visible without jitter.
+            if m in {"flip ensemble", "event, two-sided, started log"}:
+                marker = "o" if m == "flip ensemble" else marker
+                hd = ax.scatter(num(x, "mean coverage"), half, s=58, edgecolors=colour, facecolors="none",
+                                marker=marker, linewidths=0.8, zorder=4)
+            else:
+                hd = ax.scatter(num(x, "mean coverage"), half, s=20, color=colour, marker=marker,
+                                linewidths=0.9, zorder=3)
             handles.append(hd); labels.append(label)
             data.append({"hazard": h, "interval": label, "coverage": num(x, "mean coverage"),
                          "median relative half-width": half})
@@ -200,7 +206,7 @@ def fig_ladder(r: R12, plt, out: Path, s: Mapping, level: float) -> list:
         ax.set_xlim(-0.03, 1.03)
         ax.set_xlabel("Event coverage of the reference area (%)")
         letter(ax, i, HAZARDS[h])
-    axes[0][0].set_ylabel("Median half-width / predicted area")
+    axes[0][0].set_ylabel("Median of w / (P + 1)")
     legend_below(fig, handles, labels, 3, 0.0)
     fig.tight_layout(w_pad=1.5)
     return save(fig, out / "fig_ladder", data, s)
@@ -300,12 +306,22 @@ def _by_points(plt, rows, hz, wanted, name_key, cov_key, width_key, level, out, 
                 ticks = sorted({num(x, "n") for x in rows if num(x, "n") > 0})
                 ax.set_xticks(ticks); ax.set_xticklabels([f"{t:g}" for t in ticks]); ax.minorticks_off()
             if row == 0:
-                percent(ax); ax.set_ylim(0.45, 1.02)
+                percent(ax)
             else:
                 ax.set_yscale("log"); plain_log(ax)
             letter(ax, 2 * row + i if len(hz) > 1 else row, HAZARDS[h] if row == 0 else "")
+    # Use one coverage range across hazards. The Wilson variants have a much narrower
+    # spread than the comparison that includes the Wald interval.
+    limits = [level, *(x["coverage"] for x in data)]
+    if stem == "fig_wilson":
+        lo = min(0.85, min(limits) - 0.01)
+        hi = max(0.97, max(limits) + 0.01)
+    else:
+        lo, hi = min(0.45, min(limits) - 0.01), 1.02
+    for ax in axes[0]:
+        ax.set_ylim(lo, hi)
     axes[0][0].set_ylabel("Mean draw coverage (%)")
-    axes[1][0].set_ylabel("Median half-width / predicted area")
+    axes[1][0].set_ylabel("Median of w / (P + 1)")
     for ax in axes[1]:
         ax.set_xlabel("Reference points per event")
     legend_below(fig, handles, labels, 3, 0.0)
@@ -574,8 +590,9 @@ def land_polygons(r: R12, s: Mapping) -> list:
     return rings
 
 
-def fig_map(r: R12, plt, out: Path, s: Mapping, level: float) -> list:
-    pts = event_points(r)
+def fig_map(r: R12, plt, out: Path, s: Mapping, level: float, *, centres=None) -> list:
+    """Draw from the run, or from the archived event centres at 0.1 degree precision."""
+    pts = event_points(r) if centres is None else list(centres)
     if not pts:
         raise MissingInput("no located event")
     rings = land_polygons(r, s)
@@ -584,13 +601,13 @@ def fig_map(r: R12, plt, out: Path, s: Mapping, level: float) -> list:
     fig, ax = plt.subplots(figsize=(WIDTHS["double"], 92 * MM))
     for ring in rings:
         ax.fill(ring[:, 0], ring[:, 1], facecolor="#EDEDED", edgecolor="#9A9A9A", lw=0.3, zorder=1)
-    looks = {("flood", "development"): (BLUE, "o", "Floods, development"), ("flood", "held-out"): (BLUE, "^", "Floods, held-out"),
-             ("fire", "development"): (VERMILION, "o", "Burned area, development"),
+    looks = {("flood", "development"): (BLUE, "o", "Floods, development"), ("flood", "held-out"): (BLUE, "o", "Floods, held-out"),
+             ("fire", "development"): (VERMILION, "^", "Burned area, development"),
              ("fire", "held-out"): (VERMILION, "^", "Burned area, held-out")}
     for (h, kind), (colour, marker, label) in looks.items():
         sel = [x for x in pts if x["hazard"] == h and x["set"] == kind]
         if sel:
-            ax.scatter([x["lon"] for x in sel], [x["lat"] for x in sel], s=14 if kind == "held-out" else 9, marker=marker,
+            ax.scatter([x["lon"] for x in sel], [x["lat"] for x in sel], s=18 if kind == "held-out" else 11, marker=marker,
                        facecolors=colour if kind == "development" else "white", edgecolors=colour, linewidths=0.7,
                        alpha=0.9, zorder=3 if kind == "held-out" else 2, label=f"{label} ({len(sel)})")
     if world:

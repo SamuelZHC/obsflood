@@ -42,6 +42,12 @@ A subsequent metadata-only audit found partial, non-identical overlaps in 39/140
 
 The development support audit is restricted to comparable grids/dates and consistent overlap labels. It reports unsupported or conflicting events rather than choosing an undocumented merge rule. Its purpose is to examine how a defined unique support changes stored prediction/reference totals. The separate [Wilson comparison](SUPPORT_SENSITIVITY.md) uses these counts on the eligible development subset. The original confirmation estimates still refer to the scored observations.
 
+## Inputs to sample planning
+
+The manuscript attachment supplies anonymous development counts in `development_followup/support_flood/` and `development_followup/support_fire/`. The [planning workflow](REPRODUCIBILITY.md#manuscript-attachment) uses the `*_original` columns of eligible rows. These represent observations before the spatial deduplication experiment. They cover 107 of 140 floods and 165 of 187 fires. The remaining events lack comparable counts under the support rules above.
+
+Two eligible fires have zero reference area. They contribute to coverage and stopping summaries for all events. Relative-to-reference precision requires a positive reference area, leaving 107 floods and 163 fires. Comparisons requiring both positive reference area and a nonempty mapped hazard stratum use 103 floods and 151 fires.
+
 ## Required local assets
 
 The source distribution contains no raw imagery, reference masks or trained fold checkpoints. For full reproduction, obtain the original datasets under their providers' terms and configure their locations in `configs/local_paths.yaml`, based on [the example](../configs/local_paths.example.yaml). In particular:
@@ -69,6 +75,6 @@ The precise GEOID release/revision used by every recorded experiment is still un
 
 Before archival release, the authors need to supply a dataset manifest containing release/revision, download date, file inventory and SHA-256 digests, together with any dataset-specific exclusions and transforms. Dataset upgrades must be evaluated separately on development data; they must not silently replace the inputs of the frozen confirmation.
 
-No persistent public dataset mirror or trained-weight download is asserted by these documents. The clean code export is not a complete data-and-weight archive. Access to the recorded local artifacts is required for `paper record` pipeline verification and for reproducing original figures or model outputs; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+No persistent public dataset mirror or trained-weight download is asserted by these documents. The clean code export is not a complete data-and-weight archive. Access to the recorded local artifacts is required for `paper record` pipeline verification, rebuilding model outputs and reconstructing the original image-based examples. The attachment contains the numerical inputs for Figures 3–5. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 ObsFlood source code and accompanying documentation use the [MIT License](../LICENSE). That license does not relicense third-party datasets, imagery or pretrained assets, and it does not grant dataset redistribution rights. Follow each provider's terms.

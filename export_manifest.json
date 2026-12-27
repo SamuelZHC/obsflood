@@ -8,8 +8,8 @@
     },
     {
       "path": ".github/workflows/tests.yml",
-      "bytes": 1996,
-      "sha256": "9ccd3ef031893f26c2a88fbb1754c4ba8f40248e10f31fb66d8e78d427ceb974"
+      "bytes": 2138,
+      "sha256": "f057a7e649801d73e579dada4103c543079bd9ee3ea532d21f5c706ff8ecfbe3"
     },
     {
       "path": ".gitignore",
@@ -18,8 +18,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 827,
-      "sha256": "7a898fc9bcd27dbf374973fc92ddf9e12dcd87b071575503349ced9014bad19a"
+      "bytes": 786,
+      "sha256": "4ffb2409a6eb26af32d210ae8babf875b5caf28cad3814e4e8f84c685a446110"
     },
     {
       "path": "LICENSE",
@@ -28,13 +28,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 7177,
-      "sha256": "22cdda690759c52840574937e282d57d1d775ca00e0ca494aa689ae74f2c3584"
+      "bytes": 6668,
+      "sha256": "134bf9791bbdb0b4481eece4692af2cbc2d10eb83ee8c012fc45a04dfa7ac70e"
     },
     {
       "path": "README_ZH.md",
-      "bytes": 6348,
-      "sha256": "8bb9b2a85da071415e4038c7154ea5dc98adfefb25a979cabbf49b99cd2904d5"
+      "bytes": 6053,
+      "sha256": "2e54cb5c3f16ff46bc27a4b546bfd2956dc6415d5df1f3f9196843f3855d8750"
     },
     {
       "path": "configs/core.yaml",
@@ -73,23 +73,23 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 9230,
-      "sha256": "8fedd27887ad02c9d084a35b1b438b477acaedb5925cf3bd1a05a142988837d7"
+      "bytes": 10144,
+      "sha256": "ef92672fdbb49902a157633bc6adb3b3cf71f878200bc7d4b04d4c831f29fd7c"
     },
     {
       "path": "docs/METHODS.md",
-      "bytes": 13676,
-      "sha256": "d77af4c081f82cb0ab7709969ca1bc4d494f2aaf05a83bbe5970e1cfce86112d"
+      "bytes": 16739,
+      "sha256": "17100f223658be301e04b6b1eb52afca0a67bc385d039ff815f797f62b1b6708"
     },
     {
       "path": "docs/PAPER_CHANGES.md",
-      "bytes": 3222,
-      "sha256": "c32de2d10730f79320a0119bde9359cfdf77a3b951966bce2a4caaa040dc9d11"
+      "bytes": 5808,
+      "sha256": "674a3f0f04721b43d74defa7c0a87a78d009b633a2221fd89610de9e0c066a75"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 18394,
-      "sha256": "76c993b65ef29a9c9d5605a6d53f9934f5ea0c846c837b10dedbaa6b6d1cc0f3"
+      "bytes": 23698,
+      "sha256": "53b8d69117427bfd34a1fce897f7de7bf53dd3c4d6924b689ae64a269ce26694"
     },
     {
       "path": "docs/SUPPORT_SENSITIVITY.md",
@@ -693,8 +693,8 @@
     },
     {
       "path": "obsflood/r12/figures.py",
-      "bytes": 43390,
-      "sha256": "0c8a183aba568e44b652a7ee329edbda86cb395fa5af69e59eb222e052ae802c"
+      "bytes": 44305,
+      "sha256": "51c272a3024c9a22581d519b2bdce8981ef39dc507f7bad39a2f91309d3b8326"
     },
     {
       "path": "obsflood/r12/hazards.py",
@@ -918,8 +918,8 @@
     },
     {
       "path": "tests/test_corpus_build.py",
-      "bytes": 20359,
-      "sha256": "55aa4d1efe01bb536e81fe1dcd3cd2bada5471514cd0a365f257e3dd4aeb1729"
+      "bytes": 20392,
+      "sha256": "fff53f151a9c739d4ee5b45fd48a3767738b7aa63916017f476f525718ec4c5b"
     },
     {
       "path": "tests/test_corpus_clusters.py",
@@ -938,8 +938,8 @@
     },
     {
       "path": "tests/test_corpus_geoidx.py",
-      "bytes": 14101,
-      "sha256": "d16fd73985524e0f7e0beea1d93df03d4b90aaa1f23ec543b157547aee9942bf"
+      "bytes": 14112,
+      "sha256": "c3820d85d2d188b09645f23cc6eb34befd14f7fcae114db7abbb407ab7c0f095"
     },
     {
       "path": "tests/test_corpus_guards.py",
@@ -953,8 +953,8 @@
     },
     {
       "path": "tests/test_corpus_split.py",
-      "bytes": 10549,
-      "sha256": "1471f60e04b417d12797341dff75cd895bdab6c17f6c7b65c230daafc2a89c96"
+      "bytes": 10692,
+      "sha256": "adae0aed4701d37bcd32ebd5455a8aa169c9e7e0c9490b9deba18e83438daca7"
     },
     {
       "path": "tests/test_data_inputs.py",
@@ -1043,13 +1043,13 @@
     },
     {
       "path": "tests/test_measure_rawlabels.py",
-      "bytes": 7169,
-      "sha256": "ebc32ff78423c31e291608b94f1ebd891e66ae026e2c91c6c0d114ae0013a12c"
+      "bytes": 7563,
+      "sha256": "c94dd5ab2fcd5cb825a523238d2f6f21a5bfcd23a09aaf0d6347267207b6ab2c"
     },
     {
       "path": "tests/test_native.py",
-      "bytes": 11037,
-      "sha256": "c085b2203c417f767f54871d9ea401a12be49b23722622ac48c7ac3fd8d23976"
+      "bytes": 11048,
+      "sha256": "cdca7affa1a43702aa1144597652536ee058b7f2b0caa835aa653b195cc48d28"
     },
     {
       "path": "tests/test_paper_audit.py",
@@ -1060,6 +1060,11 @@
       "path": "tests/test_paper_record.py",
       "bytes": 7437,
       "sha256": "6078b2c50d0fbbfb1d03d8dda0f05331af696415368051ffa08d0113c48df371"
+    },
+    {
+      "path": "tests/test_planning.py",
+      "bytes": 5328,
+      "sha256": "9b567db9d7ea2c0ed12d466280698227757a03f0d056ffd3980fe26565a8cd14"
     },
     {
       "path": "tests/test_public_cli.py",
@@ -1188,8 +1193,33 @@
     },
     {
       "path": "tools/figure_confirmation.py",
-      "bytes": 18236,
-      "sha256": "1001641abb716adf303d7090160c72d36f70635aacaab3974234b3e85e02ef31"
+      "bytes": 18269,
+      "sha256": "6069cea52eeb433ff639741b1e53b135644adabf1a68fc59034cf911b4a706ab"
+    },
+    {
+      "path": "tools/planning/README.md",
+      "bytes": 5352,
+      "sha256": "411d778ca5a777f906242993b4511d1f9b25ebb3ff2f64fda280100f1deadc25"
+    },
+    {
+      "path": "tools/planning/diagnostics.py",
+      "bytes": 19694,
+      "sha256": "29a512af94204c5b63724fb91c3e3b0457051945deab6ce5c1023ce8fb762352"
+    },
+    {
+      "path": "tools/planning/figures.py",
+      "bytes": 13588,
+      "sha256": "4807ca5aa523878af038fd08d49e92564393efd8382f5b455d58b48b9cbf4bb1"
+    },
+    {
+      "path": "tools/planning/planning.py",
+      "bytes": 27148,
+      "sha256": "953808db166c130fb9e95cb065a8d7c69fda5f680dac3354e6b3d31f8eed0ae8"
+    },
+    {
+      "path": "tools/planning/tables.py",
+      "bytes": 18070,
+      "sha256": "31a2bbc1066fac100187829b65cc3ff32770d0acaa324898924072bcb4ed080c"
     },
     {
       "path": "tools/run_review_background.py",
@@ -1202,8 +1232,8 @@
       "sha256": "3c6cc656385a924f12c9470401d4fb8e10f1375cdbde1ec6c3a8a98ef959b8cd"
     }
   ],
-  "file_count": 240,
-  "total_bytes": 3947340,
+  "file_count": 246,
+  "total_bytes": 4049224,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"

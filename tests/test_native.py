@@ -170,7 +170,7 @@ def test_the_cli_exits_with_code_3_on_an_environment_failure(monkeypatch):
         raise native.environment_failure(ImportError("libgdal.so.35: cannot open shared object file"), "paths")
 
     monkeypatch.setattr(runtime, "run_paths", broken)
-    assert cli.main(["paths"]) == 3
+    assert cli.main(["prepare", "paths"]) == 3
 
 
 def test_check_imports_runs_in_a_fresh_interpreter():

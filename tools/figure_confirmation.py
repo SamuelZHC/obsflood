@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Reproduce Figure 8 and Table S20 from anonymous, saved confirmation summaries.
+"""Reproduce the earlier Figure 8 (now Figure 3) and Table S20 from anonymous, saved confirmation summaries.
 
 From the source repository:
-  python tools/figure_confirmation.py --tables-root /path/to/ObsFlood_reproducibility_r10 --out /path/to/new_figure8
+  python tools/figure_confirmation.py --tables-root /path/to/ObsFlood_Reproducibility_Materials --out /path/to/new_figure8
 
 Only CSV/JSON summaries are read. No labels, predictions, models or experiment code
 are loaded. Precision summaries are exploratory; original coverage CIs are copied

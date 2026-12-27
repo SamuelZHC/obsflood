@@ -1,6 +1,6 @@
 # Interpreting the ObsFlood paper results
 
-The manuscript *Coverage and precision of area intervals for Sentinel-1 flood and burned-area maps* is by Ningsheng Liao, Haocheng Zhao, Bo Peng and Mi Zhu. The software citation and manuscript authorship are recorded separately in [CITATION.cff](../CITATION.cff).
+The manuscript *Planning reference samples for area estimates from Sentinel-1 flood and burned-area maps* is by Ningsheng Liao, Haocheng Zhao, Bo Peng and Mi Zhu. The software citation and manuscript authorship are recorded separately in [CITATION.cff](../CITATION.cff).
 
 ## Which results were prespecified?
 
@@ -10,7 +10,7 @@ The manuscript *Coverage and precision of area intervals for Sentinel-1 flood an
 | C2 | Mean of event-level coverage over 200 draws at each budget | At 50 and 100 points, Wilson-type and calibrated difference intervals averaged 91–94% across the tested combinations. Both passed the screen. |
 | C3 | Mean fraction of the reference hazard missed by the outer extent map | The screen passed with means of 8.1% for floods and 7.6% for burned area. Individual events can have higher losses. |
 
-The nominal level is 90%. Passing the protocol screen does not establish equivalence to that level. The cross-fitting and refitting of calibration parameters limit the direct application of exchangeability arguments. The published workflow reports empirical coverage.
+The nominal level is 90%. Passing the protocol screen does not establish equivalence to that level. The cross-fitting and refitting of calibration parameters limit the direct application of exchangeability arguments. The workflow reports empirical coverage.
 
 ## Reading the interval names
 
@@ -26,4 +26,23 @@ At 100 points the Wilson median half-width was within 20% of the predicted total
 
 For the lowest and highest predicted water-share groups, the median absolute half-widths were 4.21 and 8.92 km². The corresponding reference-relative medians were 188.9% and 17.6%. The [development spatial comparison](SUPPORT_SENSITIVITY.md) addresses repeated geographic observations on eligible grids. Neither analysis changes C1–C3.
 
-The public baseline is `8b9982a`. The author-controlled registration refers to the separate historical commit `6521440`. The manuscript attachment supplies stored summaries, counts, scripts and digest records. See [reproducibility](REPRODUCIBILITY.md) for file requirements and [data](DATA.md) for restrictions on extrapolation. The original GEOID-Flood revision and complete training environment remain unresolved.
+## Sample budgets and survey checks
+
+The following analyses were added after the held-out evaluation. The archived population counts cover 107 floods and 165 fires on the original observation domain. Both zero-area fires contribute to overall coverage and stopping summaries. Relative-to-reference precision excludes those events.
+
+**Table 2 and Figures 4–5.** For a median half-width within 20% of the reference total, the budgets below allocate 30% of points to mapped hazard and the rest to background. Each entry is a median across events, based on design-median widths within events. Probability-share groups are specific to each hazard. A single draw at one of these budgets may fail to reach the target.
+
+| Development events with positive area | Low share | Middle share | High share |
+|---|---:|---:|---:|
+| Floods (107) | 1,885 | 245 | 85 |
+| Burned areas (163) | 663 | 135 | 79 |
+
+**Table S26.** With the same total number of points per fold, distribution across events mattered. In the low-share group, allocating event budgets by the predicted-share curve raised the mean probability of reaching the width target from 21.8% to 46.2% for floods and from 29.7% to 46.6% for fires. Across all eligible positive-area events, the even split across events attained the target more often (65.8% versus 50.6% for floods and 58.7% versus 49.4% for fires). Both policies used the same 30% allocation within each event.
+
+**Tables S27–S28.** In surveys starting at 50 and doubling up to 1,600 points with the Wilson-type interval and 30% allocation, 75.4% of flood surveys and 87.1% of fire surveys on positive-area events reached the stopping criterion based on the current estimate. At the same stopping time, 71.4% and 77.7% met the criterion using the true reference total. In low-share floods, assigning false water labels to background points with probability 0.5% reduced coverage among surveys meeting the stopping criterion from 89.18% to 55.65%. The error rate is a simulation setting.
+
+**Table S29.** A separate curve fitted to equally allocated development samples predicted that 100 points would suffice for 14 held-out floods and 14 fires. Archived widths met the target for 12 and 9 of those events respectively. At 50 points none of the four fires predicted to meet the target did. These checks use summaries from the previously evaluated events. New locations, higher budgets and the stopping rule need their own assessment.
+
+## Evidence and provenance
+
+The public baseline `8b9982a` supported the spatial check with the supplied script. The author-controlled registration refers to private commit `6521440`. Public version `1bc437d` includes earlier plotting and spatial tools. The [attachment instructions](REPRODUCIBILITY.md#manuscript-attachment) map the archived files to the current figures and tables. The original GEOID-Flood revision and complete training environment remain unresolved. See [data limitations](DATA.md) and the [planning methods](METHODS.md#sample-planning).

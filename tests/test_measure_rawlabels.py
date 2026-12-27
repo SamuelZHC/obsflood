@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from helpers import freeze_from
@@ -10,7 +11,7 @@ from readers_fixtures import (IM_DEV_TIMES, geoid_cfg, local_paths, make_geoid_h
                               make_im_hf, make_kuro_archive)
 from obsflood.corpus.build import labels_layer, native_layer
 from obsflood.corpus.readers import GeoidReader, ImpactMeshReader, KuroSiwoReader, SealedCodes
-from obsflood.measure import rawlabels, seal
+from obsflood.measure import common, rawlabels, seal
 from obsflood.store import LabelGuard, SealedAccessError, TileStore
 
 
@@ -49,86 +50,103 @@ def raw_pilot(tmp_path, monkeypatch):
     return context, readers, tiles, store, table
 
 
-def test_production_rehearsal_checks_confirmation_readers_without_claiming_kuro(raw_pilot):
+def test_pilot_readers_decode_expected_layers_without_touching_other_datasets(raw_pilot):
     ctx, _, tiles, store, table = raw_pilot
-    before = {t: store.path(t, "labels").read_bytes() for d, t in tiles.items() if d != "kurosiwo"}
+    pilot = common.pilot_tiles(ctx.freeze, ctx.cfg["measure"]["seal"]["datasets"])
+    assert set(pilot) == {tiles["geoid"], tiles["impactmesh"]}
+    before = {t: store.path(t, "labels").read_bytes() for t in pilot}
     reads_before = list(table.reads)
-    report = seal.pilot_raw_reader_check(ctx, list(tiles.values()))
-    assert report["status"] == "passed" and report["checked"] == report["tiles"] == 2
-    assert report["input_tiles"] == 3 and report["outside_scope_tiles"] == 1
-    assert report["by_dataset"]["kurosiwo"]["status"] == "not_applicable"
-    assert report["by_dataset"]["kurosiwo"]["checked"] == 0
-    assert all(report["by_dataset"][d]["status"] == "passed" for d in ("geoid", "impactmesh"))
+    sources = rawlabels.make(ctx)
+    found, missing, failures = sources.identities(pilot)
+    assert set(found) == set(pilot) and not missing and not failures
+    summary = rawlabels.summary(sources.kind, found)
+    assert summary["tiles"] == 2 and summary["bytes"] > 0
+    assert set(summary["by_dataset"]) == {"geoid", "impactmesh"}
+    for tile in pilot:
+        arrays, meta = sources.decode(tile, store)
+        saved = store.read(tile, "labels")
+        saved_meta = saved.pop("meta")
+        assert meta["label_source"] == saved_meta["label_source"]
+        assert arrays.keys() == saved.keys() and arrays["label"].size > 0
+        for key, array in arrays.items():
+            np.testing.assert_array_equal(array, saved[key])
     assert table.reads == reads_before
-    assert {t: store.path(t, "labels").read_bytes() for t in before} == before
+    assert {t: store.path(t, "labels").read_bytes() for t in pilot} == before
 
 
 def test_requested_unsupported_reader_fails_and_preserves_supported_results(raw_pilot):
     ctx, _, tiles, _, _ = raw_pilot
-    ctx.cfg["measure"]["seal"]["datasets"].append("kurosiwo")
-    report = seal.pilot_raw_reader_check(ctx, list(tiles.values()))
-    assert report["status"] == "failed" and report["checked"] == 2
-    assert report["errors"] == {"UnsupportedLabelSourceError": 1}
-    assert report["by_dataset"]["kurosiwo"]["status"] == "failed"
-    assert all(report["by_dataset"][d]["status"] == "passed" for d in ("geoid", "impactmesh"))
-    sources = rawlabels.ReaderSources(ctx)
+    sources = rawlabels.make(ctx)
+    found, missing, failures = sources.identities(tiles.values())
+    assert set(found) == {tiles["geoid"], tiles["impactmesh"]}
+    assert missing == {tiles["kurosiwo"]}
+    assert failures == {"UnsupportedLabelSourceError": 1}
     with pytest.raises(rawlabels.UnsupportedLabelSourceError) as caught:
         sources.identity(tiles["kurosiwo"])
     assert tiles["kurosiwo"] not in str(caught.value)
 
 
-def test_required_dataset_without_any_pilot_sample_cannot_pass(raw_pilot):
-    ctx, _, tiles, _, _ = raw_pilot
-    report = seal.pilot_raw_reader_check(ctx, [tiles["geoid"], tiles["kurosiwo"]])
-    assert report["status"] == "not_assessed" and report["checked"] == 1
-    assert report["by_dataset"]["impactmesh"]["status"] == "not_assessed"
-    assert report["by_dataset"]["impactmesh"]["tiles"] == 0
+def test_missing_raw_source_is_excluded_even_when_a_cached_label_exists(raw_pilot, monkeypatch):
+    ctx, readers, tiles, store, _ = raw_pilot
+    monkeypatch.setattr(readers["impactmesh"], "raw_label_source", lambda row: None)
+    pilot = common.pilot_tiles(ctx.freeze, ctx.cfg["measure"]["seal"]["datasets"])
+    assert store.has(tiles["impactmesh"], "labels")
+    found, missing, failures = rawlabels.make(ctx).identities(pilot)
+    assert set(found) == {tiles["geoid"]} and missing == {tiles["impactmesh"]} and not failures
+    kept, excluded = seal.without_inputs(ctx, pilot, layers=["native"], label_source=True)
+    assert kept == [tiles["geoid"]]
+    assert excluded["tiles"] == excluded["by_dataset"]["impactmesh"] == excluded["by_reason"][seal.NO_SOURCE] == 1
 
 
-def test_reader_error_is_not_missing_and_does_not_erase_other_dataset(raw_pilot, monkeypatch):
+def test_reader_error_is_recorded_separately_from_missing_files(raw_pilot, monkeypatch):
     ctx, readers, tiles, _, _ = raw_pilot
+
     def broken(_row):
         raise RuntimeError("raw reader internal error")
+
     monkeypatch.setattr(readers["impactmesh"], "raw_label_source", broken)
-    report = seal.pilot_raw_reader_check(ctx, list(tiles.values()))
-    assert report["status"] == "failed" and report["checked"] == 1 and report["missing"] == 0
-    assert report["errors"] == {"RuntimeError": 1}
-    assert report["by_dataset"]["geoid"]["status"] == "passed"
+    pilot = common.pilot_tiles(ctx.freeze, ctx.cfg["measure"]["seal"]["datasets"])
+    found, missing, failures = rawlabels.make(ctx).identities(pilot)
+    assert set(found) == {tiles["geoid"]} and missing == {tiles["impactmesh"]}
+    assert failures == {"RuntimeError": 1}
 
 
-def test_nonpilot_and_guard_denial_are_still_hard_refusals(raw_pilot, monkeypatch):
-    ctx, readers, tiles, _, _ = raw_pilot
-    with pytest.raises(SealedAccessError, match="restricted to the exposed pilot"):
-        seal.pilot_raw_reader_check(ctx, [*tiles.values(), "geoid/not-pilot"])
-    def denied(_row, _guard):
-        raise SealedAccessError("guard refused")
-    monkeypatch.setattr(readers["geoid"], "load_labels", denied)
-    with pytest.raises(SealedAccessError, match="guard refused"):
-        seal.pilot_raw_reader_check(ctx, list(tiles.values()))
+def test_unlisted_or_protected_tiles_cannot_be_decoded(raw_pilot, monkeypatch):
+    ctx, readers, tiles, store, _ = raw_pilot
+    sources = rawlabels.make(ctx)
+    with pytest.raises(rawlabels.LabelSourceError, match="frozen manifest"):
+        sources.decode("geoid/unknown", store)
+    tile = tiles["geoid"]
+    guard = LabelGuard(ctx.freeze.roles, measure_protected={tile})
+    protected = TileStore(ctx.corpus_root, guard=guard)
+    monkeypatch.setattr(readers["geoid"], "_decode_labels", lambda row: pytest.fail("opened a protected label"))
+    with pytest.raises(SealedAccessError):
+        sources.decode(tile, protected)
 
 
-def test_changed_stored_label_is_a_mismatch(raw_pilot):
+def test_raw_decode_does_not_reuse_a_changed_stored_label(raw_pilot):
     ctx, _, tiles, store, _ = raw_pilot
     tile = tiles["geoid"]
     saved = store.read(tile, "labels")
     meta = saved.pop("meta")
-    saved["label"] = saved["label"].copy()
+    original = saved["label"].copy()
     saved["label"][0, 0] = 0 if saved["label"][0, 0] != 0 else 1
     store.write(tile, "labels", saved, meta)
-    report = seal.pilot_raw_reader_check(ctx, list(tiles.values()))
-    assert report["status"] == "failed" and report["mismatched"] == 1
-    assert report["by_dataset"]["geoid"]["status"] == "failed"
-    assert report["by_dataset"]["impactmesh"]["status"] == "passed"
+    arrays, _ = rawlabels.make(ctx).decode(tile, store)
+    np.testing.assert_array_equal(arrays["label"], original)
+    assert np.count_nonzero(arrays["label"] != store.read(tile, "labels")["label"]) == 1
 
 
-def test_empty_decoded_arrays_cannot_vacuously_pass(raw_pilot, monkeypatch):
-    ctx, _, tiles, _, _ = raw_pilot
-    original = rawlabels.ReaderSources.decode
-    def empty_one(self, tile, store):
-        arrays, meta = original(self, tile, store)
-        return ({}, meta) if tile == tiles["geoid"] else (arrays, meta)
-    monkeypatch.setattr(rawlabels.ReaderSources, "decode", empty_one)
-    report = seal.pilot_raw_reader_check(ctx, list(tiles.values()))
-    assert report["status"] == "failed" and report["mismatched"] == 1
-    assert report["by_dataset"]["geoid"]["status"] == "failed"
-    assert report["by_dataset"]["impactmesh"]["status"] == "passed"
+def test_empty_decoded_grid_is_rejected(raw_pilot, monkeypatch):
+    ctx, readers, tiles, store, _ = raw_pilot
+    reader = readers["geoid"]
+    decode = reader._decode_labels
+
+    def empty(row):
+        labels = decode(row)
+        labels.label = labels.label[:0]
+        return labels
+
+    monkeypatch.setattr(reader, "_decode_labels", empty)
+    with pytest.raises(ValueError, match="native grid shape"):
+        rawlabels.make(ctx).decode(tiles["geoid"], store)

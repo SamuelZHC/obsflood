@@ -237,7 +237,7 @@ def test_build_of_a_tile_list(tmp_path, monkeypatch):
     fakes.CALLS["load_inputs"].clear()
     overrides = [x for o in fakes.OVERRIDES for x in ("--set", o)]
     assert main(["--config", "configs/data.yaml", *overrides, "--local-paths", str(tmp_path / "local_paths.yaml"),
-                 "corpus", "build", "--scope", "dev", "--datasets", "geoid", "impactmesh",
+                 "prepare", "corpus", "build", "--scope", "dev", "--datasets", "geoid", "impactmesh",
                  "--tiles-from", str(path)]) == 0
     assert set(fakes.CALLS["load_inputs"]) == set(dev[2:4])
 
@@ -272,7 +272,7 @@ def test_confirmation_set_build_hides_its_tiles_while_another_record_exists(tmp_
     handler = console.add_log_file(log)
     try:
         code = main(["--config", "configs/data.yaml", *(x for o in SF.SEAL for x in ("--set", o)),
-                     "--set", "measure.seal.unit=event", "--local-paths", str(local), "corpus", "build", "--scope",
+                     "--set", "measure.seal.unit=event", "--local-paths", str(local), "prepare", "corpus", "build", "--scope",
                      "dev", "--confirmation-set", "--workers", "1"])
     finally:
         console.remove_log_file(handler)
@@ -302,7 +302,7 @@ def test_build_of_the_confirmation_set(tmp_path, monkeypatch):
         return {"failed": 0}
     monkeypatch.setattr(build_mod, "run_build", fake_build)
     common = ["--config", "configs/data.yaml", *(x for o in SF.SEAL for x in ("--set", o)),
-              "--local-paths", str(local), "corpus", "build"]
+              "--local-paths", str(local), "prepare", "corpus", "build"]
     handler = console.add_log_file(tmp_path / "console.log")
     try:
         assert main(common + ["--scope", "dev", "--confirmation-set"]) == 0

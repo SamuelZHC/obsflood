@@ -44,6 +44,8 @@ jobs:
           python tools/figure_confirmation.py --help
           python tools/support_interval_sensitivity.py --help
           python tools/export_public.py --help
+          python tools/planning/planning.py --help
+          python tools/planning/diagnostics.py --help
           python tools/run_review_background.py --help
       - name: Test public interfaces and audits without models or datasets
         run: |
@@ -51,6 +53,7 @@ jobs:
             tests/test_public_cli.py \
             tests/test_paper_record.py \
             tests/test_paper_audit.py \
+            tests/test_planning.py \
             tests/test_public_export.py
       - name: Check Wilson support sensitivity with the CPU backend
         if: matrix.python-version == '3.12'

@@ -128,7 +128,7 @@ def test_build_of_a_tile_list_without_the_record(tmp_path, monkeypatch):
     overrides = [x for o in fakes.OVERRIDES for x in ("--set", o)]
     with said() as text:
         assert main(["--config", "configs/data.yaml", *overrides, "--local-paths",
-                     str(tmp_path / "local_paths.yaml"), "corpus", "build", "--scope", "dev", "--datasets", "geoid",
+                     str(tmp_path / "local_paths.yaml"), "prepare", "corpus", "build", "--scope", "dev", "--datasets", "geoid",
                      "--tiles-from", str(listed)]) == 0
     assert set(fakes.CALLS["load_inputs"]) == set(dev)
     joined = "\n".join(text)

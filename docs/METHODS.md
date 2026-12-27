@@ -1,6 +1,6 @@
 # Methods and interpretation
 
-ObsFlood evaluates uncertainty intervals for the area assigned by a reference product to water or burned area on the scored image chips of an event. The contribution is an empirical comparison across real events and information budgets. The repository does not introduce a new segmentation architecture or establish a finite-sample coverage theorem for the implemented cross-fitting procedure.
+ObsFlood evaluates uncertainty intervals for the area assigned by a reference product to water or burned area on the scored image chips of an event. We use archived labels to ask how many points a survey might need, how to allocate points between strata and when a survey could stop. The evaluation is empirical.
 
 ## Target and metrics
 
@@ -10,13 +10,13 @@ For that domain, `N` is the number of valid observation pixels, `A` the number w
 
 The original results count pixels with their chip identities. Repeated or partly overlapping chips may count the same location more than once. They do not necessarily represent the area of a unique geographic union. The domain is also not the complete disaster footprint. The reference target can include permanent water, and reference acquisition times may differ from the SAR overpass. Development-only support audits are described in [DATA.md](DATA.md); they do not revise the frozen confirmation results.
 
-For an interval `[L, U]`, the reported relative half-width is
+For an interval `[L, U]`, the half-width is `w = (U - L) / 2`. The historical evaluation uses the predicted-area scale
 
 ```text
 hP = (U - L) / (2 * (P + 1 pixel)).
 ```
 
-An event's value for a sampled interval is the median over its draws; the reported study value is the median over events. A half-width of 0.20 means 20% of this predicted-area scale, not 20% of the reference area. Additional stored-result audits report absolute half-width and, where `A > 0`, `hA = hP * (P + 1) / A`. The latter is a retrospective diagnostic because `A` is not available before interpretation.
+The planning analysis uses `hA = w / A` when `A > 0`. A survey can compare `w` with its current estimate `A_hat` during sampling. The full reference area `A` is available only for retrospective evaluation. For grouped width summaries, compute the median over draws within each event and then the median over events.
 
 | Reported quantity | Random element | Meaning |
 |---|---|---|
@@ -73,6 +73,28 @@ These are prespecified screening rules, not equivalence tests proving 90% popula
 At 100 points, Wilson's event-median half-width was within 20% of the predicted-area scale for only 24/64 held-out floods and 25/42 held-out burned-area events. Coverage and precision must therefore be reported together. Stored-result, alternative-allocation, label-noise and geographic-support audits added later are exploratory and do not replace the registered checks.
 
 The error-budget analysis is descriptive: its event/chip/block variance components belong to a fitted logit-offset model. A normal prior makes offset fitting MAP/penalized estimation; the fitted sum need not equal the reference total exactly. Removing an event component reduced the model's predicted log-area variance by about 79% on floods; this is not a direct physical attribution of 79% of observed map error.
+
+## Sample planning
+
+[Planning code](../tools/planning/) uses original observation counts on the subset that passed the development support checks. The calibration and confirmation workflows above stay frozen. Planning and its diagnostics are exploratory.
+
+### Fixed budgets and allocation
+
+The two strata contain pixels labelled as hazard or background by the map. Allocate `floor(f n)` of `n` points to mapped hazard and the balance to background, with the small-stratum rules above. At fixed budgets from 25 to 6,400 points, the two stratum counts of sampled reference-positive pixels follow independent hypergeometric distributions. The code enumerates their joint probabilities. It drops at most `1e-9` probability in the tails per stratum and renormalizes. For the limit-variance interval, planning uses 60 bisections up to 400 points and 40 for higher budgets and the stopping simulations.
+
+For each event, the budget targets a **median** half-width of `0.2 A`. The code interpolates log relative half-width against log budget. Group summaries keep out-of-range values below 25 or above 6,400. A paired ratio uses events for which both designs yield budgets inside that range. The target describes typical interval precision over repeated draws. A single interval may be wider than the target even if it contains the reference total.
+
+### Before sampling
+
+With a fixed observation domain, `P/N` is the mean map probability. Separate flood and fire terciles from all development events define the share groups. An observation on a boundary enters the higher group, with a relative comparison tolerance of `1e-6`. The planning curve relates log budget to log share by median regression, restricting fitted values and targets to the budget range. Prediction checks keep linked groups together and refit the relationship outside each evaluated fold.
+
+The `H/N` curve is fitted separately on events where a mapped class exists. Its input is the fraction of pixels the map assigns to the hazard. Do not apply probability-based group cutpoints to this fraction. For `H = 0` the model with a negative exponent is undefined. Sample the single nonempty stratum. Table S26 compares fixed budgets using the development design, including a comparator distributing the same total points evenly within each evaluated fold.
+
+### During and after sampling
+
+Keep all previous points and double the sample from 50 to 1,600. Stop when `w <= 0.2 A_hat` or the cap is reached. Coverage includes capped surveys that missed the tolerance. The simulations retain the first label assigned to a point, including when studying simulated errors. The diagnostics compare the stopping criterion with `w <= 0.2 A` on positive-area events. The Yan–Su sensitivity analysis also tests assigning 30% of points to mapped hazard for low and middle probability shares and 50% for high shares.
+
+The separate equal-allocation check fits a development curve for the original 50% allocation and compares predicted and observed attainment at 50 and 100 points using archived event summaries. Those summaries cannot establish how the 30% allocation, higher budgets or sequential rule would perform on held-out events.
 
 ## Code map
 
