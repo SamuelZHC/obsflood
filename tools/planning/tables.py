@@ -1,9 +1,9 @@
 """LaTeX tables of the planning analysis, written from the CSV files of planning.py and diagnostics.py.
 
-    python tables.py --results RESULTS [--diagnostics DIAGNOSTICS] --heldout HELDOUT_PRECISION_CSV --out NEW_OR_EXISTING_DIRECTORY
+    python tables.py --results RESULTS [--diagnostics DIAGNOSTICS] [--grid GRID] --heldout HELDOUT_PRECISION_CSV --out NEW_OR_EXISTING_DIRECTORY
 
 Writes table2.tex and, with --diagnostics, table3.tex (main text) and s30.tex to s31.tex, s21.tex to s25.tex and examples.tex (supplement). HELDOUT_PRECISION_CSV is
-development_followup/tables/heldout_precision.csv of this archive. Standard library only.
+development_followup/tables/heldout_precision.csv of this archive. Use --grid with budget_grid.py outputs for s32.tex. Standard library only.
 """
 import argparse
 import csv
@@ -131,14 +131,50 @@ def budget_rows(summary):
     return lines
 
 
+def grid_rows(common, detail):
+    """Table S32. The five original multiples are already shown in S31."""
+    index = {(r["hazard"], float(r["multiple"])): r for r in common}
+    levels = sorted({level for _, level in index})
+    original = {0.25, 0.5, 1., 2., 4.}
+    if len(common) != 60 or len(index) != 60 or len(levels) != 30 or not original.issubset(levels):
+        raise ValueError("Expected 30 distinct matched levels per hazard")
+    if len(detail) != 51 or {float(r["multiple"]) for r in detail} != {i/100 for i in range(50, 101)}:
+        raise ValueError("Expected the 51-level flood grid")
+    for r in detail:
+        pair = ("flood", float(r["multiple"]))
+        if r["hazard"] != "flood" or any(r[k] != v for k, v in index.get(pair, {}).items()):
+            raise ValueError("The two grids disagree")
+    lines = []
+    for level in levels:
+        if level in original:
+            continue
+        cells = [f"{level:.2f}"]
+        for hazard, _ in HAZARDS:
+            r = index[hazard, level]
+            even, root, delta, lo, hi = (float(r[k]) for k in
+                ("even_pct", "root_pct", "root_minus_even_pp", "lo_pp", "hi_pp"))
+            if not math.isclose(root - even, delta, abs_tol=0.000002):
+                raise ValueError("Unmatched probabilities in the budget grid")
+            cells.extend([f"{even:.1f}", f"{root:.1f}", rf"${delta:.1f}\,[{lo:.1f}, {hi:.1f}]$"])
+        lines.append(" & ".join(cells) + r" \\")
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--heldout", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--diagnostics", type=Path, help="Directory of diagnostic CSVs for Tables 3, S30 and S31")
+    parser.add_argument("--grid", type=Path, help="Directory of budget grids for Table S32")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.grid:
+        try:
+            extra = grid_rows(rows(args.grid / "budget_grid.csv"), rows(args.grid / "flood_detail.csv"))
+        except (FileNotFoundError, ValueError, KeyError) as exc:
+            parser.error(f"Check budget_grid.py outputs: {exc}")
+        write_tex(args.out / "s32.tex", extra)
     if args.diagnostics:
         if not (args.diagnostics / "allocation_summary.csv").is_file():
             parser.error("Regenerate diagnostic CSVs with the current diagnostics.py before creating Table 3")

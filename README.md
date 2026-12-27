@@ -8,7 +8,7 @@ How many points should an analyst check before reporting water or burned area? O
 
 The measured area is the sum of reference-labelled pixels on at most 64 scored image chips per event. Some flood datasets include permanent water. Overlapping chips can count a location more than once. We draw labels from existing masks. This design measures sampling uncertainty on those observations and leaves the cost and reliability of independent human interpretation open.
 
-For the planning analyses alone, download **ObsFlood_Sampling_Data.zip** from the [sampling data release](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27). Unzip it and use the [four standalone commands](tools/planning/README.md) with the extracted data directory. The full attachment below also includes the historical record and its verifier.
+For the planning analyses alone, download **ObsFlood_Sampling_Data.zip** from the [sampling data release](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27). Unzip it and use the [five standalone commands](tools/planning/README.md) with the extracted data directory. The full attachment below also includes the historical record and its verifier.
 
 ## Reproduce the sample planning results
 
@@ -25,7 +25,7 @@ python -B tools/planning/diagnostics.py --archive "$EVIDENCE" --out "$OUT/diagno
 printf 'Results: %s\n' "$OUT/diagnostics"
 ```
 
-The verifier checks the archive and regenerates selected tables. The diagnostics command uses the archived planning results by default. To recalculate the budgets first, redraw **Figures 3–5** and reproduce **Tables 2–3 and S18–S31**, follow the [reproduction guide](docs/REPRODUCIBILITY.md#manuscript-attachment). Keep all new outputs outside the attachment.
+The verifier checks the archive and regenerates selected tables. The diagnostics command uses the archived planning results by default. To recalculate the budgets first, redraw **Figures 3–5** and reproduce **Tables 2–3 and S18–S32**, follow the [reproduction guide](docs/REPRODUCIBILITY.md#manuscript-attachment). Keep all new outputs outside the attachment.
 
 ## What the study found
 

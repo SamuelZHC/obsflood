@@ -8,7 +8,7 @@ Ningsheng Liao、Haocheng Zhao、Bo Peng、Mi Zhu · [English](README.md)
 
 每场事件最多选取 64 个图块，统计参考产品标为水体或过火区域的有效像素。部分洪水产品包含永久水体，重叠图块可能重复计入同一位置，结果仅描述这些图块上的观测面积。参考点标签来自已有掩膜，实验没有测量真实人工判读的耗时或可靠性。
 
-如只复算抽样规划，可从[匿名数据发布页](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27)下载 **ObsFlood_Sampling_Data.zip**，解压后按[四条独立命令](tools/planning/README.md)操作。下面的完整随稿附件另含历史记录和核验程序。
+如只复算抽样规划，可从[匿名数据发布页](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27)下载 **ObsFlood_Sampling_Data.zip**，解压后按[五条独立命令](tools/planning/README.md)操作。下面的完整随稿附件另含历史记录和核验程序。
 
 ## 复算抽样规划结果
 
@@ -25,7 +25,7 @@ python -B tools/planning/diagnostics.py --archive "$EVIDENCE" --out "$OUT/diagno
 printf 'Results: %s\n' "$OUT/diagnostics"
 ```
 
-第一项检查附件完整性并重算部分表格。第二项默认读取已保存的规划结果，进行补充验证。若要从分层计数重新计算样本量、重绘**图 3–5**、复算**表 2–3 和表 S18–S31**，请按[复现指南](docs/REPRODUCIBILITY.md#manuscript-attachment)操作。新结果应放在附件目录之外。
+第一项检查附件完整性并重算部分表格。第二项默认读取已保存的规划结果，进行补充验证。若要从分层计数重新计算样本量、重绘**图 3–5**、复算**表 2–3 和表 S18–S32**，请按[复现指南](docs/REPRODUCIBILITY.md#manuscript-attachment)操作。新结果应放在附件目录之外。
 
 ## 主要发现
 

@@ -29,12 +29,12 @@
     {
       "path": "README.md",
       "bytes": 7058,
-      "sha256": "801d2af8f5b32ccd4ab3b0fc37b6d0b5643f4f508548d3f38d459514cb96f62d"
+      "sha256": "1b70cc40f93236a929c77dad76d470ab78e9b00359ccb3c7bfebcc08cd7e02cd"
     },
     {
       "path": "README_ZH.md",
       "bytes": 6355,
-      "sha256": "dfa95ada5ab7106bac20d0794feb07ae213e783a487472da4289282445b762f6"
+      "sha256": "335894e018e05e2e03c9c7f76fec24418c870918a1a4dda7718d2c6f08658606"
     },
     {
       "path": "configs/core.yaml",
@@ -78,18 +78,18 @@
     },
     {
       "path": "docs/METHODS.md",
-      "bytes": 18014,
-      "sha256": "f465ea3f165ea4b530f79d0c4aca5ca2fbbae42bf90d737e5b9cfae67599b3c5"
+      "bytes": 18178,
+      "sha256": "0bc8b50925083ae39abb5f19eb411bab3c57b141045bb22867fd2edad8a7202f"
     },
     {
       "path": "docs/PAPER_CHANGES.md",
-      "bytes": 6021,
-      "sha256": "3ad2549b3f74d05a88be533a5c53b22d382268ea39919ad8505060a8d0029ca5"
+      "bytes": 6250,
+      "sha256": "183546d4d1f1f6041680c56390dcee5f8695afb7b06b633a6e0f02c00eb505f9"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 23925,
-      "sha256": "7fccffd14f6eae3a5455fe0497774e996245326a49f476f015f9ace1528bea77"
+      "bytes": 24288,
+      "sha256": "c2a52629db5ac5f192d7db19bde46295c2c4e6b2a9da5e766140eeb7d4cc0f7e"
     },
     {
       "path": "docs/SUPPORT_SENSITIVITY.md",
@@ -1063,8 +1063,8 @@
     },
     {
       "path": "tests/test_planning.py",
-      "bytes": 10422,
-      "sha256": "243227c966a7c8a327f800ebaa2e2d4dafe1c324e7c0a214a5483d3de0bc9974"
+      "bytes": 12621,
+      "sha256": "beee03061998a8ecd6b60a0b0deed18838a8ed1f31c83f034d045a2cf07b8c68"
     },
     {
       "path": "tests/test_public_cli.py",
@@ -1198,13 +1198,18 @@
     },
     {
       "path": "tools/planning/README.md",
-      "bytes": 7634,
-      "sha256": "bd944828b0fae8f42835cf66501fe150405dd8a1a8b47625b3bfd87582fc3ef1"
+      "bytes": 9185,
+      "sha256": "e1e8dc863eb17d5a6714d2481bfcdb1e56b44b502e09df9121b0d6cee4f9ac40"
     },
     {
       "path": "tools/planning/allocation.py",
       "bytes": 8318,
       "sha256": "714623e534dc4af61fd7eadbf6e686e53aa7b67a8283e45adab8b48b30596a91"
+    },
+    {
+      "path": "tools/planning/budget_grid.py",
+      "bytes": 6194,
+      "sha256": "78702564c18be9146e25b990ffc4b7364d3f2a34f1f169d792f226a2c71f636d"
     },
     {
       "path": "tools/planning/diagnostics.py",
@@ -1223,8 +1228,8 @@
     },
     {
       "path": "tools/planning/tables.py",
-      "bytes": 23250,
-      "sha256": "ec3a5b0bdc2cb4f08a23d46371fed8ec4bc9ffde18312355ca3c575ece0454d9"
+      "bytes": 25197,
+      "sha256": "efa93dd01a1645ca02fd28e5e137fea3e7c255223e5bb7bf6edf815dd1cbaf6c"
     },
     {
       "path": "tools/run_review_background.py",
@@ -1237,8 +1242,8 @@
       "sha256": "3c6cc656385a924f12c9470401d4fb8e10f1375cdbde1ec6c3a8a98ef959b8cd"
     }
   ],
-  "file_count": 247,
-  "total_bytes": 4074044,
+  "file_count": 248,
+  "total_bytes": 4086691,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"

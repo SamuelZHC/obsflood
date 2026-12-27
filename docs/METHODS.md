@@ -96,7 +96,9 @@ Each omitted fold spends the sum of the rounded-up predicted needs for that haza
 
 We also examined 0.25, 0.5, 2 and 4 times the fold total. At the two smaller budgets, even division outperformed square-root weighting on average for both hazards. Priority and price rules sometimes left points unused under the same cap. See the [algorithm notes](../tools/planning/README.md#across-event-allocation).
 
-The comparison using interpolated reference-informed needs and the one doubling predicted needs spend different totals. They are separate checks. New analyses do not change any prespecified conclusion. See Tables 3, S26 and S30–S31.
+The subsequent comparison at 30 levels per hazard and a finer flood grid is documented in the [budget grid notes](../tools/planning/README.md#more-budget-levels).
+
+The comparison using interpolated reference-informed needs and the one doubling predicted needs spend different totals. They are separate checks. New analyses do not change any prespecified conclusion. See Tables 3, S26 and S30–S32.
 
 ### During and after sampling
 

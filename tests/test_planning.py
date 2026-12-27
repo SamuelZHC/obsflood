@@ -246,3 +246,50 @@ def test_planning_table_matches_archived_lf_under_windows_defaults(tmp_path, mon
     tables.table(target, "Areas", "tab:areas", "l", [r"Area \\"])
     assert b"\r" not in target.read_bytes()
     assert target.read_bytes().endswith(b"\\end{table}\n")
+
+
+def test_budget_grid_matches_even_by_fold_with_rounding_and_caps():
+    from tools.planning import budget_grid as grid
+
+    folds = np.array([1, 1, 1, 2, 2])
+    d = np.array([25., 36., 42., 6400., 6300.])
+    points = grid.schedules(d, folds, np.array(list("bacde")), [25, 90, 100, 400])
+    # 70% of 22805 is 15963.5, a tie rounded to the even integer.
+    ties = grid.schedules(np.array([5700., 5700., 5700., 5705.]), np.ones(4),
+                          np.array(list("abcd")), [70])
+    np.testing.assert_array_equal(ties.sum(axis=2), [[15964, 15964]])
+    assert points.shape == (4, 2, 5)
+    assert 25 <= points.min() and points.max() <= 6400
+    np.testing.assert_array_equal(points[2, 0, :3], [34, 35, 34])
+    for label, expected in [(1, [75, 93, 103, 412]), (2, [3175, 11430, 12700, 12800])]:
+        for policy in (0, 1):
+            np.testing.assert_array_equal(points[:, policy, folds == label].sum(axis=1), expected)
+
+
+def test_budget_grid_resamples_linked_groups_and_limits_band_to_flood_grid():
+    from tools.planning import budget_grid as grid
+
+    delta = np.array([[1, 1, 1], [2, 2, 2], [10, 10, -10]])
+    links = np.array([1, 1, 2])
+    lo, hi, radius = grid.intervals(delta, links, np.array([True, True, False]))
+    np.testing.assert_allclose(lo, [1, 2, -10])
+    np.testing.assert_allclose(hi, [1, 2, 10])
+    assert radius == pytest.approx(0)
+    assert grid.intervals(delta, links, np.zeros(3, bool))[2] is None
+
+
+def test_grid_table_omits_original_levels_and_checks_duplicate_results():
+    from tools.planning import budget_grid as grid, tables
+
+    def row(name, pct):
+        return dict(hazard=name, multiple=str(pct/100), even_pct="54.0", root_pct="55.5",
+                    root_minus_even_pp="1.5", lo_pp="-3", hi_pp="4.5")
+
+    common = [row(h, v) for h in ("flood", "fire") for v in grid.COMMON]
+    detail = [row("flood", v) for v in grid.FINE]
+    lines = tables.grid_rows(common, detail)
+    assert len(lines) == 25 and any(x.startswith("0.90 & ") for x in lines)
+    assert not any(x.startswith("1.00 & ") for x in lines)
+    detail[-1]["root_pct"] = "5.5"
+    with pytest.raises(ValueError, match="disagree"):
+        tables.grid_rows(common, detail)

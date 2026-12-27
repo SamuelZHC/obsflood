@@ -23,7 +23,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -B planning.py --archive "$ARCHIVE" --out "$OUT/results" --jobs 4
 python -B diagnostics.py --archive "$ARCHIVE" --out "$OUT/diagnostics" \
     --results "$OUT/results"
-python -B tables.py --diagnostics "$OUT/diagnostics" --results "$OUT/results" --out "$OUT/latex" \
+python -B budget_grid.py --archive "$ARCHIVE" --results "$OUT/results" --out "$OUT/grid" --jobs 4
+python -B tables.py --grid "$OUT/grid" --diagnostics "$OUT/diagnostics" --results "$OUT/results" --out "$OUT/latex" \
     --heldout "$ARCHIVE/development_followup/tables/heldout_precision.csv"
 python -B figures.py --results "$OUT/results" --out "$OUT/figures" \
     --heldout "$ARCHIVE/reviewer_outputs/figure8_s20"
@@ -39,7 +40,7 @@ and figures use fresh directories to avoid replacing existing files.
 `planning.py` uses only development counts and cutpoints. It checks its
 enumeration against 544 stored results for equal allocation, then writes event
 and summary CSVs and an environment record. `tables.py` produces the LaTeX
-bodies for Tables 2–3, Tables S21–S25 and S30–S31, and the worked examples. `figures.py` draws
+bodies for Tables 2–3, Tables S21–S25 and S30–S32, and the worked examples. `figures.py` draws
 Figures 3–5. Figure 3 uses stored summaries and a historical input folder name.
 Figure 5c pools surveys from 41 development floods to distinguish coverage
 among all surveys from coverage among those meeting the stopping criterion.
@@ -94,3 +95,28 @@ The nested variant estimates residuals by leaving each fitting fold out in
 turn. No rule uses the evaluation fold's reference counts except `reference`,
 which is a retrospective check only. The intervals condition on fixed
 schedules and do not adjust for testing several rules.
+
+### More budget levels
+
+Run `budget_grid.py` to compare even and square-root allocations using only
+development stratum counts and the planning results. It accepts a fresh output
+directory and runs without first running `diagnostics.py`.
+Within each fold we multiply the total by the integer percentage before dividing
+by 100 and round to the nearest point, breaking exact ties to even. Omit `--results` to
+use the archived planning results. Set `--jobs 1` for a single worker.
+
+- `grid/budget_grid.csv` gives both policies at 30 multiples for each hazard.
+  Table S31 already covers five levels, so Table S32 shows only the other 25.
+- `grid/flood_detail.csv` checks 51 flood budgets from 0.50 to 1.00 in steps of
+  0.01. It shares 11 levels with the first file. The table generator checks
+  the common rows for agreement.
+
+The quantity compared is mean single-survey attainment. Differences are
+square root minus even in percentage points. Columns `lo_pp` and `hi_pp`
+are pointwise percentile limits from 2,000 resamples of linked groups.
+For `grid_lo_pp` and `grid_hi_pp`, keep each resample common across all
+51 flood levels, centre the contrast at each level, and take the 95th
+percentile of the largest absolute deviation across levels as the band
+radius. This exploratory band is conditional on the fitted curves and
+allocations. It covers only that grid. It excludes selection of rules,
+refitting and transfer to other data.
