@@ -11,8 +11,9 @@ import numpy as np
 from scipy.stats import spearmanr
 
 if __package__:
-    from . import planning as p
+    from . import allocation, planning as p
 else:
+    import allocation
     import planning as p
 
 LOW, HIGH = np.log([p.BUDGETS[0], p.BUDGETS[-1]])
@@ -162,6 +163,10 @@ def budget_analysis(hz, eligible, needs, baseline, out):
                     )
                 )
         if not mapped:
+            extra = allocation.designs(estimates["P/N"], truth, fold, key,
+                                       np.log([e["share"] for e in ev]), p.fit_line)
+            allocation.evaluate(ev, np.exp(estimates["P/N"]), {**budgets, **extra}, scores, out,
+                                budget_probabilities, resampled_groups)
             # The following intervals condition on the fitted curves and assigned budgets.
             delta = 100 * (scores["P/N"][:, 1] - scores["matched"][:, 1])
             for group in p.GROUPS:
@@ -388,6 +393,8 @@ def equal_budget(hz, archive, train, out):
 
 def analyse(archive, results):
     names = (
+        "allocation_summary",
+        "allocation_events",
         "planner_comparison",
         "budget_check",
         "matched_difference",

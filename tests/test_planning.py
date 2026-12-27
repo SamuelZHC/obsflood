@@ -136,16 +136,95 @@ def test_diagnostic_cli_reads_data_only(tmp_path):
 def test_matched_table_uses_unrounded_contrasts_and_equal_totals():
     from tools.planning import tables
 
-    rows, effects = [], []
+    rows = []
     for hazard, _ in tables.HAZARDS:
         for group, _ in tables.GROUPS:
-            keys = dict(hazard=hazard, P_share_group=group, events="10")
-            effects.append(dict(keys, curve_minus_matched_pp="24.4357", ci_low_pp="14.57", ci_high_pp="34.85"))
-            for method, pct in (("matched", "21.787"), ("P/N", "46.223")):
-                rows.append(dict(keys, subset="positive", predictor=method, total_budget="1000",
-                                 mean_budget="100", mean_met_reference_pct=pct))
-    output = tables.matched_rows(rows, effects)
-    assert "21.8 & 46.2 & $24.4" in output[1]
+            for rule, pct in (("matched", "21.787"), ("P/N", "46.223"), ("sqrt", "40.005")):
+                rows.append(dict(hazard=hazard, P_share_group=group, events="10", rule=rule,
+                                 total_budget="1000", mean_met_reference_pct=pct,
+                                 minus_even_pp="18.218", ci_low_pp="10.7", ci_high_pp="26.94"))
+    output = tables.matched_rows(rows)
+    assert "21.8 & 46.2 & 40.0 & $18.2" in output[1]
     rows[-1]["total_budget"] = "999"
     with pytest.raises(ValueError, match="Unequal point totals"):
-        tables.matched_rows(rows, effects)
+        tables.matched_rows(rows)
+
+
+def test_bounded_apportionment_preserves_total_and_uses_key_to_break_ties():
+    from tools.planning.allocation import proportional
+
+    result = proportional([1, 1, 1], 77, ["b", "c", "a"])
+    np.testing.assert_array_equal(result, [26, 25, 26])
+    np.testing.assert_array_equal(proportional([1, 1e6, 100], 7000, list("abc")), [25, 6400, 575])
+    for total in (75, 76, 3000, 19199, 19200):
+        arr = proportional([4.2, 80, 27.1], total, list("xyz"))
+        assert arr.sum() == total and min(arr) >= 25 and max(arr) <= 6400
+    for bad in ([0, 1], [-1, 1], [float("nan"), 1], [np.inf, 1]):
+        with pytest.raises(ValueError):
+            proportional(bad, 100, ["a", "b"])
+    with pytest.raises(ValueError, match="Infeasible"):
+        proportional([1, 2], 49, ["a", "b"])
+
+
+def test_square_root_allocation_uses_continuous_weights_with_integer_total():
+    from tools.planning.allocation import designs
+
+    values = np.array([25.0001, 6399.999, 100., 400.])
+    folds = np.array([0, 0, 1, 1])
+    data = designs(np.log(values), np.log(values[::-1]), folds, list("dcba"))
+    np.testing.assert_array_equal(data["sqrt"], [378, 6048, 167, 333])
+    np.testing.assert_array_equal(data["double"], [51, 6400, 200, 800])
+    np.testing.assert_array_equal(data["reference"], [400, 100, 6400, 26])
+
+
+def test_exploratory_rules_match_limits_and_allow_unused_points():
+    from tools.planning.allocation import alternatives, priority
+
+    d = np.array([30., 90., 200., 320.])
+    keys = list("abdc")
+    # At most two events can be topped up, one indivisible point is unused.
+    np.testing.assert_array_equal(priority(d, 309, 2, keys), [69, 189, 25, 25])
+    schedules = alternatives(d, 640, keys, np.array([0., .2]), np.array([-.2, .3]))
+    assert len(schedules) == 26
+    for name, values in schedules.items():
+        mult = name.partition("@")[2]
+        cap = round(640 * float(mult or 1))
+        assert 25 <= values.min() <= values.max() <= 6400
+        assert values.sum() <= cap
+        if not name.startswith(("price", "priority")):
+            assert values.sum() == cap
+    np.testing.assert_array_equal(schedules["matched@0.25"], [40] * 4)
+
+
+def test_training_residuals_exclude_evaluation_fold():
+    from tools.planning.allocation import designs
+
+    keys = list("abcdefghij")
+    log_d = np.linspace(4, 6, 10)
+    shares = np.linspace(-3, -1, 10)
+    fold = np.repeat(np.arange(5), 2)
+    before = log_d.copy()
+    after = before.copy()
+    after[:2] += 1
+    runs = [designs(log_d, y, fold, keys, shares, d.p.fit_line) for y in (before, after)]
+    for k in runs[0]:
+        if k != "reference":
+            np.testing.assert_array_equal(runs[0][k][:2], runs[1][k][:2])
+
+
+def test_budget_sensitivity_distinguishes_spent_points_and_cap():
+    from tools.planning import tables
+
+    rows = []
+    for hazard, _ in tables.HAZARDS:
+        for mult in ("@0.25", "@0.5", "", "@2", "@4"):
+            for k in ("matched", "P/N", "sqrt", "price_0.25"):
+                rows.append(dict(hazard=hazard, P_share_group="all", rule=k + mult,
+                                 total_budget="97" if k == "price_0.25" else "100",
+                                 mean_met_reference_pct="73.42", minus_even_pp="-4.91",
+                                 ci_low_pp="-8.87", ci_high_pp="-1.20"))
+    lines = tables.budget_rows(rows)
+    assert "0.5 & 100 & 97" in lines[2] and "$-4.9" in lines[2]
+    rows[-1]["total_budget"] = "101"
+    with pytest.raises(ValueError, match="exceeded its cap"):
+        tables.budget_rows(rows)

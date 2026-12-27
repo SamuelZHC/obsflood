@@ -2,7 +2,7 @@
 
     python tables.py --results RESULTS [--diagnostics DIAGNOSTICS] --heldout HELDOUT_PRECISION_CSV --out NEW_OR_EXISTING_DIRECTORY
 
-Writes table2.tex and, with --diagnostics, table3.tex (main text), s21.tex to s25.tex and examples.tex (supplement). HELDOUT_PRECISION_CSV is
+Writes table2.tex and, with --diagnostics, table3.tex (main text) and s30.tex to s31.tex, s21.tex to s25.tex and examples.tex (supplement). HELDOUT_PRECISION_CSV is
 development_followup/tables/heldout_precision.csv of this archive. Standard library only.
 """
 import argparse
@@ -42,29 +42,86 @@ def table(path, caption, label, columns, body, size="footnotesize", gap="3.4pt",
     path.write_text("\n".join(text), encoding="utf-8")
 
 
-def matched_rows(budget, effects):
-    """Table 3. Compare the same event set, with matched totals within hazards."""
+def matched_rows(summary):
+    """Table 3. Predicted budgets, even division and square-root allocation."""
     lines = []
     for hazard, name in HAZARDS:
         if lines:
             lines.append(r"\midrule")
-        lines.append(r"\multicolumn{7}{@{}l}{\emph{" + name + r"}} \\")
+        lines.append(r"\multicolumn{9}{@{}l}{\emph{" + name + r"}} \\")
         for group, label in GROUPS:
-            keys = dict(hazard=hazard, P_share_group=group)
-            pair = [pick(budget, subset="positive", predictor=design, **keys)
-                    for design in ("matched", "P/N")]
-            effect = pick(effects, **keys)
-            if any(row["events"] != effect["events"] for row in pair):
+            data = [pick(summary, hazard=hazard, P_share_group=group, rule=k)
+                    for k in ("matched", "P/N", "sqrt")]
+            if len({int(r["events"]) for r in data}) != 1:
                 raise ValueError("Unmatched event counts in the budget comparison")
-            if group == "all" and pair[0]["total_budget"] != pair[1]["total_budget"]:
+            if group == "all" and len({int(r["total_budget"]) for r in data}) != 1:
                 raise ValueError("Unequal point totals in the matched comparison")
-            delta, lo, hi = (float(effect[k]) for k in ("curve_minus_matched_pp", "ci_low_pp", "ci_high_pp"))
-            first, second = (float(row["mean_met_reference_pct"]) for row in pair)
-            if not math.isclose(second - first, delta, abs_tol=0.002):
-                raise ValueError("Budget contrast differs from the reported probabilities")
-            cells = [label, effect["events"]]
-            cells.extend(f"{float(row[k]):.1f}" for k in ("mean_budget", "mean_met_reference_pct") for row in pair)
-            cells.append(rf"${delta:.1f}\,[{lo:.1f}, {hi:.1f}]$")
+            even, full, root = data
+            delta, lo, hi = (float(root[k]) for k in ("minus_even_pp", "ci_low_pp", "ci_high_pp"))
+            actual = float(root["mean_met_reference_pct"]) - float(even["mean_met_reference_pct"])
+            if not math.isclose(actual, delta, abs_tol=0.000002):
+                raise ValueError("Square-root contrast differs from the reported probabilities")
+            cells = [label, even["events"]]
+            cells.extend(f'{int(r["total_budget"]) / int(r["events"]):.0f}' for r in data)
+            cells.extend(f'{float(r["mean_met_reference_pct"]):.1f}' for r in data)
+            cells.append(rf"${delta:.1f}\,[{lo:.1f}, {hi:.1f}]$".replace("-0.0", "0.0"))
+            lines.append(" & ".join(cells) + r" \\")
+    return lines
+
+
+def difference_interval(row):
+    delta, lo, hi = (float(row[k]) for k in ("minus_even_pp", "ci_low_pp", "ci_high_pp"))
+    return rf"${delta:.1f}\,[{lo:.1f}, {hi:.1f}]$".replace("-0.0", "0.0")
+
+
+def sensitivity_rows(summary):
+    """Table S30. Include all candidate rules at the baseline budget."""
+    labels = [
+        ("matched", "Even"), ("P/N", "Full"), ("power_0.25", "$g=0.25$"),
+        ("sqrt", "Root"), ("power_0.75", "$g=0.75$"),
+        *[(f"priority_{k}", f"Priority {k}") for k in (1.5, 2, 2.5, 3)],
+        *[(f"price_{h:.2f}", f"Price {h:.2f}") for h in (0.10, 0.25, 0.50)],
+        ("price_nested", "Nested 0.25"), ("reference", "Reference"), ("double", "Double"),
+    ]
+    lines = []
+    for hazard, name in HAZARDS:
+        if lines:
+            lines.append(r"\midrule")
+        lines.append(r"\multicolumn{10}{@{}l}{\emph{" + name + r"}} \\")
+        for rule, title in labels:
+            if rule in ("reference", "priority_1.5", "price_0.10"):
+                lines.append(r"\addlinespace[3pt]")
+            data = [pick(summary, hazard=hazard, rule=rule, P_share_group=g)
+                    for g in ("all", "low", "middle", "high")]
+            total = data[0]
+            if sum(int(r["total_budget"]) for r in data[1:]) != int(total["total_budget"]):
+                raise ValueError("Point counts do not sum across groups")
+            cells = [title, total["total_budget"], total["events_at_minimum"]]
+            cells.extend(f'{float(total[k]):.1f}' for k in ("mean_coverage_pct", "mean_met_and_covered_pct"))
+            cells.extend(f'{float(r["mean_met_reference_pct"]):.1f}' for r in data)
+            cells.append(difference_interval(total) if total["minus_even_pp"] else "--")
+            lines.append(" & ".join(cells) + r" \\")
+    return lines
+
+
+def budget_rows(summary):
+    """Table S31. Use a separate even comparison for each cap."""
+    lines = []
+    for hazard, name in HAZARDS:
+        if lines:
+            lines.append(r"\midrule")
+        lines.append(r"\multicolumn{8}{@{}l}{\emph{" + name + r"}} \\")
+        for mult in (0.25, 0.5, 1, 2, 4):
+            suffix = "" if mult == 1 else f"@{mult}"
+            data = [pick(summary, hazard=hazard, rule=k+suffix, P_share_group="all")
+                    for k in ("matched", "P/N", "sqrt", "price_0.25")]
+            if len({int(r["total_budget"]) for r in data[:3]}) != 1:
+                raise ValueError("Unequal point totals for even and proportional allocations")
+            if int(data[3]["total_budget"]) > int(data[0]["total_budget"]):
+                raise ValueError("Price rule exceeded its cap")
+            cells = [str(mult), data[0]["total_budget"], data[3]["total_budget"]]
+            cells.extend(f'{float(r["mean_met_reference_pct"]):.1f}' for r in data)
+            cells.append(difference_interval(data[2]))
             lines.append(" & ".join(cells) + r" \\")
     return lines
 
@@ -74,12 +131,16 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--heldout", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--diagnostics", type=Path, help="Directory of diagnostic CSVs for Table 3")
+    parser.add_argument("--diagnostics", type=Path, help="Directory of diagnostic CSVs for Tables 3, S30 and S31")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.diagnostics:
-        lines = matched_rows(rows(args.diagnostics / "budget_check.csv"),
-                             rows(args.diagnostics / "matched_difference.csv"))
+        if not (args.diagnostics / "allocation_summary.csv").is_file():
+            parser.error("Regenerate diagnostic CSVs with the current diagnostics.py before creating Table 3")
+        summary = rows(args.diagnostics / "allocation_summary.csv")
+        lines = matched_rows(summary)
+        (args.out / "s30.tex").write_text("\n".join(sensitivity_rows(summary)) + "\n", encoding="utf-8")
+        (args.out / "s31.tex").write_text("\n".join(budget_rows(summary)) + "\n", encoding="utf-8")
         (args.out / "table3.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     budget, need, ratio, stop, curve, bias = (rows(args.results / f"{n}.csv") for n in ("summary_by_budget", "points_needed", "points_ratio", "doubling_summary", "planning_curve", "label_error_bias"))
     held, single = rows(args.heldout), [r for r in rows(args.results / "curves.csv") if r["halfwidth_A"]]          # events with A > 0

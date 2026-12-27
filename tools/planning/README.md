@@ -29,7 +29,7 @@ python -B figures.py --results "$OUT/results" --out "$OUT/figures" \
     --heldout "$ARCHIVE/reviewer_outputs/figure8_s20"
 ```
 
-To recompute only the diagnostics, omit `--results` from the diagnostics command. The
+The original public data release contains the inputs and seven earlier diagnostic files. Generate the updated diagnostics before building Table 3. To recompute only the diagnostics, omit `--results` from the diagnostics command. The
 default is `$ARCHIVE/planning_20261227/results`. Results and diagnostics require
 new output directories. Keep all outputs outside the input archive. For tables
 and figures use fresh directories to avoid replacing existing files.
@@ -39,18 +39,20 @@ and figures use fresh directories to avoid replacing existing files.
 `planning.py` uses only development counts and cutpoints. It checks its
 enumeration against 544 stored results for equal allocation, then writes event
 and summary CSVs and an environment record. `tables.py` produces the LaTeX
-bodies for Tables 2–3, Tables S21–S25 and the worked examples. `figures.py` draws
+bodies for Tables 2–3, Tables S21–S25 and S30–S31, and the worked examples. `figures.py` draws
 Figures 3–5. Figure 3 uses stored summaries and a historical input folder name.
 Figure 5c pools surveys from 41 development floods to distinguish coverage
 among all surveys from coverage among those meeting the stopping criterion.
 
-`diagnostics.py` writes seven CSVs. All are post hoc. Each event contributes
+`diagnostics.py` writes nine CSVs. All are post hoc. Each event contributes
 equal weight within its analysis group. A is the reference area, N the number of
 valid pixels, P the sum of probabilities and H the binary mapped area. All areas
 in these definitions use pixel units.
 
 | File | What is evaluated |
 |---|---|
+| `allocation_events.csv` | Out-of-fold predicted needs, assigned point counts and exact design probabilities by anonymous development event and rule. |
+| `allocation_summary.csv` | Table 3 and the allocation sensitivity analyses. The square-root rule uses the continuous prediction before rounding. Paired differences use even division as the reference, with linked-group percentile intervals conditional on the fitted budgets. Priority and price rules can leave points unused under the same cap. Reference-informed and doubled predictions have no paired comparison. |
 | `planner_comparison.csv` | Recheck fold predictions in Table S24 and count errors exceeding a factor of two. Targets and predictions are clipped to 25–6400. The formula with the event's own accuracies is an oracle comparison. |
 | `budget_check.csv` | Evaluate single-draw width, coverage and joint success at budgets rounded up from fold predictions. Use the Wilson-type interval with 30% assigned to mapped hazard. The common budget is the exponentiated median log need in the other folds. The matched comparator spends the P/N curve's exact total within each omitted fold of each hazard, dividing it evenly across events, with one remainder point each in ascending anonymous-key order. |
 | `matched_difference.csv` | P/N minus matched probability of meeting the reference-relative width target in percentage points. The two designs share a total within each fold, though totals may differ within share groups. Percentile intervals resample whole linked groups within the row 2,000 times with fixed curves and budgets. |
@@ -67,4 +69,28 @@ Only the last diagnostic uses held-out summaries. Its 95% intervals resample
 whole linked groups 2,000 times, holding the fitted curve fixed. Undefined
 ratios are excluded from percentiles and counted separately. Intervals for
 ratios observed at 0% or 100% are omitted to avoid degenerate bounds.
-Neither check validates new budgets, allocations or stopping rules externally.
+These checks do not validate new budgets, allocations or stopping rules externally.
+
+## Across-event allocation
+
+At baseline, the cap for each omitted fold is the sum of its upward-rounded
+predicted needs. Each prediction targets the median relative half-width.
+The square-root rule uses the prediction before rounding. The alternative
+powers are 0.25 and 0.75. These rules spend the cap using bounded weights and
+largest remainders. The priority rules first give each event 25 points and
+top up affordable events in order of predicted need, using factors 1.5, 2,
+2.5 or 3. The price rules use a smoothed distribution of log residuals in
+the fitting folds, with bandwidths 0.10, 0.25 and 0.50 or a nested fit at
+0.25. This is a proxy for a median requirement, with no optimality guarantee.
+
+In the allocation files, a suffix such as `@0.5` multiplies the fold cap
+and compares against even division at that cap. The cap is rounded and
+bounded by 25–6,400 points per event. `P/N` at other caps uses bounded
+weights proportional to continuous need. `double` caps individual doubled
+predictions without redistributing points. `matched_fold_total` states
+whether the event budgets sum to the respective even total in every fold.
+All group contrasts use that same overall design, so group totals can differ.
+The nested variant estimates residuals by leaving each fitting fold out in
+turn. No rule uses the evaluation fold's reference counts except `reference`,
+which is a retrospective check only. The intervals condition on fixed
+schedules and do not adjust for testing several rules.

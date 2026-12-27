@@ -90,6 +90,14 @@ With a fixed observation domain, `P/N` is the mean map probability. Separate flo
 
 The `H/N` curve is fitted separately on events where a mapped class exists. Its input is the fraction of pixels the map assigns to the hazard. Do not apply probability-based group cutpoints to this fraction. For `H = 0` the model with a negative exponent is undefined. Sample the single nonempty stratum. Table S26 compares fixed budgets using the development design, including a comparator distributing the same total points evenly within each evaluated fold.
 
+### Sharing the same total across events
+
+Each omitted fold spends the sum of the rounded-up predicted needs for that hazard. The original comparison used the predictions directly or distributed this total evenly. After seeing the difference we added weights equal to the square roots of the **continuous** predictions clipped to 25–6,400. Scale within each fold, cap each allocation to the same range and distribute leftover points by descending fractional remainder, breaking ties by anonymous event key. This weighting minimises mean squared relative half-width under the approximation that it is proportional to predicted need divided by budget. It need not maximise the number of events reaching a width target.
+
+We also examined 0.25, 0.5, 2 and 4 times the fold total. At the two smaller budgets, even division outperformed square-root weighting on average for both hazards. Priority and price rules sometimes left points unused under the same cap. See the [algorithm notes](../tools/planning/README.md#across-event-allocation).
+
+The comparison using interpolated reference-informed needs and the one doubling predicted needs spend different totals. They are separate checks. New analyses do not change any prespecified conclusion. See Tables 3, S26 and S30–S31.
+
 ### During and after sampling
 
 Keep all previous points and double the sample from 50 to 1,600. Stop when `w <= 0.2 A_hat` or the cap is reached. Coverage includes capped surveys that missed the tolerance. The simulations retain the first label assigned to a point, including when studying simulated errors. The diagnostics compare the stopping criterion with `w <= 0.2 A` on positive-area events. The Yan–Su sensitivity analysis also tests assigning 30% of points to mapped hazard for low and middle probability shares and 50% for high shares.

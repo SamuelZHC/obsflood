@@ -28,13 +28,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 6666,
-      "sha256": "39eebf17fe3ba65be5a3df03b57899d45c888ce94fe7cfd470ed6f4eb644bafb"
+      "bytes": 7058,
+      "sha256": "801d2af8f5b32ccd4ab3b0fc37b6d0b5643f4f508548d3f38d459514cb96f62d"
     },
     {
       "path": "README_ZH.md",
-      "bytes": 6057,
-      "sha256": "f27f8b02c75ddb257bf0e8fbada8c4fe093703f9a0c0dc1bc1e8b090a45d0992"
+      "bytes": 6355,
+      "sha256": "dfa95ada5ab7106bac20d0794feb07ae213e783a487472da4289282445b762f6"
     },
     {
       "path": "configs/core.yaml",
@@ -78,18 +78,18 @@
     },
     {
       "path": "docs/METHODS.md",
-      "bytes": 16739,
-      "sha256": "17100f223658be301e04b6b1eb52afca0a67bc385d039ff815f797f62b1b6708"
+      "bytes": 18014,
+      "sha256": "f465ea3f165ea4b530f79d0c4aca5ca2fbbae42bf90d737e5b9cfae67599b3c5"
     },
     {
       "path": "docs/PAPER_CHANGES.md",
-      "bytes": 5815,
-      "sha256": "c6d68aac58dd0965db8f84eb081c59b1d3b4e73b7f749871334253c35b13a5a8"
+      "bytes": 6021,
+      "sha256": "3ad2549b3f74d05a88be533a5c53b22d382268ea39919ad8505060a8d0029ca5"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 23729,
-      "sha256": "da8d3775f739ca125b4a3e89f676452a69f05d02fe84d12dd5dba2070989675c"
+      "bytes": 23925,
+      "sha256": "7fccffd14f6eae3a5455fe0497774e996245326a49f476f015f9ace1528bea77"
     },
     {
       "path": "docs/SUPPORT_SENSITIVITY.md",
@@ -1063,8 +1063,8 @@
     },
     {
       "path": "tests/test_planning.py",
-      "bytes": 6218,
-      "sha256": "9ddac7ae03d0f84c4848bb3343ff5fc51bc20b1ca45b8283b4723b801aa4daf1"
+      "bytes": 9650,
+      "sha256": "0312ec220648772c11694dac3199b6e95bc8609b9ac4da73e4dabf3a9ccdda5a"
     },
     {
       "path": "tests/test_public_cli.py",
@@ -1198,18 +1198,23 @@
     },
     {
       "path": "tools/planning/README.md",
-      "bytes": 5399,
-      "sha256": "70f850ee44efadc47d62a792e163cd4e99c729246782fd345fceef28cffe1ff0"
+      "bytes": 7634,
+      "sha256": "bd944828b0fae8f42835cf66501fe150405dd8a1a8b47625b3bfd87582fc3ef1"
+    },
+    {
+      "path": "tools/planning/allocation.py",
+      "bytes": 8318,
+      "sha256": "714623e534dc4af61fd7eadbf6e686e53aa7b67a8283e45adab8b48b30596a91"
     },
     {
       "path": "tools/planning/diagnostics.py",
-      "bytes": 19694,
-      "sha256": "29a512af94204c5b63724fb91c3e3b0457051945deab6ce5c1023ce8fb762352"
+      "bytes": 20116,
+      "sha256": "326daa482b3dcab43e9207935fc29b6e19c58ea8908f7eeaaccca1d1eb0371b8"
     },
     {
       "path": "tools/planning/figures.py",
-      "bytes": 13588,
-      "sha256": "6c6d21f5a26ff76e2461e112ecc89e6da8463e0126afafd3f1cae7836f121a11"
+      "bytes": 13582,
+      "sha256": "598a145e8f63e0354697822509987eef97d9275904329fb0f6947ddb090cb681"
     },
     {
       "path": "tools/planning/planning.py",
@@ -1218,8 +1223,8 @@
     },
     {
       "path": "tools/planning/tables.py",
-      "bytes": 20066,
-      "sha256": "bb84ba6b3fc4eb157400c713361d04e28dce005d4a6d9d70d1629e14a8ec2c83"
+      "bytes": 23345,
+      "sha256": "3a9d26246b15d7a23e8b4d19466476f475ecb51edcb4d6208107071e7e94ca5f"
     },
     {
       "path": "tools/run_review_background.py",
@@ -1232,8 +1237,8 @@
       "sha256": "3c6cc656385a924f12c9470401d4fb8e10f1375cdbde1ec6c3a8a98ef959b8cd"
     }
   ],
-  "file_count": 246,
-  "total_bytes": 4053320,
+  "file_count": 247,
+  "total_bytes": 4073367,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"

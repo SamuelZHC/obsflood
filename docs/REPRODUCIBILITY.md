@@ -2,7 +2,7 @@
 
 Run commands from the repository root. For the study *Planning reference samples for area estimates from Sentinel-1 flood and burned-area maps*, start with the [manuscript attachment](#manuscript-attachment). The scripts under [tools/planning/](../tools/planning/) use the supplied counts and anonymous summaries. For model training and the original evaluation workflow use `python -m obsflood paper`. Historical command aliases, configuration keys and run names are preserved for compatibility with the original experiment.
 
-The [public sampling data](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27) support all four [standalone planning commands](../tools/planning/README.md). Use the full manuscript attachment for historical records and the integrity verifier.
+The fixed public data snapshot predates the square-root comparison. Run the current diagnostics script before generating Table 3 to create the new allocation files from the same inputs. The [public sampling data](https://github.com/SamuelZHC/obsflood/releases/tag/sampling-data-2026-12-27) support all four [standalone planning commands](../tools/planning/README.md). Use the full manuscript attachment for historical records and the integrity verifier.
 
 The evidence needed depends on the task.
 
@@ -237,7 +237,7 @@ python -B tools/figure_confirmation.py --tables-root "$EVIDENCE" --out "$OUT/hel
 
 The verifier checks the supplied files and recomputes selected tables. The second command checks Tables S18–S19. The last command regenerates the held-out summaries, an earlier plot and Table S20. Its historical `figure8` filenames refer to the data behind **Figure 3** of the current paper. The current drawing comes from `figures.py`.
 
-The attachment also supports `python -B "$EVIDENCE/tools/verify_attachment.py" --diagnostics` with NumPy and SciPy. This checks the seven additional diagnostic CSVs using the archived planning outputs. Reproducing their exact bytes may require the recorded package versions.
+The attachment also supports `python -B "$EVIDENCE/tools/verify_attachment.py" --diagnostics` with NumPy and SciPy. This checks the nine additional diagnostic CSVs using the archived planning outputs. Reproducing their exact bytes may require the recorded package versions.
 
 **Figure 2.** The map uses the 433 archived event centres rounded to 0.1 degree. With the research package installed, supply the Natural Earth 1:110 million land polygons in GeoJSON format and run the following from the same directory.
 
@@ -283,8 +283,8 @@ To use only the attachment, follow its README and use its `planning_20261227/` s
 | `results/record.json` | Event counts, numerical agreement with 544 stored design calculations at 50 and 100 points and an interpolation check |
 | `figures/fig_heldout.pdf` | Figure 3, held-out coverage and grouped widths |
 | `figures/fig_needed.pdf`, `figures/fig_examples.pdf` | Figures 4–5, sample budgets and worked surveys |
-| `tables/` | Tables 2–3 and S21–S25, including multipart tables, and the worked examples in Section S5 |
-| `diagnostics/` | Additional checks for Section S5 and Tables S26–S29, covering fixed budgets, stopping, label errors and the retrospective equal-allocation comparison |
+| `tables/` | Tables 2–3, S21–S25 and S30–S31, including multipart tables, and the worked examples in Section S5 |
+| `diagnostics/` | Additional checks for Section S5 and Tables S26–S31, covering fixed budgets, stopping, label errors and the retrospective equal-allocation comparison |
 
 Compare the outputs with the supplied `planning_20261227/results/`, `latex/`, `figures/` and `diagnostics/` files. Check numerical differences before rounding. Software versions and plot metadata can affect file digests. The original planning computation used Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1. The later review used Python 3.12.16 with the same NumPy and SciPy versions. See [methods](METHODS.md#sample-planning) for the design and [results](PAPER_CHANGES.md) for interpretation.
 

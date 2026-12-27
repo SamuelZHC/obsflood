@@ -50,7 +50,7 @@ def points_figure(results, out):
             ax.plot([int(x["budget"]) for x in r], [100 * float(x["median_halfwidth_A"]) for x in r], color=COLOURS[hazard][g], lw=1.6, marker=MARKERS[g], ms=4.2, mec="white", mew=0.5,
                     label=f"{g.capitalize()} ({RANGES[hazard][g]})")
         ax.axhline(20, color=INK, lw=0.9, ls=(0, (4, 3)))
-        ax.annotate("20% tolerance", (6400, 20), xytext=(0, 3), textcoords="offset points", ha="right", va="bottom", fontsize=7.5)
+        ax.annotate("20% target", (6400, 20), xytext=(0, 3), textcoords="offset points", ha="right", va="bottom", fontsize=7.5)
         ax.set(xscale="log", yscale="log", xlim=(21, 7600), ylim=(1.9, 460), xlabel="Reference points", ylabel="Median half-width (% of reference area)" if not j else "")
         ax.set_title(f"({'ab'[j]}) {NAMES[hazard]}: precision by budget")
         log_axis(ax.xaxis, BUDGETS, lambda v: f"{v:g}")
@@ -173,7 +173,7 @@ def heldout_figure(tables, out):
     axes[2].set(yscale="log", ylim=(9, 300))
     log_axis(axes[2].yaxis, (10, 20, 50, 100, 200), lambda v: f"{v:g}")
     axes[2].axhline(20, color=INK, lw=0.9, ls=(0, (4, 3)), zorder=1)
-    axes[2].annotate("20% tolerance", (0, 20), xycoords=("axes fraction", "data"), xytext=(3, -3), textcoords="offset points", ha="left", va="top", fontsize=7.5)
+    axes[2].annotate("20% target", (0, 20), xycoords=("axes fraction", "data"), xytext=(3, -3), textcoords="offset points", ha="left", va="top", fontsize=7.5)
     fig.tight_layout(w_pad=1.4, rect=(0, 0, 1, 0.94))
     fig.savefig(out / "fig_heldout.pdf")
     fig.savefig(out / "fig_heldout.png", dpi=200)
