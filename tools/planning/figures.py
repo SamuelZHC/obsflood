@@ -74,7 +74,7 @@ def points_figure(results, out):
                 hit = [u for u, v in zip(s, n) if limit(v)]
                 if hit:
                     ax.plot(hit, [8300 if marker == "^" else 19.5] * len(hit), ls="", marker=marker, ms=4.6, mfc="white", mec=COLOURS[hazard][g], mew=1.0, zorder=3, clip_on=False)
-        ax.annotate(f"$n$ = {a:.2g} ($P/N$)$^{{-{abs(b):.2f}}}$", (0.03, 0.093), xycoords="axes fraction", ha="left", va="bottom", fontsize=8.5)
+        ax.annotate(f"$n$ = {a:.2f} ($P/N$)$^{{-{abs(b):.3f}}}$", (0.03, 0.093), xycoords="axes fraction", ha="left", va="bottom", fontsize=8.5)
         ax.set(xscale="log", yscale="log", xlim=(0.85, 100), ylim=(16, 10500), xlabel="Predicted share $P/N$ (%, 10% = 0.10)", ylabel="Points for 20% half-width" if not j else "")
         ax.set_title(f"({'cd'[j]}) {NAMES[hazard]}: points needed by event")
         log_axis(ax.xaxis, (1, 2, 5, 10, 20, 50, 100), lambda v: f"{v:g}")

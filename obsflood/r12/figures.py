@@ -592,7 +592,13 @@ def land_polygons(r: R12, s: Mapping) -> list:
 
 def fig_map(r: R12, plt, out: Path, s: Mapping, level: float, *, centres=None) -> list:
     """Draw from the run, or from the archived event centres at 0.1 degree precision."""
-    pts = event_points(r) if centres is None else list(centres)
+    pts = []
+    for row in (event_points(r) if centres is None else centres):
+        # Earlier saved tables used "unseen" for the same held-out partition.
+        split = "held-out" if row["set"] == "unseen" else row["set"]
+        if split not in {"development", "held-out"} or row["hazard"] not in {"flood", "fire"}:
+            raise ValueError("Unknown event set or hazard in the map input")
+        pts.append(dict(row, set=split, lat=float(row["lat"]), lon=float(row["lon"])))
     if not pts:
         raise MissingInput("no located event")
     rings = land_polygons(r, s)

@@ -194,3 +194,17 @@ def test_every_figure_is_written_with_its_numbers(world):
               for x in read_csv(r.stage_dir("confirm") / "summary.csv")}
     first = next(x for x in data if x["check"] == "C1" and x["hazard"] == "flood")
     assert float(first["coverage"]) == pytest.approx(stored[("flood", "C1", C.TWO, "0")])
+
+
+def test_map_preserves_held_out_events_in_archived_tables(tmp_path):
+    from obsflood.r12 import figures
+
+    plt, _ = figures.setup(100)
+    settings = {"land": str(tmp_path / "no_coastline"), "tiff": False}
+    rows = [dict(hazard="fire", set=split, lon="10.5", lat="30.0")
+            for split in ("unseen", "held-out", "development")]
+    figures.fig_map(None, plt, tmp_path, settings, 0.9, centres=rows)
+    assert sorted(row["set"] for row in read_csv(tmp_path / "fig_map.csv")) == [
+        "development", "held-out", "held-out"]
+    with pytest.raises(ValueError, match="Unknown event set"):
+        figures.fig_map(None, plt, tmp_path, settings, 0.9, centres=[dict(rows[0], set="other")])

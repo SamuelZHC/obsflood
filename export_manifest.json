@@ -693,8 +693,8 @@
     },
     {
       "path": "obsflood/r12/figures.py",
-      "bytes": 44305,
-      "sha256": "51c272a3024c9a22581d519b2bdce8981ef39dc507f7bad39a2f91309d3b8326"
+      "bytes": 44726,
+      "sha256": "d212938610e58592612f2ee94aa542de7f02a5501dbfc4e5546511e3345dd604"
     },
     {
       "path": "obsflood/r12/hazards.py",
@@ -1143,8 +1143,8 @@
     },
     {
       "path": "tests/test_r15_stages.py",
-      "bytes": 11804,
-      "sha256": "f8f76cb70baa5a2575936dde3190b43d2fba90db35a684e2564bf66cc0a312d4"
+      "bytes": 12506,
+      "sha256": "3259b27c9a734f0f0cac87c054da7b6f6ccf58dbb6767dc7542c595c58b068d8"
     },
     {
       "path": "tests/test_r16_sens.py",
@@ -1209,7 +1209,7 @@
     {
       "path": "tools/planning/figures.py",
       "bytes": 13588,
-      "sha256": "4807ca5aa523878af038fd08d49e92564393efd8382f5b455d58b48b9cbf4bb1"
+      "sha256": "6c6d21f5a26ff76e2461e112ecc89e6da8463e0126afafd3f1cae7836f121a11"
     },
     {
       "path": "tools/planning/planning.py",
@@ -1233,7 +1233,7 @@
     }
   ],
   "file_count": 246,
-  "total_bytes": 4049224,
+  "total_bytes": 4050347,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"
