@@ -228,3 +228,21 @@ def test_budget_sensitivity_distinguishes_spent_points_and_cap():
     rows[-1]["total_budget"] = "101"
     with pytest.raises(ValueError, match="exceeded its cap"):
         tables.budget_rows(rows)
+
+
+def test_planning_table_matches_archived_lf_under_windows_defaults(tmp_path, monkeypatch):
+    from tools.planning import tables
+
+    write_text = Path.write_text
+
+    def windows_write(path, text, encoding=None, errors=None, newline=None):
+        return write_text(path, text, encoding=encoding, errors=errors,
+                          newline="\r\n" if newline is None else newline)
+
+    monkeypatch.setattr(Path, "write_text", windows_write)
+    target = tmp_path / "example.tex"
+    tables.write_tex(target, ["Area", "1 km²"])
+    assert target.read_bytes() == "Area\n1 km²\n".encode("utf-8")
+    tables.table(target, "Areas", "tab:areas", "l", [r"Area \\"])
+    assert b"\r" not in target.read_bytes()
+    assert target.read_bytes().endswith(b"\\end{table}\n")

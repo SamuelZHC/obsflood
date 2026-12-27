@@ -36,10 +36,15 @@ def pct(value, places=1):
     return f"{100 * float(value):.{places}f}"
 
 
+def write_tex(path, lines):
+    """The attachment verifier compares UTF-8 fragments byte for byte, including LF."""
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
 def table(path, caption, label, columns, body, size="footnotesize", gap="3.4pt", note=""):
     text = [r"\begin{table}[H]", r"\caption{" + caption + "}", r"\label{" + label + "}", rf"\centering\{size}", rf"\setlength{{\tabcolsep}}{{{gap}}}", rf"\begin{{tabular}}{{@{{}}{columns}@{{}}}}", r"\toprule",
-            *body, r"\bottomrule", r"\end{tabular}", *([note] if note else []), r"\end{table}", ""]
-    path.write_text("\n".join(text), encoding="utf-8")
+            *body, r"\bottomrule", r"\end{tabular}", *([note] if note else []), r"\end{table}"]
+    write_tex(path, text)
 
 
 def matched_rows(summary):
@@ -139,9 +144,9 @@ def main():
             parser.error("Regenerate diagnostic CSVs with the current diagnostics.py before creating Table 3")
         summary = rows(args.diagnostics / "allocation_summary.csv")
         lines = matched_rows(summary)
-        (args.out / "s30.tex").write_text("\n".join(sensitivity_rows(summary)) + "\n", encoding="utf-8")
-        (args.out / "s31.tex").write_text("\n".join(budget_rows(summary)) + "\n", encoding="utf-8")
-        (args.out / "table3.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        write_tex(args.out / "s30.tex", sensitivity_rows(summary))
+        write_tex(args.out / "s31.tex", budget_rows(summary))
+        write_tex(args.out / "table3.tex", lines)
     budget, need, ratio, stop, curve, bias = (rows(args.results / f"{n}.csv") for n in ("summary_by_budget", "points_needed", "points_ratio", "doubling_summary", "planning_curve", "label_error_bias"))
     held, single = rows(args.heldout), [r for r in rows(args.results / "curves.csv") if r["halfwidth_A"]]          # events with A > 0
 
@@ -158,7 +163,7 @@ def main():
             n = {t: pick(need, hazard=hz, form="limit", mapped_share_of_points="0.3", share_group=g, tolerance=t) for t in ("0.1", "0.2", "0.3")}
             r = pick(ratio, hazard=hz, share_group=g, form="limit", mapped_share_of_points="0.3")
             body.append(f"{label[hz][g]} & {n['0.2']['events']} & {width(hz, 'limit', '0.3', g, 100, 'halfwidth_km2'):.2f} & {pct(b['median_halfwidth_A'], 0)} & {points(n['0.3']['median'])} & {points(n['0.2']['median'])} [{points(n['0.2']['median_ci_low'])}, {points(n['0.2']['median_ci_high'])}] & {points(n['0.1']['median'])} & {float(r['median_ratio']):.2f} \\\\")
-    (args.out / "table2.tex").write_text("\n".join(body) + "\n", encoding="utf-8")
+    write_tex(args.out / "table2.tex", body)
 
     # S21 coverage and precision by budget, for the evaluated and the published form
     body = [" & & " + " & ".join(str(b) for b in BUDGETS) + r" \\", r"\midrule"]
@@ -199,7 +204,7 @@ def main():
             r = [pick(ratio, hazard=hz, share_group=g, form=form, mapped_share_of_points=f) for form, f in (("limit", "0.3"), ("limit", "0.15"), ("yan-su", "0.5"))]
             cell = lambda x, p: f"{float(x['median_ratio']):.{p}f} [{float(x['ci_low']):.{p}f}, {float(x['ci_high']):.{p}f}] ({x['events_needing_fewer']}/{x['events']})"
             body.append(f"{short} & {cell(r[0], 2)} & {cell(r[1], 2)} & {cell(r[2], 3)} & {pct(r[2]['variance_from_unmapped_stratum'], 0)} \\\\")
-    (args.out / "s22b.tex").write_text("\n".join([r"\begin{center}", r"\scriptsize\setlength{\tabcolsep}{4.5pt}", r"\begin{tabular}{@{}lcccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}", ""]), encoding="utf-8")
+    write_tex(args.out / "s22b.tex", [r"\begin{center}", r"\scriptsize\setlength{\tabcolsep}{4.5pt}", r"\begin{tabular}{@{}lcccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}"])
 
     # S23 stopping rule
     body = [r" & & \multicolumn{2}{c}{Coverage (\%)} & Tolerance & Coverage & \multicolumn{2}{c}{Points used} & Always 1600: \\", r"\cmidrule(lr){3-4}\cmidrule(lr){7-8}", r"Rule and predicted share & Events & mean & lowest & met (\%) & when met (\%) & median & mean & coverage (\%) \\", r"\midrule"]
@@ -221,7 +226,7 @@ def main():
             cells = [pct(pick(stop, hazard=hz, share_group=g, form="limit", mapped_share_of_points="0.3", tolerance="0.2", false_hazard=a, missed_hazard=b)["mean_coverage"]) for a, b in (("0", "0"), ("0.005", "0"), ("0.01", "0"), ("0.02", "0"), ("0", "0.05"))]
             b = pick(bias, hazard=hz, share_group=g)
             body.append(f"{short} & " + " & ".join(cells) + " & " + " & ".join(pct(b[f"median_relative_bias_{r}"]) for r in ("0.005", "0.01", "0.02")) + r" \\")
-    (args.out / "s23b.tex").write_text("\n".join([r"\begin{center}", r"\footnotesize\setlength{\tabcolsep}{5pt}", r"\begin{tabular}{@{}lcccccccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}", ""]), encoding="utf-8")
+    write_tex(args.out / "s23b.tex", [r"\begin{center}", r"\footnotesize\setlength{\tabcolsep}{5pt}", r"\begin{tabular}{@{}lcccccccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}"])
 
     # S24 predictors of the points needed
     title = {"P/N": "$P/N$", "H/N": "$H/N$", "formula, typical accuracies": r"Eq.~(\ref{eq:textbook}), typical", "formula, own accuracies": r"Eq.~(\ref{eq:textbook}), own"}
@@ -265,7 +270,7 @@ def main():
             cells += ["--", "--"] if stopped[form] else [f"{float(r[form + 'lower_km2']):.{places}f}--{float(r[form + 'upper_km2']):.{places}f}", pct(r[share], 0)]
             stopped[form] = stopped[form] or r[form + "stop"] == "True"
         body.append(f"{r['points']} & {r['points_mapped']} & {r['positive_mapped']} & {r['points_rest']} & {r['positive_rest']} & {float(r['estimate_km2']):.{places}f} & " + " & ".join(cells) + r" \\")
-    (args.out / "examples.tex").write_text("\n".join([r"\begin{center}", r"\footnotesize\setlength{\tabcolsep}{4.5pt}", r"\begin{tabular}{@{}cccccccccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}", ""]), encoding="utf-8")
+    write_tex(args.out / "examples.tex", [r"\begin{center}", r"\footnotesize\setlength{\tabcolsep}{4.5pt}", r"\begin{tabular}{@{}cccccccccc@{}}", r"\toprule", *body, r"\bottomrule", r"\end{tabular}", r"\end{center}"])
 
 
 if __name__ == "__main__":

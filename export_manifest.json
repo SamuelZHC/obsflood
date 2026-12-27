@@ -1063,8 +1063,8 @@
     },
     {
       "path": "tests/test_planning.py",
-      "bytes": 9650,
-      "sha256": "0312ec220648772c11694dac3199b6e95bc8609b9ac4da73e4dabf3a9ccdda5a"
+      "bytes": 10422,
+      "sha256": "243227c966a7c8a327f800ebaa2e2d4dafe1c324e7c0a214a5483d3de0bc9974"
     },
     {
       "path": "tests/test_public_cli.py",
@@ -1223,8 +1223,8 @@
     },
     {
       "path": "tools/planning/tables.py",
-      "bytes": 23345,
-      "sha256": "3a9d26246b15d7a23e8b4d19466476f475ecb51edcb4d6208107071e7e94ca5f"
+      "bytes": 23250,
+      "sha256": "ec3a5b0bdc2cb4f08a23d46371fed8ec4bc9ffde18312355ca3c575ece0454d9"
     },
     {
       "path": "tools/run_review_background.py",
@@ -1238,7 +1238,7 @@
     }
   ],
   "file_count": 247,
-  "total_bytes": 4073367,
+  "total_bytes": 4074044,
   "scan_findings": [],
   "git_history_included": false,
   "selection": "Explicit root allowlist and text suffix allowlist; source-root paths omitted"
